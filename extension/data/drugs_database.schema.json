@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yacool.local/schema/drugs_database/1.0.0",
+  "title": "Yacool drug & medical-term database",
+  "description": "Schema v1 ของฐานข้อมูล Yacool — ฟิลด์ที่ไม่รู้จักจะถูกละเว้นโดยตัวโหลด (forward compatible) เพื่อให้เพิ่มฟิลด์ใหม่ได้โดยไม่ทำให้ส่วนขยายรุ่นเก่าพัง",
+  "type": "object",
+  "required": ["schema_version", "database_version", "entries"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$",
+      "description": "Semantic version ของโครงสร้างข้อมูล — เปลี่ยน major เมื่อมีการเปลี่ยนแปลงที่ไม่เข้ากันกับของเดิม"
+    },
+    "database_version": { "type": "string", "description": "เวอร์ชันของเนื้อหา (เช่น วันที่ปรับปรุง)" },
+    "last_updated": { "type": "string", "format": "date" },
+    "language": { "type": "string" },
+    "status": { "enum": ["draft", "reviewed", "published"] },
+    "notice": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "thai_name"],
+        "properties": {
+          "id": { "type": "string" },
+          "thai_name": { "type": "string" },
+          "english_name": { "type": "string" }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "textList": {
+      "description": "รายการข้อความ (แสดงเป็น bullet และอ่านออกเสียงทีละข้อ) — ยอมรับ string เดี่ยวด้วย ตัวโหลดจะแปลงเป็น array ให้",
+      "oneOf": [
+        { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        { "type": "string", "minLength": 1 }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "type", "thai_name", "keywords"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "type": {
+          "enum": ["drug", "term"],
+          "description": "drug = ยา, term = คำศัพท์ทางการแพทย์ (รองรับไว้สำหรับอนาคต)"
+        },
+        "category_id": { "type": "string" },
+        "thai_name": { "type": "string" },
+        "generic_name": { "type": "string" },
+        "active_ingredients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": { "name": { "type": "string" }, "strength": { "type": "string" } }
+          }
+        },
+        "dosage_form": { "type": "string" },
+        "route": {
+          "enum": ["oral", "topical", "rectal", "other"],
+          "description": "ใช้เลือกหัวข้อ 'วิธีรับประทาน' (oral) หรือ 'วิธีใช้' (อื่น ๆ)"
+        },
+        "household_remedy": { "type": "boolean" },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "คำค้นที่จับคู่แบบตรงทั้งคำ หรือเป็นส่วนหนึ่งของข้อความที่คลุมดำ"
+        },
+        "exact_keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "คำค้นสั้น/กำกวม ที่จับคู่เฉพาะเมื่อข้อความที่คลุมดำตรงทั้งคำเท่านั้น (เช่น 'พารา' เพื่อไม่ให้ไปจับ 'ยางพารา')"
+        },
+        "summary": { "type": "string" },
+        "definition": { "$ref": "#/$defs/textList", "description": "สำหรับ type = term" },
+        "indications": { "$ref": "#/$defs/textList" },
+        "dosage": { "$ref": "#/$defs/textList" },
+        "precautions": { "$ref": "#/$defs/textList" },
+        "references": { "type": "array", "items": { "type": "string" } },
+        "review": {
+          "type": "object",
+          "properties": {
+            "reviewed": { "type": "boolean" },
+            "reviewed_by": { "type": ["string", "null"] },
+            "reviewed_at": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

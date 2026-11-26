@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yacool content.js self-test</title>
+    <style>
+      /* Hostile page CSS — the card must survive it. */
+      div { display: none !important; color: red !important; }
+      button { background: hotpink !important; font-size: 40px !important; }
+      * { font-family: 'Courier New', monospace !important; }
+      html { font-size: 8px; }
+    </style>
+  </head>
+  <body>
+    <p>Automated UI checks for <code>extension/content.js</code>. Open in Chrome or run
+      <code>scripts/run_ui_selftest.ps1</code>. Result:</p>
+    <pre id="result">running…</pre>
+    <p style="margin-top:120px">ข้อความ <span id="anchor">พาราเซตามอล</span> ในหน้าเว็บ</p>
+
+    <script src="../extension/content.js"></script>
+    <script src="../design/prototype-data.js"></script>
+    <script>
+      (async () => {
+        const results = [];
+        const check = (name, ok, detail) => results.push({ name, ok: Boolean(ok), detail });
+        const frame = () => new Promise((r) => setTimeout(r, 80));
+        const payloads = window.YACOOL_PROTOTYPE.payloads;
+        localStorage.removeItem('yacoolPrefs');
+
+        try {
+          const r = document.getElementById('anchor').getBoundingClientRect();
+          await window.__yacoolCard.show(payloads.multiple, { shadowMode: 'open', anchor: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } });
+          const host = document.getElementById('yacool-card-host');
+          const root = host.shadowRoot;
+          const $ = (s) => root.querySelector(s);
+          const $$ = (s) => [...root.querySelectorAll(s)];
+          const card = $('.yc-card');
+
+          check('host visible despite hostile CSS', getComputedStyle(host).display === 'block', getComputedStyle(host).display);
+          check('card rendered inside Shadow DOM', !!card && card.getBoundingClientRect().width > 300, card?.getBoundingClientRect().width);
+          check('page font does not leak into card', !getComputedStyle(card).fontFamily.includes('Courier'), getComputedStyle(card).fontFamily);
+          check('dialog semantics', card.getAttribute('role') === 'dialog' && card.getAttribute('aria-labelledby') === 'yc-title');
+          check('3 result tabs', $$('.yc-tab').length === 3, $$('.yc-tab').length);
+          check('first tab selected', $$('.yc-tab')[0].getAttribute('aria-selected') === 'true');
+          check('title is 500 mg', $('#yc-title').textContent.includes('500'), $('#yc-title').textContent);
+          check('3 sections with headings', $$('.yc-section-title').map((n) => n.textContent).join('|') === 'สรรพคุณ|วิธีรับประทาน|ข้อควรระวัง', $$('.yc-section-title').map((n) => n.textContent).join('|'));
+          const c = card.getBoundingClientRect();
+          const overlaps = !(c.right <= r.left || c.left >= r.right || c.bottom <= r.top || c.top >= r.bottom);
+          check('card does not cover the selected word', !overlaps, { card: [c.left, c.top, c.right, c.bottom], word: [r.left, r.top, r.right, r.bottom] });
+          check('title focused on open', root.activeElement?.id === 'yc-title', root.activeElement?.id);
+          check('disclaimer present', $('.yc-disclaimer')?.textContent.includes('เภสัชกร'));
+
+          const width0 = card.getBoundingClientRect().width;
+          const bodySize0 = parseFloat(getComputedStyle($('.yc-body')).fontSize);
+          const toolSize0 = parseFloat(getComputedStyle($('.yc-tool')).fontSize);
+          $('[data-action="font-inc"]').click();
+          $('[data-action="font-inc"]').click();
+          await frame();
+          const bodySize2 = parseFloat(getComputedStyle($('.yc-body')).fontSize);
+          check('A+ enlarges body text', bodySize2 > bodySize0, { before: bodySize0, after: bodySize2 });
+          check('A+ keeps the frame width', card.getBoundingClientRect().width === width0, { before: width0, after: card.getBoundingClientRect().width });
+          check('A+ keeps toolbar size', parseFloat(getComputedStyle($('.yc-tool')).fontSize) === toolSize0);
+          check('card stays inside viewport', card.getBoundingClientRect().bottom <= innerHeight && card.getBoundingClientRect().top >= 0);
+          check('font size announced to screen readers', /\d+%/.test($('.yc-sr-only').textContent), $('.yc-sr-only').textContent);
+          for (let i = 0; i < 10; i++) $('[data-action="font-dec"]').click();
+          await frame();
+          check('A- stops at the smallest size', $('[data-action="font-dec"]').disabled === true);
+          check('preference saved', JSON.parse(localStorage.getItem('yacoolPrefs') || '{}').fontStep === 0, localStorage.getItem('yacoolPrefs'));
+
+          $('[data-action="contrast"]').click();
+          await frame();
+          check('high contrast on', card.dataset.theme === 'contrast' && $('[data-action="contrast"]').getAttribute('aria-pressed') === 'true');
+          check('high contrast colours applied', getComputedStyle(card).backgroundColor === 'rgb(0, 0, 0)', getComputedStyle(card).backgroundColor);
+          $('[data-action="contrast"]').click();
+          check('high contrast off', card.dataset.theme === 'default');
+
+          $$('.yc-tab')[2].click();
+          check('tab click switches result', $('#yc-title').textContent === 'ยาน้ำพาราเซตามอล', $('#yc-title').textContent);
+          $$('.yc-tab')[2].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, composed: true }));
+          check('ArrowRight wraps to first tab', $$('.yc-tab')[0].getAttribute('aria-selected') === 'true' && root.activeElement === $$('.yc-tab')[0]);
+
+          const speak = $('[data-action="speak"]');
+          if ('speechSynthesis' in window) {
+            speak.click();
+            await new Promise((r) => setTimeout(r, 1500));
+            const started = $('[data-action="speak"]').getAttribute('aria-pressed');
+            $('[data-action="speak"]').click();
+            await frame();
+            check('speak toggles then stops', $('[data-action="speak"]').getAttribute('aria-pressed') === 'false', { afterStart: started });
+          }
+
+          card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+          check('Escape closes the card', !document.getElementById('yacool-card-host'));
+
+          // Not found + hostile query text must render as text, not HTML.
+          const evil = structuredClone(payloads.notfound);
+          evil.query = '<img src=x onerror="window.__pwned=1">';
+          await window.__yacoolCard.show(evil, { shadowMode: 'open' });
+          await new Promise((r) => setTimeout(r, 100));
+          const root2 = document.getElementById('yacool-card-host').shadowRoot;
+          check('not-found message shows the query', root2.querySelector('#yc-title').textContent.includes('<img'));
+          check('selected text is never parsed as HTML', !root2.querySelector('.yc-body img') && !window.__pwned);
+
+          // Partial match notice
+          await window.__yacoolCard.show(payloads.partial, { shadowMode: 'open' });
+          const root3 = document.getElementById('yacool-card-host').shadowRoot;
+          check('partial match shows warning notice', !!root3.querySelector('.yc-notice'));
+          check('showing again replaces the old card', document.querySelectorAll('#yacool-card-host').length === 1);
+
+          // Bilingual TTS markup check (Thai + English subtitle + footer disclaimer)
+          const ttsLangs = [...root3.querySelectorAll('[data-tts]')].map((n) => n.closest('[lang]')?.getAttribute('lang') || 'th');
+          check('bilingual TTS chunks (Thai + English)', ttsLangs.includes('th') && ttsLangs.includes('en'), ttsLangs);
+
+          root3.querySelector('[data-action="close"]').click();
+          check('close button removes the card', !document.getElementById('yacool-card-host'));
+
+          // Page mode (fallback window) fills the window and calls onClose.
+          document.body.style.margin = '0';
+          let closedCallback = false;
+          await window.__yacoolCard.show(payloads.single, { shadowMode: 'open', mode: 'page', onClose: () => { closedCallback = true; } });
+          const root4 = document.getElementById('yacool-card-host').shadowRoot;
+          const pageCard = root4.querySelector('.yc-card').getBoundingClientRect();
+          const vw = document.documentElement.clientWidth;
+          check('page mode fills the window', Math.abs(pageCard.width - vw) <= 2 && Math.abs(pageCard.height - innerHeight) <= 2, { w: pageCard.width, vw, h: pageCard.height, vh: innerHeight });
+          root4.querySelector('[data-action="close"]').click();
+          check('page mode close calls onClose', closedCallback);
+        } catch (error) {
+          check('no exceptions', false, String(error && error.stack || error));
+        }
+
+        const failed = results.filter((r) => !r.ok);
+        document.getElementById('result').textContent = JSON.stringify({ passed: results.length - failed.length, failed: failed.length, results }, null, 1);
+        document.body.dataset.status = failed.length ? 'FAIL' : 'PASS';
+      })();
+    </script>
+  </body>
+</html>

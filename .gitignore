@@ -1,0 +1,17 @@
+# Node / local tooling
+node_modules/
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Temporary browser profiles or build artifacts
+tmp/
+*.crx
+*.pem

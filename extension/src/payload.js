@@ -1,0 +1,93 @@
+/**
+ * Yacool — builds the message the content script renders.
+ *
+ * Pure (no chrome.* calls): the i18n lookup is passed in, so the same code
+ * serves background.js and scripts/build_prototype_data.mjs.
+ */
+import { CONFIG } from './config.js';
+import { search } from './search.js';
+
+export const PAYLOAD_VERSION = 1;
+
+function collectStrings(getMessage) {
+  const strings = {};
+  for (const key of CONFIG.UI_STRING_KEYS) strings[key] = getMessage(key) || key;
+  return strings;
+}
+
+function uiSettings() {
+  return {
+    fontScales: [...CONFIG.UI.FONT_SCALES],
+    defaultFontStep: CONFIG.UI.DEFAULT_FONT_STEP,
+    ttsLang: CONFIG.UI.TTS_LANG,
+    ttsRate: CONFIG.UI.TTS_RATE,
+    prefKey: CONFIG.UI.PREF_KEY,
+  };
+}
+
+function buildSections(entry, getMessage) {
+  return CONFIG.SECTIONS.map((section) => {
+    const items = Array.isArray(entry[section.key]) ? entry[section.key] : [];
+    if (items.length === 0) return null;
+    const labelKey = section.labelByRoute?.[entry.route] ?? section.labelKey;
+    return {
+      key: section.key,
+      label: getMessage(labelKey) || labelKey,
+      icon: section.icon,
+      tone: section.tone,
+      items: [...items],
+    };
+  }).filter(Boolean);
+}
+
+function toCardResult({ entry, matchType }, getMessage) {
+  return {
+    id: entry.id,
+    type: entry.type,
+    title: entry.thai_name,
+    subtitle: entry.generic_name ?? '',
+    category: entry.category_name ?? '',
+    summary: entry.summary ?? '',
+    matchType,
+    reviewed: Boolean(entry.review?.reviewed),
+    sections: buildSections(entry, getMessage),
+  };
+}
+
+/**
+ * @param {object} args
+ * @param {string} args.selectionText  text the user selected
+ * @param {Array}  args.index          from buildIndex()
+ * @param {object} args.meta           database meta (from normalizeDatabase)
+ * @param {string} args.cssText        styles.css contents
+ * @param {(key: string) => string} args.getMessage  i18n lookup
+ */
+export function buildPayload({ selectionText, index, meta, cssText, getMessage }) {
+  const { results } = search(selectionText, index, {
+    maxQueryLength: CONFIG.SEARCH.MAX_QUERY_LENGTH,
+    minContainLength: CONFIG.SEARCH.MIN_CONTAIN_LENGTH,
+    minPartialLength: CONFIG.SEARCH.MIN_PARTIAL_LENGTH,
+    maxResults: CONFIG.SEARCH.MAX_RESULTS,
+  });
+  return {
+    payloadVersion: PAYLOAD_VERSION,
+    query: String(selectionText ?? '').trim().slice(0, CONFIG.SEARCH.MAX_QUERY_LENGTH),
+    results: results.map((r) => toCardResult(r, getMessage)),
+    meta,
+    strings: collectStrings(getMessage),
+    ui: uiSettings(),
+    cssText: cssText ?? '',
+  };
+}
+
+export function buildErrorPayload({ selectionText, error, cssText, getMessage }) {
+  return {
+    payloadVersion: PAYLOAD_VERSION,
+    query: String(selectionText ?? '').trim(),
+    results: [],
+    error: String(error?.message ?? error),
+    strings: collectStrings(getMessage),
+    ui: uiSettings(),
+    cssText: cssText ?? '',
+  };
+}
