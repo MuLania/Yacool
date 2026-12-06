@@ -12,7 +12,7 @@
     "icons": "python scripts/generate_icons.py",
     "ui-test": "powershell -ExecutionPolicy Bypass -File scripts/run_ui_selftest.ps1",
     "mockups": "powershell -ExecutionPolicy Bypass -File scripts/screenshot_mockups.ps1",
-    "check": "node scripts/validate_db.mjs && node scripts/check_contrast.mjs && node --test \"tests/*.test.mjs\""
+    "check": "node scripts/validate_db.mjs && node scripts/check_contrast.mjs && node scripts/build_prototype_data.mjs --check && node --test \"tests/*.test.mjs\""
   },
   "engines": {
     "node": ">=18"

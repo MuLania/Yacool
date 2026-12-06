@@ -23,6 +23,44 @@
   const VIEWPORT_MARGIN = 12;
   const ext = typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id ? chrome : null;
 
+  // Register bundled offline Thai fonts on document.fonts so Chrome applies them
+  // inside our closed Shadow DOM without injecting any <style> into the page.
+  let fontsLoaded = false;
+  function ensureBundledFonts(baseUrl) {
+    if (fontsLoaded || typeof FontFace === 'undefined' || !document.fonts) return;
+    const base = baseUrl || (ext?.runtime?.getURL ? ext.runtime.getURL('fonts/') : null);
+    if (!base) return;
+    fontsLoaded = true;
+    const ranges = {
+      thai: 'U+0E01-0E5B, U+200C-200D, U+25CC',
+      latin: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+    };
+    const families = [
+      { name: 'IBM Plex Sans Thai', slug: 'ibm-plex-sans-thai', weights: ['400', '500', '600', '700'] },
+      { name: 'Sarabun', slug: 'sarabun', weights: ['400', '600', '700'] },
+      { name: 'Noto Sans Thai', slug: 'noto-sans-thai', weights: ['400', '600', '700'] },
+      { name: 'Prompt', slug: 'prompt', weights: ['400', '600', '700'] },
+    ];
+    for (const fam of families) {
+      for (const weight of fam.weights) {
+        for (const [sub, unicodeRange] of Object.entries(ranges)) {
+          try {
+            const url = `${base}${fam.slug}-${sub}-${weight}-normal.woff2`;
+            const face = new FontFace(fam.name, `url("${url}") format("woff2")`, {
+              weight,
+              style: 'normal',
+              unicodeRange,
+            });
+            document.fonts.add(face);
+            face.load().catch(() => {});
+          } catch {
+            /* fall back to system Thai font */
+          }
+        }
+      }
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Static icons (trusted markup — never mixed with page or database text)
   // ---------------------------------------------------------------------------
@@ -37,6 +75,10 @@
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    star: '<polygon points="12 2.5 15 8.8 22 9.7 16.9 14.5 18.2 21.4 12 18 5.8 21.4 7.1 14.5 2 9.7 9 8.8 12 2.5"/>',
+    starFill: '<polygon points="12 2.5 15 8.8 22 9.7 16.9 14.5 18.2 21.4 12 18 5.8 21.4 7.1 14.5 2 9.7 9 8.8 12 2.5" fill="currentColor"/>',
+    missed: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   };
 
   function icon(name) {
@@ -46,9 +88,9 @@
 
   const LOGO =
     '<svg class="yc-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-    '<rect width="32" height="32" rx="8" fill="#ffffff"/>' +
-    '<g transform="rotate(-45 16 16)"><rect x="5" y="11" width="22" height="10" rx="5" fill="#005A61"/>' +
-    '<rect x="16" y="11" width="11" height="10" rx="5" fill="#2BB3A3"/><rect x="16" y="11" width="5" height="10" fill="#2BB3A3"/></g>' +
+    '<rect width="32" height="32" rx="9" fill="rgba(255,255,255,0.95)"/>' +
+    '<g transform="rotate(-45 16 16)"><rect x="5" y="11" width="22" height="10" rx="5" fill="#0F3D6E"/>' +
+    '<rect x="16" y="11" width="11" height="10" rx="5" fill="#0EA5A4"/><rect x="16" y="11" width="5" height="10" fill="#0EA5A4"/></g>' +
     '</svg>';
 
   // ---------------------------------------------------------------------------
@@ -107,10 +149,24 @@
     panel: null,
     live: null,
     toast: null,
+    popover: null,
+    fontBadge: null,
+    toolsOpen: false,
     tabs: [],
     active: 0,
+    secTabs: [],
+    secPanels: [],
+    activeSec: 0,
     fontStep: 1,
+    fontFamily: 'plex',
+    theme: 'default',
+    lastNonContrastTheme: 'default',
+    windowSize: null, // { width, height } when user freely resizes
+    ttsRate: null,
+    closeOnOutsideClick: false,
     contrast: false,
+    rawPrefs: {},
+    bookmarks: new Set(),
     anchor: null,
     restoreFocus: null,
     cleanups: [],
@@ -216,10 +272,12 @@
 
     async start() {
       if (!tts.supported) { showToast(t('ttsUnsupported')); return; }
+      const hadActiveSpeech = tts.speaking || window.speechSynthesis.speaking || window.speechSynthesis.pending;
       tts.stop();
       const id = ++tts.runId;
       const defaultLang = ui().ttsLang || 'th-TH';
       const voices = await tts.ensureVoices();
+      if (hadActiveSpeech) await new Promise((r) => setTimeout(r, 50));
       if (id !== tts.runId || !state.card) return;
 
       const thVoice = tts.pickVoice(voices, defaultLang);
@@ -235,7 +293,7 @@
       chunks.forEach((chunk, i) => {
         const utterance = new SpeechSynthesisUtterance(chunk.text);
         utterance.lang = chunk.lang;
-        utterance.rate = Number(ui().ttsRate) || 1;
+        utterance.rate = Number(state.ttsRate ?? ui().ttsRate) || 1;
         const voice = chunk.lang.startsWith('en') ? enVoice : thVoice;
         if (voice) utterance.voice = voice;
         utterance.onstart = () => { if (id === tts.runId) markReading(chunk.target); };
@@ -244,7 +302,7 @@
         };
         utterance.onend = finish;
         utterance.onerror = (event) => {
-          if (id === tts.runId && event.error !== 'interrupted' && event.error !== 'canceled') tts.finish();
+          if (id === tts.runId && event.error !== 'interrupted' && event.error !== 'canceled') tts.stop();
         };
         tts.queue.push(utterance);
         window.speechSynthesis.speak(utterance);
@@ -275,6 +333,11 @@
   function markReading(target) {
     state.card?.querySelectorAll('.yc-reading').forEach((node) => node.classList.remove('yc-reading'));
     if (target) {
+      const sec = target.closest?.('.yc-section[data-sec-index]');
+      if (sec) {
+        const idx = Number(sec.dataset.secIndex);
+        if (!Number.isNaN(idx) && idx !== state.activeSec) selectSection(idx, { focus: false });
+      }
       target.classList.add('yc-reading');
       target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
@@ -286,8 +349,8 @@
     button.setAttribute('aria-pressed', String(tts.speaking));
     button.title = t(tts.speaking ? 'btnStopSpeak' : 'btnSpeak');
     button.replaceChildren(
-      h('span', { class: 'yc-tool-glyph', markup: icon(tts.speaking ? 'stop' : 'speaker') }),
-      h('span', { class: 'yc-tool-label', text: t(tts.speaking ? 'lblStopSpeak' : 'lblSpeak') }),
+      h('span', { class: 'yc-fab-icon', markup: icon(tts.speaking ? 'stop' : 'speaker') }),
+      h('span', { class: 'yc-fab-label', text: t(tts.speaking ? 'lblStopSpeak' : 'lblSpeak') }),
     );
   }
 
@@ -315,25 +378,147 @@
   function applyFontStep(step, { save = true, speak = true } = {}) {
     state.fontStep = clampStep(step);
     const scale = scales()[state.fontStep];
+    const percent = Math.round(scale * 100);
     state.card.style.setProperty('--yc-scale', String(scale));
     state.card.querySelector('[data-action="font-dec"]').disabled = state.fontStep === 0;
     state.card.querySelector('[data-action="font-inc"]').disabled = state.fontStep === scales().length - 1;
-    if (speak) announce(t('fontSizeStatus', { percent: Math.round(scale * 100) }));
+    if (state.fontBadge) state.fontBadge.textContent = `${percent}%`;
+    if (speak) announce(t('fontSizeStatus', { percent }));
     if (save) savePrefs();
     nextFrame().then(keepInViewport);
   }
 
-  function applyContrast(on, { save = true, speak = true } = {}) {
-    state.contrast = Boolean(on);
-    state.card.dataset.theme = state.contrast ? 'contrast' : 'default';
-    state.card.querySelector('[data-action="contrast"]').setAttribute('aria-pressed', String(state.contrast));
+  function toggleTools(open) {
+    state.toolsOpen = typeof open === 'boolean' ? open : !state.toolsOpen;
+    if (state.popover) state.popover.hidden = !state.toolsOpen;
+    const btn = state.card?.querySelector('[data-action="tools-toggle"]');
+    if (btn) btn.setAttribute('aria-expanded', String(state.toolsOpen));
+  }
+
+  function applyWindowSize(size, { save = true } = {}) {
+    if (state.options.mode === 'page') return;
+    if (!size || typeof size.width !== 'number' || typeof size.height !== 'number') {
+      state.windowSize = null;
+      state.card.style.width = '';
+      state.card.style.height = '';
+      state.card.style.maxHeight = '';
+    } else {
+      const { width: vw, height: vh } = viewport();
+      const minW = Number(ui().minCardWidth) || 320;
+      const maxW = Math.min(Number(ui().maxCardWidth) || 760, vw - VIEWPORT_MARGIN * 2);
+      const minH = Number(ui().minCardHeight) || 340;
+      const maxH = vh - VIEWPORT_MARGIN * 2;
+      const w = Math.round(Math.min(Math.max(size.width, minW), Math.max(minW, maxW)));
+      const h = Math.round(Math.min(Math.max(size.height, minH), Math.max(minH, maxH)));
+      state.windowSize = { width: w, height: h };
+      state.card.style.width = `${w}px`;
+      state.card.style.height = `${h}px`;
+      state.card.style.maxHeight = 'none';
+    }
+    if (save) savePrefs();
+    nextFrame().then(keepInViewport);
+  }
+
+  function applyTheme(theme, { save = true, speak = false } = {}) {
+    const allowed = Array.isArray(ui().themes) && ui().themes.length ? ui().themes : ['default', 'sepia', 'mint', 'dark', 'contrast'];
+    const next = allowed.includes(theme) ? theme : 'default';
+    if (next !== 'contrast') state.lastNonContrastTheme = next;
+    state.theme = next;
+    state.contrast = next === 'contrast';
+    state.card.dataset.theme = next;
+    state.card.querySelector('[data-action="contrast"]')?.setAttribute('aria-pressed', String(state.contrast));
+    state.card.querySelectorAll('[data-action="theme"]').forEach((sw) => {
+      sw.setAttribute('aria-pressed', String(sw.dataset.theme === next));
+    });
     if (speak) announce(t(state.contrast ? 'contrastOn' : 'contrastOff'));
+    if (save) savePrefs();
+  }
+
+  function applyContrast(on, { save = true, speak = true } = {}) {
+    const target = on ? 'contrast' : (state.lastNonContrastTheme || 'default');
+    applyTheme(target, { save, speak });
+  }
+
+  function applyFontFamily(fontId, { save = true } = {}) {
+    const allowed = Array.isArray(ui().fonts) && ui().fonts.length ? ui().fonts.map((f) => f.id) : ['plex', 'sarabun', 'noto', 'prompt'];
+    state.fontFamily = allowed.includes(fontId) ? fontId : (ui().defaultFont || 'plex');
+    state.card.dataset.font = state.fontFamily;
     if (save) savePrefs();
   }
 
   function savePrefs() {
     if (!ui().prefKey) return;
-    prefStore.set(ui().prefKey, { fontStep: state.fontStep, highContrast: state.contrast });
+    const data = {
+      ...state.rawPrefs,
+      fontStep: state.fontStep,
+      fontFamily: state.fontFamily,
+      theme: state.theme,
+      highContrast: state.contrast,
+      windowSize: state.windowSize,
+      closeOnOutsideClick: state.closeOnOutsideClick,
+    };
+    if (state.ttsRate != null) data.ttsRate = state.ttsRate;
+    state.rawPrefs = data;
+    prefStore.set(ui().prefKey, data);
+  }
+
+  async function copyActiveResult() {
+    const result = state.payload?.results?.[state.active];
+    if (!result) return;
+    const lines = [result.title];
+    if (result.subtitle) lines.push(result.subtitle);
+    for (const sec of result.sections || []) {
+      lines.push('', `[${sec.label}]`);
+      for (const item of sec.items || []) lines.push(`• ${item}`);
+      for (const sub of sec.subSections || []) {
+        lines.push(`${sub.label}:`);
+        for (const item of sub.items || []) lines.push(`• ${item}`);
+      }
+    }
+    const text = lines.join('\n');
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await Promise.race([
+          navigator.clipboard.writeText(text).then(() => { copied = true; }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 150)),
+        ]);
+      } catch { /* fall back to execCommand */ }
+    }
+    if (!copied) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch { /* ignore */ }
+      ta.remove();
+    }
+    showToast(t('copiedNotice'));
+    announce(t('copiedNotice'));
+  }
+
+  function updateBookmarkButton() {
+    const btn = state.card?.querySelector('[data-action="bookmark"]');
+    if (!btn) return;
+    const id = btn.dataset.drugId;
+    const saved = Boolean(id && state.bookmarks.has(id));
+    btn.setAttribute('aria-pressed', String(saved));
+    btn.setAttribute('aria-label', t(saved ? 'btnBookmarked' : 'btnBookmark'));
+    btn.title = t(saved ? 'btnBookmarked' : 'btnBookmark');
+    btn.replaceChildren(h('span', { class: 'yc-bookmark-icon', markup: icon(saved ? 'starFill' : 'star') }));
+  }
+
+  async function toggleBookmark(drugId) {
+    if (!drugId) return;
+    const added = !state.bookmarks.has(drugId);
+    if (added) state.bookmarks.add(drugId);
+    else state.bookmarks.delete(drugId);
+    updateBookmarkButton();
+    const key = ui().bookmarksKey || 'yacoolBookmarks';
+    await prefStore.set(key, [...state.bookmarks]);
+    showToast(t(added ? 'bookmarkAdded' : 'bookmarkRemoved'));
+    announce(t(added ? 'bookmarkAdded' : 'bookmarkRemoved'));
   }
 
   // ---------------------------------------------------------------------------
@@ -362,25 +547,107 @@
       h('div', { class: 'yc-brand', markup: LOGO }, h('span', { class: 'yc-brand-name', text: t('brandName') })),
       h(
         'button',
-        { type: 'button', class: 'yc-close', 'data-action': 'close', title: t('btnClose') },
+        { type: 'button', class: 'yc-close', 'data-action': 'close', 'aria-label': t('btnClose'), title: t('btnClose') },
         h('span', { class: 'yc-tool-glyph', markup: icon('close') }),
         h('span', { class: 'yc-close-label', text: t('lblClose') }),
       ),
     );
 
-    const toolbar = h(
+    // Merged circular display-settings button + upward glass popover (bottom-left)
+    state.fontBadge = h('span', { class: 'yc-font-badge', 'aria-hidden': 'true', text: '100%' });
+    state.popover = h(
       'div',
-      { class: 'yc-toolbar', role: 'toolbar', 'aria-label': t('toolbarLabel') },
-      toolButton('font-dec', { glyph: 'A−', labelKey: 'lblFontDecrease', descKey: 'btnFontDecrease' }),
-      toolButton('font-inc', { glyph: 'A+', labelKey: 'lblFontIncrease', descKey: 'btnFontIncrease' }),
-      toolButton('contrast', { iconName: 'contrast', labelKey: 'lblContrast', descKey: 'btnContrast', attrs: { 'aria-pressed': 'false' } }),
-      toolButton('speak', { iconName: 'speaker', labelKey: 'lblSpeak', descKey: 'btnSpeak', attrs: { 'aria-pressed': 'false' } }),
+      { class: 'yc-popover', id: 'yc-tools-popover', role: 'toolbar', 'aria-label': t('toolbarLabel'), hidden: true },
+      h(
+        'div',
+        { class: 'yc-pop-row' },
+        h(
+          'button',
+          { type: 'button', class: 'yc-pop-btn', 'data-action': 'font-dec', title: t('btnFontDecrease'), 'aria-label': t('btnFontDecrease') },
+          h('span', { class: 'yc-pop-glyph', 'aria-hidden': 'true', text: 'A−' }),
+          h('span', { class: 'yc-pop-label', text: t('lblFontDecrease') }),
+        ),
+        state.fontBadge,
+        h(
+          'button',
+          { type: 'button', class: 'yc-pop-btn', 'data-action': 'font-inc', title: t('btnFontIncrease'), 'aria-label': t('btnFontIncrease') },
+          h('span', { class: 'yc-pop-glyph', 'aria-hidden': 'true', text: 'A+' }),
+          h('span', { class: 'yc-pop-label', text: t('lblFontIncrease') }),
+        ),
+      ),
+      h(
+        'div',
+        { class: 'yc-swatch-row', role: 'group', 'aria-label': t('lblTheme') },
+        ...[
+          { id: 'default', key: 'themeDefault' },
+          { id: 'sepia', key: 'themeSepia' },
+          { id: 'mint', key: 'themeMint' },
+          { id: 'dark', key: 'themeDark' },
+          { id: 'contrast', key: 'themeContrast' },
+        ].map((th) =>
+          h('button', {
+            type: 'button',
+            class: 'yc-swatch',
+            'data-action': 'theme',
+            'data-theme': th.id,
+            'aria-pressed': String(th.id === 'default'),
+            'aria-label': t(th.key),
+            title: t(th.key),
+          }),
+        ),
+      ),
+      h(
+        'button',
+        { type: 'button', class: 'yc-pop-contrast', 'data-action': 'contrast', title: t('btnContrast'), 'aria-pressed': 'false' },
+        h('span', { class: 'yc-tool-glyph', markup: icon('contrast') }),
+        h('span', { text: t('lblContrast') }),
+      ),
     );
 
+    const toolsWrap = h(
+      'div',
+      { class: 'yc-tools-wrap' },
+      state.popover,
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'yc-fab yc-fab-tools',
+          'data-action': 'tools-toggle',
+          'aria-expanded': 'false',
+          'aria-controls': 'yc-tools-popover',
+          'aria-label': t('btnTools'),
+          title: t('btnTools'),
+        },
+        h('span', { class: 'yc-fab-aa', 'aria-hidden': 'true', text: 'Aa' }),
+      ),
+    );
+
+    // Separate voice button positioned right next to the circle button at bottom-left
+    const voiceBtn = h(
+      'button',
+      {
+        type: 'button',
+        class: 'yc-fab yc-fab-voice',
+        'data-action': 'speak',
+        'aria-pressed': 'false',
+        title: t('btnSpeak'),
+      },
+      h('span', { class: 'yc-fab-icon', markup: icon('speaker') }),
+      h('span', { class: 'yc-fab-label', text: t('lblSpeak') }),
+    );
+
+    const dock = h('div', { class: 'yc-dock' }, toolsWrap, voiceBtn);
+
     state.panel = h('div', { class: 'yc-panel', id: 'yc-panel' });
-    state.body = h('div', { class: 'yc-body', tabindex: '0', 'aria-label': t('brandName') });
+    state.body = h('div', { class: 'yc-body' });
     state.live = h('div', { class: 'yc-sr-only', 'aria-live': 'polite', role: 'status' });
     state.toast = h('div', { class: 'yc-toast', role: 'status', hidden: true });
+
+    const resizeHandle =
+      state.options.mode === 'page'
+        ? null
+        : h('div', { class: 'yc-resize-handle', title: t('resizeHint'), 'aria-hidden': 'true' });
 
     const card = h(
       'section',
@@ -393,8 +660,9 @@
         lang: 'th',
       },
       header,
-      toolbar,
       state.body,
+      dock,
+      resizeHandle,
       state.toast,
       state.live,
     );
@@ -404,7 +672,10 @@
 
     card.addEventListener('click', onCardClick);
     card.addEventListener('keydown', onCardKeydown);
-    if (state.options.mode !== 'page') enableDrag(header);
+    if (state.options.mode !== 'page') {
+      enableDrag(header);
+      if (resizeHandle) enableResize(resizeHandle);
+    }
     return card;
   }
 
@@ -432,7 +703,7 @@
         state.tabs.push(tab);
         tablist.append(tab);
       });
-      state.body.append(h('p', { class: 'yc-tabs-label', text: t('resultsTabsLabel') }), tablist);
+      state.body.append(tablist);
       state.panel.setAttribute('role', 'tabpanel');
     } else {
       state.panel.removeAttribute('role');
@@ -444,15 +715,11 @@
   }
 
   function buildFooter() {
-    const footer = h(
+    return h(
       'div',
       { class: 'yc-footer', 'data-tts-group': '' },
       h('p', { class: 'yc-disclaimer', icon: 'info' }, h('span', { 'data-tts': '', text: t('disclaimer') })),
     );
-    if (state.payload.meta?.status === 'draft') {
-      footer.append(h('p', { class: 'yc-draft', text: t('draftNotice') }));
-    }
-    return footer;
   }
 
   function selectResult(index, { focus = true } = {}) {
@@ -472,7 +739,25 @@
     state.body.scrollTop = 0;
   }
 
+  function selectSection(index, { focus = false } = {}) {
+    if (state.secTabs.length === 0) return;
+    state.activeSec = Math.min(Math.max(index, 0), state.secTabs.length - 1);
+    state.secTabs.forEach((tab, i) => {
+      const selected = i === state.activeSec;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    state.secPanels.forEach((panel, i) => {
+      panel.hidden = i !== state.activeSec;
+    });
+    if (focus && state.secTabs[state.activeSec]) state.secTabs[state.activeSec].focus();
+  }
+
   function renderPanelContent(result) {
+    state.secTabs = [];
+    state.secPanels = [];
+    state.activeSec = 0;
+
     const { error } = state.payload;
     if (error) {
       return [
@@ -495,32 +780,132 @@
       ];
     }
 
+    const queryText = shorten(state.payload.query, 28);
+    const saved = Boolean(result.id && state.bookmarks.has(result.id));
+    const tagMap = {
+      household: 'tagHousehold',
+      dangerous: 'tagDangerous',
+      controlled: 'tagControlled',
+      external: 'tagExternal',
+    };
+    const tagKey = result.safetyTag ? tagMap[result.safetyTag] : null;
     const nodes = [
       h(
         'div',
         { class: 'yc-heading', 'data-tts-group': '' },
-        h('h2', { class: 'yc-title', id: 'yc-title', tabindex: '-1', 'data-tts': '', text: result.title }),
+        queryText || tagKey
+          ? h(
+              'div',
+              { class: 'yc-meta-row' },
+              queryText
+                ? h(
+                    'span',
+                    { class: 'yc-query-pill', title: `${t('highlightedLabel')}: ${state.payload.query}` },
+                    h('span', { class: 'yc-query-icon', markup: icon('search') }),
+                    h('span', { text: `“${queryText}”` }),
+                  )
+                : null,
+              tagKey ? h('span', { class: `yc-safety-tag yc-tag-${result.safetyTag}`, text: t(tagKey) }) : null,
+            )
+          : null,
+        h(
+          'div',
+          { class: 'yc-title-row' },
+          h('h2', { class: 'yc-title', id: 'yc-title', tabindex: '-1', 'data-tts': '', text: result.title }),
+          h(
+            'div',
+            { class: 'yc-title-actions' },
+            h(
+              'button',
+              {
+                type: 'button',
+                class: 'yc-copy-btn',
+                'data-action': 'copy',
+                'aria-label': t('btnCopy'),
+                title: t('btnCopy'),
+              },
+              h('span', { class: 'yc-bookmark-icon', markup: icon('copy') }),
+            ),
+            h(
+              'button',
+              {
+                type: 'button',
+                class: 'yc-bookmark-btn',
+                'data-action': 'bookmark',
+                'data-drug-id': result.id,
+                'aria-pressed': String(saved),
+                'aria-label': t(saved ? 'btnBookmarked' : 'btnBookmark'),
+                title: t(saved ? 'btnBookmarked' : 'btnBookmark'),
+              },
+              h('span', { class: 'yc-bookmark-icon', markup: icon(saved ? 'starFill' : 'star') }),
+            ),
+          ),
+        ),
         result.subtitle ? h('p', { class: 'yc-subtitle', lang: 'en', 'data-tts': '', text: result.subtitle }) : null,
-        result.category ? h('p', { class: 'yc-chip', text: result.category }) : null,
-        result.summary ? h('p', { class: 'yc-summary', 'data-tts': '', text: result.summary }) : null,
       ),
     ];
 
-    for (const section of result.sections || []) {
-      nodes.push(
+    const sections = result.sections || [];
+    if (sections.length > 1) {
+      const secTablist = h('div', { class: 'yc-sec-tabs', role: 'tablist', 'aria-label': result.title });
+      sections.forEach((section, index) => {
+        const secTab = h(
+          'button',
+          {
+            type: 'button',
+            class: `yc-sec-tab yc-tone-${section.tone || 'neutral'}`,
+            role: 'tab',
+            id: `yc-sec-tab-${section.key}`,
+            'aria-controls': `yc-sec-panel-${section.key}`,
+            'aria-selected': String(index === 0),
+            tabindex: index === 0 ? '0' : '-1',
+            'data-sec-index': String(index),
+          },
+          h('span', { class: 'yc-sec-tab-icon', markup: icon(section.icon) }),
+          h('span', { class: 'yc-sec-tab-label', text: section.label }),
+        );
+        state.secTabs.push(secTab);
+        secTablist.append(secTab);
+      });
+      nodes.push(secTablist);
+    }
+
+    sections.forEach((section, index) => {
+      const panel = h(
+        'section',
+        {
+          class: `yc-section yc-tone-${section.tone || 'neutral'}`,
+          id: `yc-sec-panel-${section.key}`,
+          role: sections.length > 1 ? 'tabpanel' : null,
+          'aria-labelledby': sections.length > 1 ? `yc-sec-tab-${section.key}` : `yc-sec-${section.key}`,
+          'data-sec-index': String(index),
+          'data-tts-group': '',
+          hidden: sections.length > 1 && index !== 0,
+        },
         h(
-          'section',
-          { class: `yc-section yc-tone-${section.tone || 'neutral'}`, 'data-tts-group': '', 'aria-labelledby': `yc-sec-${section.key}` },
+          'h3',
+          { class: sections.length > 1 ? 'yc-section-title yc-sr-only' : 'yc-section-title', id: `yc-sec-${section.key}` },
+          sections.length > 1 ? null : h('span', { class: 'yc-section-icon', markup: icon(section.icon) }),
+          h('span', { 'data-tts': '', text: section.label }),
+        ),
+        h('ul', { class: 'yc-list' }, section.items.map((item) => h('li', { 'data-tts': '', text: item }))),
+        ...(section.subSections || []).map((sub) =>
           h(
-            'h3',
-            { class: 'yc-section-title', id: `yc-sec-${section.key}` },
-            h('span', { class: 'yc-section-icon', markup: icon(section.icon) }),
-            h('span', { 'data-tts': '', text: section.label }),
+            'div',
+            { class: 'yc-subsection' },
+            h(
+              'h4',
+              { class: 'yc-subsection-title' },
+              h('span', { class: 'yc-section-icon', markup: icon(sub.icon) }),
+              h('span', { 'data-tts': '', text: sub.label }),
+            ),
+            h('ul', { class: 'yc-list' }, sub.items.map((item) => h('li', { 'data-tts': '', text: item }))),
           ),
-          h('ul', { class: 'yc-list' }, section.items.map((item) => h('li', { 'data-tts': '', text: item }))),
         ),
       );
-    }
+      state.secPanels.push(panel);
+      nodes.push(panel);
+    });
     return nodes;
   }
 
@@ -533,15 +918,24 @@
   // Events
   // ---------------------------------------------------------------------------
   function onCardClick(event) {
+    if (state.toolsOpen && !event.target.closest('.yc-tools-wrap')) toggleTools(false);
+
     const tab = event.target.closest('.yc-tab');
     if (tab) { selectResult(Number(tab.dataset.index)); return; }
+
+    const secTab = event.target.closest('.yc-sec-tab');
+    if (secTab) { selectSection(Number(secTab.dataset.secIndex), { focus: true }); return; }
 
     const button = event.target.closest('[data-action]');
     if (!button || button.disabled) return;
     switch (button.dataset.action) {
+      case 'tools-toggle': toggleTools(); break;
       case 'font-dec': applyFontStep(state.fontStep - 1); break;
       case 'font-inc': applyFontStep(state.fontStep + 1); break;
+      case 'theme': applyTheme(button.dataset.theme); break;
       case 'contrast': applyContrast(!state.contrast); break;
+      case 'bookmark': toggleBookmark(button.dataset.drugId); break;
+      case 'copy': copyActiveResult(); break;
       case 'speak': if (tts.speaking) tts.stop(); else tts.start(); break;
       case 'close': close(); break;
       default: break;
@@ -551,7 +945,45 @@
   function onCardKeydown(event) {
     if (event.key === 'Escape') {
       event.stopPropagation();
-      close();
+      if (state.toolsOpen) {
+        toggleTools(false);
+        state.card?.querySelector('[data-action="tools-toggle"]')?.focus();
+      } else {
+        close();
+      }
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusable = [...state.card.querySelectorAll('button:not(:disabled)')].filter(
+        (el) => el.tabIndex >= 0 && el.offsetParent !== null,
+      );
+      if (focusable.length === 0) return;
+      const root = state.card.getRootNode();
+      const active = root.activeElement;
+      const idx = focusable.indexOf(active);
+      if (idx === -1) {
+        event.preventDefault();
+        (event.shiftKey ? focusable[focusable.length - 1] : focusable[0]).focus();
+      } else if (!event.shiftKey && idx === focusable.length - 1) {
+        event.preventDefault();
+        focusable[0].focus();
+      } else if (event.shiftKey && idx === 0) {
+        event.preventDefault();
+        focusable[focusable.length - 1].focus();
+      }
+      return;
+    }
+    const secTab = event.target.closest?.('.yc-sec-tab');
+    if (secTab && state.secTabs.length >= 2) {
+      const last = state.secTabs.length - 1;
+      const moves = { ArrowRight: state.activeSec + 1, ArrowLeft: state.activeSec - 1, Home: 0, End: last };
+      if (event.key in moves) {
+        event.preventDefault();
+        let next = moves[event.key];
+        if (next > last) next = 0;
+        if (next < 0) next = last;
+        selectSection(next, { focus: true });
+      }
       return;
     }
     const tab = event.target.closest?.('.yc-tab');
@@ -588,6 +1020,35 @@
     };
     handle.addEventListener('pointerup', end);
     handle.addEventListener('pointercancel', end);
+  }
+
+  function enableResize(handle) {
+    let start = null;
+    handle.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      const rect = state.card.getBoundingClientRect();
+      start = { x: event.clientX, y: event.clientY, width: rect.width, height: rect.height };
+      try { handle.setPointerCapture(event.pointerId); } catch { /* synthetic events */ }
+      handle.classList.add('yc-resizing');
+    });
+    handle.addEventListener('pointermove', (event) => {
+      if (!start) return;
+      applyWindowSize(
+        { width: start.width + (event.clientX - start.x), height: start.height + (event.clientY - start.y) },
+        { save: false },
+      );
+    });
+    const end = (event) => {
+      if (!start) return;
+      start = null;
+      handle.classList.remove('yc-resizing');
+      if (handle.hasPointerCapture?.(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+      savePrefs();
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    handle.addEventListener('dblclick', () => applyWindowSize(null, { save: true }));
   }
 
   // ---------------------------------------------------------------------------
@@ -641,6 +1102,7 @@
   // Public API
   // ---------------------------------------------------------------------------
   async function show(payload, options = {}) {
+    ensureBundledFonts(options.fontsBase);
     const anchor = options.mode === 'page' ? null : (options.anchor ?? getSelectionRect());
     const previousFocus = state.card ? state.restoreFocus : document.activeElement;
     close({ restoreFocus: false, notify: false }); // replace any card already open
@@ -679,10 +1141,21 @@
     (options.container || document.body || document.documentElement).append(host);
     state.host = host;
 
-    const prefs = ui().prefKey ? await prefStore.get(ui().prefKey) : null;
+    const [prefs, savedBookmarks] = await Promise.all([
+      ui().prefKey ? prefStore.get(ui().prefKey) : null,
+      prefStore.get(ui().bookmarksKey || 'yacoolBookmarks'),
+    ]);
     if (state.card !== card) return; // closed or replaced while loading prefs
+    state.rawPrefs = prefs && typeof prefs === 'object' ? { ...prefs } : {};
+    state.bookmarks = new Set(Array.isArray(savedBookmarks) ? savedBookmarks : []);
+    state.ttsRate = typeof prefs?.ttsRate === 'number' ? prefs.ttsRate : null;
+    state.closeOnOutsideClick = Boolean(prefs?.closeOnOutsideClick);
+    updateBookmarkButton();
     applyFontStep(prefs?.fontStep ?? state.fontStep, { save: false, speak: false });
-    applyContrast(Boolean(prefs?.highContrast), { save: false, speak: false });
+    applyFontFamily(prefs?.fontFamily ?? ui().defaultFont ?? 'plex', { save: false });
+    if (prefs?.windowSize) applyWindowSize(prefs.windowSize, { save: false });
+    const initialTheme = prefs?.theme || (prefs?.highContrast ? 'contrast' : (ui().defaultTheme || 'default'));
+    applyTheme(initialTheme, { save: false, speak: false });
 
     // Wait for layout (and for a <link> stylesheet if used) so we measure real sizes.
     await nextFrame();
@@ -693,6 +1166,34 @@
 
     listen(window, 'resize', keepInViewport);
     listen(window, 'pagehide', () => tts.stop());
+    listen(document, 'pointerdown', (event) => {
+      if (!state.closeOnOutsideClick || state.options.mode === 'page' || !state.host) return;
+      if (!event.composedPath().includes(state.host)) close();
+    }, true);
+
+    if (ext?.storage?.onChanged) {
+      const onStorageChange = (changes, area) => {
+        if (area !== 'sync' || !state.card) return;
+        const pk = ui().prefKey;
+        if (pk && changes[pk]?.newValue) {
+          const p = changes[pk].newValue;
+          state.rawPrefs = { ...p };
+          if (typeof p.fontStep === 'number') applyFontStep(p.fontStep, { save: false, speak: false });
+          if (p.fontFamily) applyFontFamily(p.fontFamily, { save: false });
+          if (p.theme) applyTheme(p.theme, { save: false, speak: false });
+          if (typeof p.ttsRate === 'number') state.ttsRate = p.ttsRate;
+          state.closeOnOutsideClick = Boolean(p.closeOnOutsideClick);
+          if (p.windowSize === null) applyWindowSize(null, { save: false });
+        }
+        const bk = ui().bookmarksKey || 'yacoolBookmarks';
+        if (changes[bk]) {
+          state.bookmarks = new Set(Array.isArray(changes[bk].newValue) ? changes[bk].newValue : []);
+          updateBookmarkButton();
+        }
+      };
+      ext.storage.onChanged.addListener(onStorageChange);
+      state.cleanups.push(() => ext.storage.onChanged.removeListener(onStorageChange));
+    }
   }
 
   function close({ restoreFocus = true, notify = true } = {}) {
@@ -702,7 +1203,10 @@
     state.host.remove();
     const focusTarget = state.restoreFocus;
     const onClose = state.options.onClose;
-    Object.assign(state, { host: null, card: null, body: null, panel: null, live: null, toast: null, tabs: [] });
+    Object.assign(state, {
+      host: null, card: null, body: null, panel: null, live: null, toast: null,
+      popover: null, fontBadge: null, toolsOpen: false, tabs: [], secTabs: [], secPanels: [], rawPrefs: {},
+    });
     if (restoreFocus && focusTarget && typeof focusTarget.focus === 'function' && focusTarget.isConnected) {
       try { focusTarget.focus({ preventScroll: true }); } catch { /* ignore */ }
     }

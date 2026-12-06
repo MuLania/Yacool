@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yacool — 5 New UI Design Concepts</title>
+  <link rel="stylesheet" href="../extension/fonts.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --font-ibm: 'IBM Plex Sans Thai', 'Sarabun', system-ui, sans-serif;
+      --font-sarabun: 'Sarabun', 'IBM Plex Sans Thai', system-ui, sans-serif;
+      --font-noto: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, sans-serif;
+      --font-prompt: 'Prompt', 'IBM Plex Sans Thai', system-ui, sans-serif;
+      --ui-scale: 1;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-ibm);
+      background: #F4F6F9;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.scale-large { --ui-scale: 1.15; }
+
+    /* ===== Top Showcase Control Bar ===== */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      height: 54px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      color: #F8FAFC;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+      font-size: 13px;
+    }
+    body.hide-bar .studio-bar { display: none; }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .studio-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #38BDF8, #0284C7);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .concept-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .concept-tab {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: #CBD5E1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .concept-tab:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .concept-tab.active {
+      background: #38BDF8;
+      border-color: #38BDF8;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .studio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .studio-select, .studio-btn {
+      background: rgba(255,255,255,0.08);
+      color: #F8FAFC;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .studio-select option { color: #0F172A; background: #fff; }
+    .studio-btn.active { background: #F59E0B; color: #0F172A; border-color: #F59E0B; font-weight: 700; }
+
+    /* ===== Simulated Thai Health Webpage Background ===== */
+    .stage {
+      position: relative;
+      min-height: calc(100vh - 54px);
+      display: flex;
+      justify-content: center;
+      padding: 32px 28px 48px;
+    }
+    body.hide-bar .stage { min-height: 100vh; }
+
+    .mock-webpage {
+      width: 100%;
+      max-width: 1080px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+      transition: padding-right 0.25s ease;
+    }
+    .stage.mode-drawer .mock-webpage {
+      max-width: none;
+      margin-right: 416px;
+    }
+    .mock-browser-bar {
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; }
+    .dots span:first-child { background: #FCA5A5; }
+    .dots span:nth-child(2) { background: #FCD34D; }
+    .dots span:nth-child(3) { background: #86EFAC; }
+    .url-pill {
+      flex: 1;
+      max-width: 480px;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 4px 14px;
+      color: #475569;
+      font-size: 12px;
+    }
+    .mock-article {
+      padding: 36px 56px 56px;
+      max-width: 780px;
+      line-height: 1.85;
+      color: #334155;
+      font-size: 16.5px;
+    }
+    .mock-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #0284C7;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .mock-article h1 {
+      font-family: var(--font-prompt);
+      font-size: 28px;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 0 0 14px;
+    }
+    .mock-meta {
+      font-size: 13px;
+      color: #64748B;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .mock-article p { margin: 0 0 18px; }
+    mark.hl {
+      background: #FEF08A;
+      color: #0F172A;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px #FACC15;
+    }
+    .dim-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.18);
+      backdrop-filter: blur(1.5px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .stage.has-dim .dim-overlay { opacity: 1; }
+
+    /* Concept Banner Tag inside Stage */
+    .concept-caption {
+      position: fixed;
+      left: 22px;
+      bottom: 18px;
+      z-index: 9000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      max-width: 310px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .concept-caption strong { display: block; color: #0F172A; font-size: 13px; margin-bottom: 2px; }
+
+    /* Shared interactive toast inside concept */
+    .yc-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 24px;
+      z-index: 9999;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .yc-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* =====================================================================
+       CONCEPT 1: SMART RX PHARMACY LABEL (ฉลากยาอัจฉริยะ)
+       Warm ivory tactile Rx slip, traffic-light safety strip, 3 big dosage
+       metric tiles, zero tabs, bottom tactile audio bar.
+       ===================================================================== */
+    .c1-card {
+      position: absolute;
+      top: 96px;
+      right: 68px;
+      width: 420px;
+      background: #FCFBF7;
+      border: 1.5px solid #DED5C3;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(30, 24, 15, 0.16), 0 4px 12px rgba(30,24,15,0.06);
+      overflow: hidden;
+      font-family: var(--font-sarabun);
+      color: #1F2937;
+      z-index: 100;
+    }
+    .c1-safety-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      font-size: calc(13px * var(--ui-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .c1-safety-strip.dangerous { background: #B45309; color: #FFFBEB; }
+    .c1-safety-strip.household { background: #047857; color: #ECFDF5; }
+    .c1-safety-strip.prescription { background: #1D4ED8; color: #EFF6FF; }
+    .c1-top-actions { display: flex; align-items: center; gap: 6px; }
+    .c1-icon-btn {
+      background: rgba(255,255,255,0.2);
+      border: 0;
+      color: inherit;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .c1-icon-btn:hover { background: rgba(255,255,255,0.32); }
+
+    .c1-body { padding: 18px 20px 16px; }
+    .c1-rx-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .c1-title {
+      font-size: calc(25px * var(--ui-scale));
+      font-weight: 700;
+      line-height: 1.2;
+      color: #111827;
+      margin: 0;
+    }
+    .c1-subtitle {
+      font-size: calc(13.5px * var(--ui-scale));
+      color: #57534E;
+      margin-top: 3px;
+    }
+    .c1-match-chip {
+      background: #EFECE3;
+      color: #44403C;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 3 Hero Metric Tiles */
+    .c1-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .c1-metric {
+      background: #FFFFFF;
+      border: 1px solid #E7E0D3;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .c1-metric-val {
+      font-size: calc(15.5px * var(--ui-scale));
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+    .c1-metric-lbl {
+      font-size: calc(11.5px * var(--ui-scale));
+      color: #78716C;
+      margin-top: 3px;
+    }
+    .c1-metric.highlight {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+    }
+    .c1-metric.highlight .c1-metric-val { color: #9A3412; }
+
+    .c1-perf-line {
+      border-top: 1.5px dashed #D6CEC0;
+      margin: 14px 0;
+    }
+    .c1-sec-label {
+      font-size: calc(12px * var(--ui-scale));
+      font-weight: 700;
+      color: #78716C;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .c1-text {
+      font-size: calc(14.5px * var(--ui-scale));
+      line-height: 1.6;
+      color: #1F2937;
+      margin: 0;
+    }
+    .c1-warn-stamp {
+      margin-top: 12px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+    .c1-warn-stamp .c1-sec-label { color: #991B1B; }
+    .c1-missed-row {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: #F5F2EA;
+      border-radius: 10px;
+      font-size: calc(13.5px * var(--ui-scale));
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .c1-audio-bar {
+      background: #EFEBE0;
+      border-top: 1px solid #DFD7C8;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .c1-play-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1C1917;
+      color: #FAF8F5;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: calc(13.5px * var(--ui-scale));
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .c1-play-btn:hover { background: #292524; }
+    .c1-wave {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      margin-left: auto;
+      height: 14px;
+    }
+    .c1-wave i {
+      display: block;
+      width: 2.5px;
+      background: #FBBF24;
+      border-radius: 2px;
+    }
+    .c1-font-ctrl {
+      display: flex;
+      gap: 4px;
+    }
+    .c1-font-ctrl button {
+      background: #FFFFFF;
+      border: 1px solid #D6CEC0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: #1F2937;
+    }
+
+    /* =====================================================================
+       CONCEPT 2: BENTO HEALTH GRID (แดชบอร์ดโมดูล 2x2)
+       Apple Health / iOS Widget style, 4 visible tiles at once, zero tabs.
+       ===================================================================== */
+    .c2-card {
+      position: absolute;
+      top: 84px;
+      right: 24px;
+      width: 565px;
+      background: rgba(241, 245, 249, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.85);
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(148,163,184,0.22);
+      border-radius: 28px;
+      padding: 18px;
+      z-index: 100;
+      font-family: var(--font-ibm);
+    }
+    .c2-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 6px 14px;
+    }
+    .c2-id h2 {
+      font-family: var(--font-prompt);
+      font-size: calc(22px * var(--ui-scale));
+      margin: 0;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .c2-badge {
+      font-family: var(--font-ibm);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .c2-badge.dangerous { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .c2-badge.household { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .c2-badge.prescription { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .c2-sub { font-size: 13px; color: #475569; margin-top: 2px; }
+    .c2-actions { display: flex; align-items: center; gap: 6px; }
+    .c2-pill-btn {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+      border-radius: 999px;
+      height: 34px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .c2-pill-btn.primary { background: #0284C7; border-color: #0284C7; color: #fff; }
+    .c2-pill-btn.icon { width: 34px; padding: 0; justify-content: center; }
+
+    .c2-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 12px;
+    }
+    .c2-tile {
+      border-radius: 20px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .c2-tile-title {
+      font-family: var(--font-prompt);
+      font-size: calc(13px * var(--ui-scale));
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .c2-tile-body {
+      font-size: calc(14px * var(--ui-scale));
+      line-height: 1.55;
+      margin: 0;
+    }
+    .c2-tile-uses {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: #1E293B;
+    }
+    .c2-tile-uses .c2-tile-title { color: #0369A1; }
+    .c2-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .c2-chip {
+      background: #E0F2FE;
+      color: #075985;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .c2-tile-dose {
+      background: linear-gradient(145deg, #0F2942, #164E63);
+      color: #F8FAFC;
+    }
+    .c2-tile-dose .c2-tile-title { color: #7DD3FC; }
+    .c2-dose-big {
+      font-family: var(--font-prompt);
+      font-size: calc(18px * var(--ui-scale));
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+    .c2-dose-rule {
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: calc(13px * var(--ui-scale));
+      color: #E0F2FE;
+    }
+
+    .c2-tile-warn {
+      background: #FFF1F2;
+      border: 1.5px solid #FECDD3;
+      color: #881337;
+    }
+    .c2-tile-warn .c2-tile-title { color: #BE123C; }
+
+    .c2-tile-missed {
+      background: #FEF9EC;
+      border: 1.5px solid #FDE68A;
+      color: #78350F;
+    }
+    .c2-tile-missed .c2-tile-title { color: #B45309; }
+
+    /* =====================================================================
+       CONCEPT 3: RIGHT-EDGE READING COMPANION (แถบสไลด์ข้างจอ)
+       Full-height docked panel that never covers the highlighted article!
+       ===================================================================== */
+    .c3-drawer {
+      position: fixed;
+      top: 54px;
+      right: 0;
+      bottom: 0;
+      width: 416px;
+      background: #FFFFFF;
+      border-left: 1px solid #CBD5E1;
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      font-family: var(--font-noto);
+    }
+    body.hide-bar .c3-drawer { top: 0; }
+    .c3-top {
+      padding: 12px 18px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F8FAFC;
+      font-size: 13px;
+    }
+    .c3-query { color: #0F172A; font-weight: 600; }
+    .c3-tools { display: flex; align-items: center; gap: 6px; }
+    .c3-btn-sm {
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      color: #334155;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .c3-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+    .c3-safety {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .c3-safety.dangerous { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .c3-safety.household { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .c3-safety.prescription { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .c3-title {
+      font-size: calc(24px * var(--ui-scale));
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0;
+    }
+    .c3-generic { font-size: 14px; color: #64748B; margin: 2px 0 14px; }
+    .c3-primary-cta {
+      width: 100%;
+      background: #0F766E;
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: calc(14px * var(--ui-scale));
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .c3-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .c3-sec-btn {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #1E293B;
+      border-radius: 10px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .c3-chapter {
+      padding: 14px 0;
+      border-top: 1px solid #E2E8F0;
+    }
+    .c3-chap-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .c3-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F766E;
+      background: #CCFBF1;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .c3-chap-head.warn .c3-num { color: #B91C1C; background: #FEE2E2; }
+    .c3-chap-title { font-size: calc(14.5px * var(--ui-scale)); font-weight: 700; color: #0F172A; }
+    .c3-chap-body {
+      font-size: calc(14.5px * var(--ui-scale));
+      line-height: 1.72;
+      color: #334155;
+      margin: 0;
+    }
+    .c3-dock {
+      border-top: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      padding: 11px 18px;
+      font-size: 12.5px;
+    }
+    .c3-dock-lbl { color: #64748B; font-weight: 600; margin-bottom: 6px; }
+    .c3-dock-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .c3-dock-chip {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0F172A;
+      cursor: pointer;
+    }
+    .c3-dock-chip.active { background: #0F766E; color: #fff; border-color: #0F766E; }
+
+    /* =====================================================================
+       CONCEPT 4: SPOTLIGHT HUD / COMMAND PALETTE (สไตล์ Raycast / Arc)
+       Dark glass floating HUD, top command search bar, left vertical icon rail.
+       ===================================================================== */
+    .c4-hud {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 20px;
+      box-shadow: 0 32px 80px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #F1F5F9;
+      overflow: hidden;
+      z-index: 100;
+      font-family: var(--font-ibm);
+    }
+    .c4-searchbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(30, 41, 59, 0.55);
+    }
+    .c4-search-icon { font-size: 16px; color: #38BDF8; }
+    .c4-cmd-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    .c4-cmd-hint { font-size: 12.5px; color: #94A3B8; margin-left: 6px; }
+    .c4-safety-glow {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .c4-safety-glow.dangerous { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .c4-safety-glow.household { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .c4-safety-glow.prescription { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .c4-main {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      min-height: 300px;
+    }
+    .c4-rail {
+      background: rgba(15, 23, 42, 0.7);
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .c4-rail-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94A3B8;
+      border-radius: 12px;
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .c4-rail-btn span.ico { font-size: 17px; }
+    .c4-rail-btn:hover { background: rgba(255,255,255,0.06); color: #F8FAFC; }
+    .c4-rail-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7DD3FC;
+    }
+    .c4-rail-div { height: 1px; background: rgba(148,163,184,0.16); margin: 4px 8px; }
+
+    .c4-pane { padding: 20px 22px; }
+    .c4-pane-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .c4-pane-head h2 {
+      font-size: calc(23px * var(--ui-scale));
+      margin: 0;
+      color: #FFFFFF;
+    }
+    .c4-pane-head span { font-size: 13.5px; color: #94A3B8; }
+    .c4-block {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+    .c4-block.warn {
+      background: rgba(127, 29, 29, 0.25);
+      border-color: rgba(248, 113, 113, 0.32);
+    }
+    .c4-block-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #38BDF8;
+      margin-bottom: 4px;
+    }
+    .c4-block.warn .c4-block-lbl { color: #FCA5A5; }
+    .c4-block p {
+      margin: 0;
+      font-size: calc(14.5px * var(--ui-scale));
+      line-height: 1.6;
+      color: #E2E8F0;
+    }
+
+    .c4-footer {
+      padding: 10px 18px;
+      background: rgba(2, 6, 23, 0.55);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .c4-kbd-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    kbd {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 11px;
+      color: #E2E8F0;
+      margin-right: 4px;
+    }
+
+    /* =====================================================================
+       CONCEPT 5: TWO-STAGE MICRO-PILL -> CONVERSATIONAL SHEET (มินิมอล 2 จังหวะ)
+       Stage 1: Compact 2-line summary card; Stage 2: Friendly Q&A sheet.
+       ===================================================================== */
+    .c5-wrap {
+      position: absolute;
+      top: 76px;
+      right: 52px;
+      width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 100;
+      font-family: var(--font-ibm);
+    }
+    .c5-stage-tag {
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #065F46;
+      background: #D1FAE5;
+      border: 1px solid #6EE7B7;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .c5-micro {
+      background: #FFFFFF;
+      border: 1.5px solid #A7F3D0;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 36px rgba(6, 78, 59, 0.12);
+    }
+    .c5-micro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .c5-micro-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-prompt);
+      font-size: calc(18px * var(--ui-scale));
+      font-weight: 600;
+      color: #064E3B;
+    }
+    .c5-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .c5-dot.dangerous { background: #F59E0B; box-shadow: 0 0 0 3px #FEF3C7; }
+    .c5-dot.household { background: #10B981; box-shadow: 0 0 0 3px #D1FAE5; }
+    .c5-dot.prescription { background: #3B82F6; box-shadow: 0 0 0 3px #DBEAFE; }
+
+    .c5-micro-btns { display: flex; gap: 6px; }
+    .c5-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #D1FAE5;
+      background: #ECFDF5;
+      color: #047857;
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .c5-one-liner {
+      font-size: calc(14px * var(--ui-scale));
+      line-height: 1.55;
+      color: #1F2937;
+      margin: 0 0 11px;
+    }
+    .c5-expand-btn {
+      width: 100%;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .c5-sheet {
+      background: #FFFFFF;
+      border: 1px solid #D1FAE5;
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 22px 52px rgba(6, 78, 59, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .c5-sheet.hidden { display: none; }
+    .c5-qa {
+      background: #F8FAFC;
+      border-radius: 13px;
+      padding: 10px 13px;
+      border: 1px solid #E2E8F0;
+    }
+    .c5-qa.warn {
+      background: #FFF1F2;
+      border-color: #FECDD3;
+    }
+    .c5-q {
+      font-size: calc(13px * var(--ui-scale));
+      font-weight: 700;
+      color: #047857;
+      margin-bottom: 3px;
+    }
+    .c5-qa.warn .c5-q { color: #BE123C; }
+    .c5-a {
+      font-size: calc(13.8px * var(--ui-scale));
+      line-height: 1.55;
+      color: #1E293B;
+      margin: 0;
+    }
+    .c5-sheet-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+    .c5-foot-pills { display: flex; gap: 6px; }
+    .c5-foot-pills button {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0F172A;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <div class="studio-logo">ย</div>
+      <span>Yacool · 5 แนวทางดีไซน์ใหม่</span>
+    </div>
+    <nav class="concept-tabs" aria-label="เลือกแนวทางดีไซน์">
+      <button class="concept-tab" data-concept="1">1. ฉลากยาอัจฉริยะ</button>
+      <button class="concept-tab" data-concept="2">2. Bento Grid 2×2</button>
+      <button class="concept-tab" data-concept="3">3. แถบข้างจอ</button>
+      <button class="concept-tab" data-concept="4">4. Spotlight HUD</button>
+      <button class="concept-tab" data-concept="5">5. มินิมอล 2 จังหวะ</button>
+    </nav>
+    <div class="studio-controls">
+      <select id="drugSelect" class="studio-select" aria-label="เลือกยาตัวอย่าง">
+        <option value="ibuprofen">Ibuprofen (ยาอันตราย)</option>
+        <option value="paracetamol">Paracetamol (ยาสามัญฯ)</option>
+        <option value="amoxicillin">Amoxicillin (ยาปฏิชีวนะ)</option>
+      </select>
+      <button id="scaleBtn" class="studio-btn" type="button">Aa ตัวใหญ่</button>
+    </div>
+  </header>
+
+  <main id="stage" class="stage">
+    <div class="dim-overlay"></div>
+
+    <!-- Simulated Thai Health Article -->
+    <article class="mock-webpage" aria-label="ตัวอย่างบทความสุขภาพบนเว็บไซต์">
+      <div class="mock-browser-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url-pill">https://health-article.example.th/pain-and-fever-guide</div>
+      </div>
+      <div class="mock-article">
+        <div class="mock-kicker">บทความสุขภาพ · การดูแลอาการปวดและไข้เบื้องต้น</div>
+        <h1>วิธีเลือกใช้ยาแก้ปวดลดไข้ในบ้านอย่างปลอดภัย</h1>
+        <div class="mock-meta">เผยแพร่เมื่อ 5 ธันวาคม 2569 · อ่าน 3 นาที</div>
+        <p>
+          เมื่อมีอาการปวดศีรษะ ปวดกล้ามเนื้อ หรือมีไข้ หลายคนมักเลือกซื้อยาบรรเทาอาการมารับประทานเอง
+          โดยยาที่พบบ่อยที่สุดคือ <span id="hlParacetamol">Paracetamol</span> สำหรับลดไข้ทั่วไป
+          และในกรณีที่มีการอักเสบร่วมด้วย เช่น ปวดฟัน ปวดประจำเดือน หรือปวดข้อ แพทย์หรือเภสัชกรอาจพิจารณา
+          <mark class="hl" id="hlTarget">Ibuprofen</mark> เพื่อช่วยลดการอักเสบ
+        </p>
+        <p>
+          อย่างไรก็ตาม ยาแก้ปวดกลุ่มลดการอักเสบมีข้อควรระวังเรื่องการระคายเคืองกระเพาะอาหารและผลต่อไต
+          ส่วนอาการเจ็บคอที่เกิดจากการติดเชื้อแบคทีเรียจึงจะใช้ยาปฏิชีวนะเช่น
+          <span id="hlAmox">Amoxicillin</span> ตามคำแนะนำของผู้เชี่ยวชาญเท่านั้น ไม่ควรซื้อมาใช้เองพร่ำเพรื่อ
+        </p>
+        <p>
+          ก่อนรับประทานยาทุกชนิด ควรตรวจสอบชื่อสามัญทางยา ขนาดยาต่อครั้ง ช่วงเวลาที่เหมาะสม
+          และอาการเตือนที่ต้องรีบพบแพทย์ เพื่อให้การใช้ยามีประสิทธิภาพและปลอดภัยสูงสุดสำหรับทุกคนในครอบครัว
+        </p>
+      </div>
+    </article>
+
+    <!-- Dynamic Concept Mount -->
+    <div id="conceptMount"></div>
+
+    <aside id="conceptCaption" class="concept-caption"></aside>
+  </main>
+
+  <div id="toast" class="yc-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DRUGS = {
+      ibuprofen: {
+        id: 'ibuprofen',
+        thai_name: 'ไอบูโพรเฟน',
+        generic_name: 'Ibuprofen',
+        query: 'ibuprofen',
+        drug_class: 'NSAIDs ลดปวดและต้านการอักเสบ',
+        safety_type: 'dangerous',
+        safety_label: 'ยาอันตราย · กินหลังอาหารทันที',
+        one_liner: 'ยาลดปวดและลดการอักเสบ · ต้องกินหลังอาหารทันที ห้ามใช้ถ้าสงสัยไข้เลือดออก',
+        chips: ['ลดปวดอักเสบ', 'ปวดประจำเดือน', 'ปวดฟัน', 'ลดไข้สูง'],
+        metrics: [
+          { val: '200–400 มก.', lbl: 'ขนาดต่อครั้ง', highlight: false },
+          { val: 'วันละ 3 ครั้ง', lbl: 'ความถี่', highlight: false },
+          { val: 'หลังอาหารทันที', lbl: 'เงื่อนไขสำคัญ', highlight: true }
+        ],
+        indications: 'บรรเทาอาการปวดที่มีการอักเสบร่วมด้วย เช่น ปวดประจำเดือน ปวดข้อ ปวดฟัน ปวดไมเกรน และลดไข้สูง',
+        dosage: 'ครั้งละ 200–400 มก. วันละ 3 ครั้ง หลังอาหารทันที และดื่มน้ำ\u200Bตามมาก ๆ',
+        precautions: 'ระคายเคืองกระเพาะอาหาร ห้ามใช้ในผู้ที่มีแผลในทางเดินอาหาร โรคไตระยะรุนแรง หญิงตั้งครรภ์ไตรมาสสุดท้าย และผู้ป่วยสงสัยไข้เลือดออก',
+        missed_dose: 'กินทันทีที่นึกได้หลังมื้ออาหาร หากใกล้รอบถัดไปให้ข้ามไป ห้ามเพิ่มขนาดยาเป็นสองเท่า'
+      },
+      paracetamol: {
+        id: 'paracetamol',
+        thai_name: 'พาราเซตามอล',
+        generic_name: 'Paracetamol',
+        query: 'paracetamol',
+        drug_class: 'Analgesic & Antipyretic',
+        safety_type: 'household',
+        safety_label: 'ยาสามัญประจำบ้าน',
+        one_liner: 'ยาบรรเทาปวดทั่วไปและลดไข้ · กินทุก 4–6 ชม. ระวังอย่ากินซ้ำซ้อนเกินวันละ 8 เม็ด',
+        chips: ['ลดไข้ทั่วไป', 'ปวดศีรษะ', 'ปวดฟัน', 'ไม่กัดกระเพาะ'],
+        metrics: [
+          { val: '1–2 เม็ด', lbl: 'ขนาด (500 มก.)', highlight: false },
+          { val: 'ทุก 4–6 ชม.', lbl: 'เมื่อมีอาการ', highlight: false },
+          { val: '≤ 8 เม็ด/วัน', lbl: 'จำกัดเพื่อตับ', highlight: true }
+        ],
+        indications: 'ยาสามัญประจำบ้านสำหรับบรรเทาอาการปวดระดับเล็กน้อยถึงปานกลาง (ปวดศีรษะ ปวดฟัน ปวดกล้ามเนื้อ) และลดไข้ทั่วไป ไม่ใช่ยาแก้อักเสบ',
+        dosage: 'ผู้ใหญ่ 34–50 กก. กิน 1 เม็ด (500 มก.), >50 กก. กิน 1–2 เม็ด ทุก 4–6 ชั่วโมงเมื่อมีอาการ ไม่เกิน 8 เม็ด (4,000 มก.) ต่อวัน',
+        precautions: 'ห้ามกินเกินขนาดเพราะเป็นพิษต่อตับ ผู้ป่วยโรคตับควรปรึกษาแพทย์ และไม่ควรกินซ้ำซ้อนกับยาแก้หวัดสูตรผสม',
+        missed_dose: 'เป็นยากินตามอาการ หากหายปวดหรือไม่มีไข้แล้วไม่ต้องกินชดเชย'
+      },
+      amoxicillin: {
+        id: 'amoxicillin',
+        thai_name: 'อะม็อกซีซิลลิน',
+        generic_name: 'Amoxicillin',
+        query: 'amoxicillin',
+        drug_class: 'Penicillin Antibiotic',
+        safety_type: 'prescription',
+        safety_label: 'ยาปฏิชีวนะ · กินให้ครบชุด',
+        one_liner: 'ยาฆ่าเชื้อแบคทีเรีย · ต้องกินต่อเนื่องจนหมดชุดตามแพทย์สั่ง (ไม่ใช่ยาแก้เจ็บคอจากไวรัส)',
+        chips: ['ฆ่าเชื้อแบคทีเรีย', 'ทางเดินหายใจ', 'ไซนัส/หูอักเสบ'],
+        metrics: [
+          { val: '500–875 มก.', lbl: 'ขนาดต่อครั้ง', highlight: false },
+          { val: 'ทุก 8–12 ชม.', lbl: 'ตรงเวลา', highlight: false },
+          { val: 'กินจนหมดชุด', lbl: 'กันเชื้อดื้อยา', highlight: true }
+        ],
+        indications: 'ยาปฏิชีวนะฆ่าเชื้อแบคทีเรีย รักษาการติดเชื้อทางเดินหายใจ หูชั้นกลางอักเสบ ไซนัส และทางเดินปัสสาวะ (ไม่ใช่ยาแก้เจ็บคอจากไวรัส)',
+        dosage: 'ครั้งละ 500–875 มก. ทุก 8 หรือ 12 ชั่วโมง ต้องรับประทานติดต่อกันจนหมดตามแพทย์หรือเภสัชกรสั่ง',
+        precautions: 'ห้ามใช้ในผู้แพ้ยากลุ่มเพนิซิลลิน (ผื่น แน่นหน้าอก ปากบวม) และห้ามหยุดยาเองแม้จะหายดีแล้ว เพื่อป้องกันเชื้อดื้อยา',
+        missed_dose: 'กินทันทีที่นึกได้ หากใกล้รอบถัดไปให้เว้นไป ห้ามเพิ่มขนาดยาเป็นสองเท่า'
+      }
+    };
+
+    const CAPTIONS = {
+      1: { title: 'แบบที่ 1 · ฉลากยาอัจฉริยะ (Smart Rx Label)', desc: 'ฟีลกระดาษฉลากยาคลินิกสแกนดิเนเวีย/ญี่ปุ่น ไม่มีแท็บ ชูขนาดยา 3 ช่องใหญ่ด้านบน + แถบฟังเสียงเต็มด้านล่าง' },
+      2: { title: 'แบบที่ 2 · Bento Health Grid 2×2', desc: 'สไตล์ Apple Health Widget แสดง สรรพคุณ / วิธีใช้ / ข้อควรระวัง / เมื่อลืมยา พร้อมกันทั้ง 4 ช่อง ไม่ต้องกดสลับแท็บ' },
+      3: { title: 'แบบที่ 3 · แถบข้างจอ (Edge Side Panel)', desc: 'ชิดขอบขวาของจอ ไม่บังข้อความบนเว็บ อ่านสบายตาเหมือน Notion Peek พร้อมแถบยาที่บันทึกไว้ด้านล่าง' },
+      4: { title: 'แบบที่ 4 · Spotlight HUD (สไตล์ Raycast / Arc)', desc: 'หน้าต่างกระจกเข้มไร้กรอบ มีแถบค้นหาด้านบน + ปุ่มแนวตั้งด้านซ้าย + คีย์ลัดสำหรับผู้ใช้ที่ชอบความเร็ว' },
+      5: { title: 'แบบที่ 5 · มินิมอล 2 จังหวะ (Micro-Pill → Sheet)', desc: 'โผล่เป็นสรุป 1 ประโยคก่อนเพื่อไม่ให้รกตา แล้วค่อยกดขยายเป็นการ์ดถาม-ตอบเมื่ออยากอ่านรายละเอียด' }
+    };
+
+    const state = {
+      concept: 1,
+      drug: 'ibuprofen',
+      large: false,
+      bar: true,
+      bookmarked: new Set(['paracetamol']),
+      c4Tab: 'all', // 'uses' | 'dose' | 'warn' | 'all'
+      c5Expanded: true
+    };
+
+    function parseHash() {
+      const h = (location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      const params = new URLSearchParams(h);
+      const c = Number(params.get('concept'));
+      if (c >= 1 && c <= 5) state.concept = c;
+      const d = params.get('drug');
+      if (d && DRUGS[d]) state.drug = d;
+      state.large = params.get('scale') === 'large';
+      state.bar = params.get('bar') !== '0';
+      if (params.get('c5') === 'collapsed') state.c5Expanded = false;
+    }
+
+    function syncHash() {
+      const p = new URLSearchParams();
+      p.set('concept', String(state.concept));
+      p.set('drug', state.drug);
+      if (state.large) p.set('scale', 'large');
+      if (!state.bar) p.set('bar', '0');
+      history.replaceState(null, '', '#' + p.toString());
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function highlightArticleWord(drugId) {
+      const map = {
+        paracetamol: ['hlParacetamol', 'Paracetamol'],
+        ibuprofen: ['hlTarget', 'Ibuprofen'],
+        amoxicillin: ['hlAmox', 'Amoxicillin']
+      };
+      for (const [key, [elId, text]] of Object.entries(map)) {
+        const node = document.getElementById(elId);
+        if (!node) continue;
+        if (key === drugId) {
+          node.outerHTML = `<mark class="hl" id="${elId}">${text}</mark>`;
+        } else {
+          node.outerHTML = `<span id="${elId}">${text}</span>`;
+        }
+      }
+    }
+
+    function renderConcept1(d, isSaved) {
+      return `
+        <section class="c1-card" aria-label="แบบที่ 1 ฉลากยาอัจฉริยะ">
+          <div class="c1-safety-strip ${d.safety_type}">
+            <span>● ${d.safety_label}</span>
+            <div class="c1-top-actions">
+              <button class="c1-icon-btn" data-act="bookmark">${isSaved ? '★ บันทึกแล้ว' : '☆ บันทึก'}</button>
+              <button class="c1-icon-btn" data-act="copy">คัดลอก</button>
+              <button class="c1-icon-btn" data-act="toast" data-msg="ตัวอย่างการปิดหน้าต่าง">✕</button>
+            </div>
+          </div>
+          <div class="c1-body">
+            <div class="c1-rx-head">
+              <div>
+                <h2 class="c1-title">${d.thai_name}</h2>
+                <div class="c1-subtitle">${d.generic_name} · ${d.drug_class}</div>
+              </div>
+              <span class="c1-match-chip">คำที่เลือก: “${d.query}”</span>
+            </div>
+
+            <div class="c1-metrics">
+              ${d.metrics.map(m => `
+                <div class="c1-metric ${m.highlight ? 'highlight' : ''}">
+                  <div class="c1-metric-val">${m.val}</div>
+                  <div class="c1-metric-lbl">${m.lbl}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="c1-sec-label">สรรพคุณหลัก</div>
+            <p class="c1-text">${d.indications}</p>
+
+            <div class="c1-perf-line"></div>
+
+            <div class="c1-warn-stamp">
+              <div class="c1-sec-label">⚠️ ข้อควรระวังสำคัญ</div>
+              <p class="c1-text">${d.precautions}</p>
+            </div>
+
+            <div class="c1-missed-row">
+              <strong>เมื่อลืมกินยา:</strong> ${d.missed_dose}
+            </div>
+          </div>
+          <div class="c1-audio-bar">
+            <button class="c1-play-btn" data-act="speak">
+              <span>▶</span>
+              <span>ฟังคำแนะนำการใช้ยา</span>
+              <span class="c1-wave" aria-hidden="true">
+                <i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:7px"></i>
+              </span>
+            </button>
+            <div class="c1-font-ctrl">
+              <button data-act="scaleDown" title="ลดขนาดอักษร">A−</button>
+              <button data-act="scaleUp" title="ขยายขนาดอักษร">A+</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderConcept2(d, isSaved) {
+      return `
+        <section class="c2-card" aria-label="แบบที่ 2 Bento Health Grid">
+          <header class="c2-header">
+            <div class="c2-id">
+              <h2>
+                ${d.thai_name}
+                <span class="c2-badge ${d.safety_type}">${d.safety_label}</span>
+              </h2>
+              <div class="c2-sub">${d.generic_name} · ตรงกับคำว่า “${d.query}”</div>
+            </div>
+            <div class="c2-actions">
+              <button class="c2-pill-btn primary" data-act="speak">🔊 ฟังเสียง</button>
+              <button class="c2-pill-btn icon" data-act="bookmark" title="บันทึก">${isSaved ? '★' : '☆'}</button>
+              <button class="c2-pill-btn icon" data-act="toggleScale" title="ขนาดตัวอักษร">Aa</button>
+              <button class="c2-pill-btn icon" data-act="toast" data-msg="ตัวอย่างปุ่มปิด">✕</button>
+            </div>
+          </header>
+
+          <div class="c2-grid">
+            <article class="c2-tile c2-tile-uses">
+              <div class="c2-tile-title">💊 สรรพคุณ</div>
+              <div class="c2-chips">
+                ${d.chips.map(c => `<span class="c2-chip">${c}</span>`).join('')}
+              </div>
+              <p class="c2-tile-body">${d.indications}</p>
+            </article>
+
+            <article class="c2-tile c2-tile-dose">
+              <div class="c2-tile-title">🕒 วิธีรับประทาน</div>
+              <div class="c2-dose-big">${d.metrics[0].val} · ${d.metrics[1].val}</div>
+              <div class="c2-dose-rule">📌 ${d.metrics[2].val} — ${d.dosage}</div>
+            </article>
+
+            <article class="c2-tile c2-tile-warn">
+              <div class="c2-tile-title">⚠️ ข้อควรระวังสำคัญ</div>
+              <p class="c2-tile-body">${d.precautions}</p>
+            </article>
+
+            <article class="c2-tile c2-tile-missed">
+              <div class="c2-tile-title">↩️ เมื่อลืมรับประทานยา</div>
+              <p class="c2-tile-body">${d.missed_dose}</p>
+            </article>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderConcept3(d, isSaved) {
+      return `
+        <aside class="c3-drawer" aria-label="แบบที่ 3 แถบข้างจอ">
+          <div class="c3-top">
+            <span class="c3-query">🔍 “${d.query}”</span>
+            <div class="c3-tools">
+              <button class="c3-btn-sm" data-act="scaleDown">A−</button>
+              <button class="c3-btn-sm" data-act="scaleUp">A+</button>
+              <button class="c3-btn-sm" data-act="toast" data-msg="ตัวอย่างปุ่มปิดแถบข้าง">✕</button>
+            </div>
+          </div>
+
+          <div class="c3-scroll">
+            <span class="c3-safety ${d.safety_type}">${d.safety_label}</span>
+            <h2 class="c3-title">${d.thai_name}</h2>
+            <div class="c3-generic">${d.generic_name} · ${d.drug_class}</div>
+
+            <button class="c3-primary-cta" data-act="speak">🔊 อ่านข้อมูลยาทั้งหมดให้ฟัง</button>
+            <div class="c3-secondary-row">
+              <button class="c3-sec-btn" data-act="bookmark">${isSaved ? '★ บันทึกไว้แล้ว' : '☆ บันทึกยานี้'}</button>
+              <button class="c3-sec-btn" data-act="copy">📋 คัดลอกข้อมูล</button>
+            </div>
+
+            <div class="c3-chapter">
+              <div class="c3-chap-head"><span class="c3-num">01</span><span class="c3-chap-title">สรรพคุณ</span></div>
+              <p class="c3-chap-body">${d.indications}</p>
+            </div>
+
+            <div class="c3-chapter">
+              <div class="c3-chap-head"><span class="c3-num">02</span><span class="c3-chap-title">วิธีรับประทาน</span></div>
+              <p class="c3-chap-body">${d.dosage}</p>
+            </div>
+
+            <div class="c3-chapter">
+              <div class="c3-chap-head warn"><span class="c3-num">03</span><span class="c3-chap-title">ข้อควรระวัง</span></div>
+              <p class="c3-chap-body">${d.precautions}</p>
+            </div>
+
+            <div class="c3-chapter">
+              <div class="c3-chap-head"><span class="c3-num">04</span><span class="c3-chap-title">เมื่อลืมรับประทานยา</span></div>
+              <p class="c3-chap-body">${d.missed_dose}</p>
+            </div>
+          </div>
+
+          <div class="c3-dock">
+            <div class="c3-dock-lbl">คลังยาตัวอย่าง / ยาที่บันทึกไว้ (คลิกสลับได้ทันที)</div>
+            <div class="c3-dock-chips">
+              ${Object.values(DRUGS).map(item => `
+                <button class="c3-dock-chip ${item.id === d.id ? 'active' : ''}" data-pick-drug="${item.id}">
+                  ${state.bookmarked.has(item.id) ? '★ ' : ''}${item.thai_name}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderConcept4(d, isSaved) {
+      const showUses = state.c4Tab === 'all' || state.c4Tab === 'uses';
+      const showDose = state.c4Tab === 'all' || state.c4Tab === 'dose';
+      const showWarn = state.c4Tab === 'all' || state.c4Tab === 'warn';
+
+      return `
+        <section class="c4-hud" aria-label="แบบที่ 4 Spotlight HUD">
+          <div class="c4-searchbar">
+            <span class="c4-search-icon">⌘</span>
+            <span class="c4-cmd-text">${d.query}</span>
+            <span class="c4-cmd-hint">· ${d.drug_class}</span>
+            <span class="c4-safety-glow ${d.safety_type}">● ${d.safety_label}</span>
+          </div>
+
+          <div class="c4-main">
+            <aside class="c4-rail" aria-label="แถบนำทางด่วน">
+              <button class="c4-rail-btn ${state.c4Tab === 'all' ? 'active' : ''}" data-c4tab="all">
+                <span class="ico">✦</span><span>ภาพรวม</span>
+              </button>
+              <button class="c4-rail-btn ${state.c4Tab === 'uses' ? 'active' : ''}" data-c4tab="uses">
+                <span class="ico">💊</span><span>ใช้ทำไม</span>
+              </button>
+              <button class="c4-rail-btn ${state.c4Tab === 'dose' ? 'active' : ''}" data-c4tab="dose">
+                <span class="ico">🕒</span><span>กินยังไง</span>
+              </button>
+              <button class="c4-rail-btn ${state.c4Tab === 'warn' ? 'active' : ''}" data-c4tab="warn">
+                <span class="ico">⚠️</span><span>ระวัง!</span>
+              </button>
+              <div class="c4-rail-div"></div>
+              <button class="c4-rail-btn" data-act="speak"><span class="ico">🔊</span><span>ฟัง</span></button>
+              <button class="c4-rail-btn" data-act="bookmark"><span class="ico">${isSaved ? '★' : '☆'}</span><span>บันทึก</span></button>
+              <button class="c4-rail-btn" data-act="toggleScale"><span class="ico">Aa</span><span>ขนาด</span></button>
+            </aside>
+
+            <div class="c4-pane">
+              <div class="c4-pane-head">
+                <h2>${d.thai_name}</h2>
+                <span>${d.generic_name}</span>
+              </div>
+
+              ${showUses ? `
+                <div class="c4-block">
+                  <div class="c4-block-lbl">สรรพคุณ</div>
+                  <p>${d.indications}</p>
+                </div>
+              ` : ''}
+
+              ${showDose ? `
+                <div class="c4-block">
+                  <div class="c4-block-lbl">วิธีรับประทาน</div>
+                  <p>${d.dosage}</p>
+                </div>
+              ` : ''}
+
+              ${showWarn ? `
+                <div class="c4-block warn">
+                  <div class="c4-block-lbl">ข้อควรระวัง &amp; เมื่อลืมยา</div>
+                  <p>${d.precautions}<br><strong style="color:#FDE68A;">เมื่อลืมยา:</strong> ${d.missed_dose}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <footer class="c4-footer">
+            <div class="c4-kbd-row">
+              <span><kbd>1-3</kbd> สลับหมวด</span>
+              <span><kbd>Space</kbd> ฟังเสียง</span>
+              <span><kbd>B</kbd> บันทึก</span>
+              <span><kbd>Esc</kbd> ปิด</span>
+            </div>
+            <span>ลากมุมเพื่อปรับขนาด ↘</span>
+          </footer>
+        </section>
+      `;
+    }
+
+    function renderConcept5(d, isSaved) {
+      return `
+        <section class="c5-wrap" aria-label="แบบที่ 5 มินิมอล 2 จังหวะ">
+          <span class="c5-stage-tag">จังหวะที่ 1 · สรุปย่อทันทีข้างคำที่ไฮไลต์ (ไม่บังบทความ)</span>
+          <div class="c5-micro">
+            <div class="c5-micro-top">
+              <div class="c5-micro-name">
+                <span class="c5-dot ${d.safety_type}"></span>
+                <span>${d.thai_name}</span>
+                <span style="font-size:13px;font-weight:400;color:#64748B;">(${d.generic_name})</span>
+              </div>
+              <div class="c5-micro-btns">
+                <button class="c5-circle" data-act="speak" title="ฟังเสียง">🔊</button>
+                <button class="c5-circle" data-act="bookmark" title="บันทึก">${isSaved ? '★' : '☆'}</button>
+              </div>
+            </div>
+            <p class="c5-one-liner">${d.one_liner}</p>
+            <button class="c5-expand-btn" data-act="toggleC5">
+              ${state.c5Expanded ? 'ซ่อนรายละเอียด ▴' : 'ดูวิธีใช้และข้อควรระวัง ▾'}
+            </button>
+          </div>
+
+          ${state.c5Expanded ? `<span class="c5-stage-tag">จังหวะที่ 2 · กดขยายเมื่อต้องการอ่านละเอียด</span>` : ''}
+          <div class="c5-sheet ${state.c5Expanded ? '' : 'hidden'}">
+            <div class="c5-qa">
+              <div class="c5-q">💊 ยานี้ช่วยเรื่องอะไร?</div>
+              <p class="c5-a">${d.indications}</p>
+            </div>
+            <div class="c5-qa">
+              <div class="c5-q">🕐 กินอย่างไรให้ปลอดภัย?</div>
+              <p class="c5-a">${d.dosage}</p>
+            </div>
+            <div class="c5-qa warn">
+              <div class="c5-q">⚠️ ห้ามใช้หรือต้องระวังอะไร?</div>
+              <p class="c5-a">${d.precautions}</p>
+            </div>
+            <div class="c5-qa">
+              <div class="c5-q">↩️ ลืมกินยาทำอย่างไร?</div>
+              <p class="c5-a">${d.missed_dose}</p>
+            </div>
+            <div class="c5-sheet-foot">
+              <span>${d.safety_label}</span>
+              <div class="c5-foot-pills">
+                <button data-act="toggleScale">Aa ${state.large ? 'ปกติ' : 'ใหญ่'}</button>
+                <button data-act="copy">คัดลอก</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      document.body.classList.toggle('scale-large', state.large);
+      document.body.classList.toggle('hide-bar', !state.bar);
+
+      document.querySelectorAll('.concept-tab').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.concept) === state.concept);
+      });
+      document.getElementById('drugSelect').value = state.drug;
+      document.getElementById('scaleBtn').classList.toggle('active', state.large);
+
+      const stage = document.getElementById('stage');
+      stage.classList.toggle('mode-drawer', state.concept === 3);
+      stage.classList.toggle('has-dim', state.concept === 4);
+
+      highlightArticleWord(state.drug);
+
+      const d = DRUGS[state.drug];
+      const isSaved = state.bookmarked.has(d.id);
+      const mount = document.getElementById('conceptMount');
+
+      if (state.concept === 1) mount.innerHTML = renderConcept1(d, isSaved);
+      else if (state.concept === 2) mount.innerHTML = renderConcept2(d, isSaved);
+      else if (state.concept === 3) mount.innerHTML = renderConcept3(d, isSaved);
+      else if (state.concept === 4) mount.innerHTML = renderConcept4(d, isSaved);
+      else mount.innerHTML = renderConcept5(d, isSaved);
+
+      const cap = CAPTIONS[state.concept];
+      const capEl = document.getElementById('conceptCaption');
+      capEl.innerHTML = `<strong>${cap.title}</strong>${cap.desc}`;
+
+      syncHash();
+    }
+
+    // Event delegation
+    document.querySelector('.concept-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.concept-tab');
+      if (!btn) return;
+      state.concept = Number(btn.dataset.concept);
+      render();
+    });
+
+    document.getElementById('drugSelect').addEventListener('change', e => {
+      state.drug = e.target.value;
+      render();
+    });
+
+    document.getElementById('scaleBtn').addEventListener('click', () => {
+      state.large = !state.large;
+      render();
+    });
+
+    document.getElementById('conceptMount').addEventListener('click', e => {
+      const drugChip = e.target.closest('[data-pick-drug]');
+      if (drugChip) {
+        state.drug = drugChip.dataset.pickDrug;
+        render();
+        return;
+      }
+      const c4btn = e.target.closest('[data-c4tab]');
+      if (c4btn) {
+        state.c4Tab = c4btn.dataset.c4tab;
+        render();
+        return;
+      }
+      const actBtn = e.target.closest('[data-act]');
+      if (!actBtn) return;
+      const act = actBtn.dataset.act;
+      const d = DRUGS[state.drug];
+      if (act === 'bookmark') {
+        if (state.bookmarked.has(d.id)) {
+          state.bookmarked.delete(d.id);
+          showToast(`นำ "${d.thai_name}" ออกจากรายการที่บันทึก`);
+        } else {
+          state.bookmarked.add(d.id);
+          showToast(`บันทึก "${d.thai_name}" แล้ว`);
+        }
+        render();
+      } else if (act === 'copy') {
+        showToast(`คัดลอกข้อมูล "${d.thai_name}" เรียบร้อย`);
+      } else if (act === 'speak') {
+        showToast(`🔊 กำลังอ่านข้อมูล "${d.thai_name}" (ตัวอย่าง Mockup)`);
+      } else if (act === 'scaleUp') {
+        state.large = true;
+        render();
+      } else if (act === 'scaleDown') {
+        state.large = false;
+        render();
+      } else if (act === 'toggleScale') {
+        state.large = !state.large;
+        render();
+      } else if (act === 'toggleC5') {
+        state.c5Expanded = !state.c5Expanded;
+        render();
+      } else if (act === 'toast') {
+        showToast(actBtn.dataset.msg || 'ตัวอย่างการโต้ตอบ');
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      parseHash();
+      render();
+    });
+
+    parseHash();
+    render();
+  </script>
+</body>
+</html>

@@ -84,7 +84,7 @@ export function search(query, index, options = {}) {
     } else if (item.mode === 'contain' && item.key.length >= minContainLength && q.includes(item.key)) {
       matchType = 'contains';
       score = SCORE.contains + item.key.length;
-    } else if (item.mode === 'contain' && q.length >= minPartialLength && item.key.includes(q)) {
+    } else if (item.mode === 'contain' && q.length >= minPartialLength && item.key.startsWith(q)) {
       matchType = 'partial';
       score = SCORE.partial + q.length;
     }
@@ -107,6 +107,13 @@ export function search(query, index, options = {}) {
   let results = [...best.values()];
   const tier = ['exact', 'contains', 'partial'].find((type) => results.some((r) => r.matchType === type));
   results = results.filter((r) => r.matchType === tier);
+  // Within "contains", if one match's keyword strictly contains another's
+  // (e.g. "พาราเซตามอล500" > "พาราเซตามอล"), drop the less-specific ones.
+  if (tier === 'contains' && results.length > 1) {
+    results = results.filter(
+      (r) => !results.some((other) => other !== r && other.matchedKeyword.length > r.matchedKeyword.length && other.matchedKeyword.includes(r.matchedKeyword)),
+    );
+  }
   results.sort((a, b) => b.score - a.score || a.position - b.position);
 
   return {

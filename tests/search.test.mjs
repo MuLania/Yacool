@@ -22,26 +22,32 @@ test('normalize: Thai digits, zero-width chars and decomposed SARA AM', () => {
   assert.equal(normalize('น\u0E4D\u0E32'), 'น\u0E33');
 });
 
-test('exact generic name returns every strength, in database order', () => {
-  assert.deepEqual(ids('พาราเซตามอล'), ['paracetamol-500-tablet', 'paracetamol-325-tablet', 'paracetamol-syrup']);
-  assert.deepEqual(ids('  PARACETAMOL '), ['paracetamol-500-tablet', 'paracetamol-325-tablet', 'paracetamol-syrup']);
+test('exact generic name and brand aliases resolve accurately across 125 drugs', () => {
+  assert.deepEqual(ids('พาราเซตามอล'), ['paracetamol']);
+  assert.deepEqual(ids('  PARACETAMOL '), ['paracetamol']);
+  assert.deepEqual(ids('Tylenol'), ['paracetamol']);
+  assert.deepEqual(ids('โพสตินอร์'), ['levonorgestrel-emergency-contraceptive']);
+  assert.deepEqual(ids('เบนแซค'), ['benzoyl-peroxide']);
+  assert.deepEqual(ids('แอสไพริน'), ['aspirin', 'aspirin-81-mg']);
 });
 
-test('specific names win over generic ones', () => {
-  assert.deepEqual(ids('ยาน้ำพาราเซตามอล'), ['paracetamol-syrup']);
-  assert.equal(ids('ยาพาราเซตามอล 500 มก. ครั้งละ 1 เม็ด')[0], 'paracetamol-500-tablet');
-  assert.equal(ids('ยาเหน็บทวารเด็ก')[0], 'glycerin-suppository-child');
+test('specific names and strengths win over generic ones', () => {
+  assert.deepEqual(ids('แอสไพริน 81 มก.'), ['aspirin-81-mg']);
+  assert.deepEqual(ids('ยาพาราเซตามอล 500 มก. ครั้งละ 1 เม็ด'), ['paracetamol']);
+  assert.deepEqual(ids('Augmentin'), ['amoxicillin-clavulanic-acid']);
 });
 
 test('ignores whitespace inside the selection', () => {
   assert.deepEqual(ids('มะขาม แขก'), ['senna']);
-  assert.deepEqual(ids('Milk  of\nMagnesia'), ['milk-of-magnesia']);
+  assert.deepEqual(ids('Folic   Acid'), ['folic-acid']);
 });
 
 test('short / ambiguous aliases match only on their own', () => {
-  assert.deepEqual(ids('พารา'), ['paracetamol-500-tablet', 'paracetamol-325-tablet', 'paracetamol-syrup']);
+  assert.deepEqual(ids('พารา'), ['paracetamol']);
+  assert.deepEqual(ids('para'), ['paracetamol']);
   assert.deepEqual(ids('ยางพารา'), [], 'rubber (ยางพารา) must not match paracetamol');
-  assert.deepEqual(ids('กลีเซอรีน'), ['glycerin-suppository-child', 'glycerin-suppository-adult']);
+  assert.deepEqual(ids('CPM'), ['chlorpheniramine-cpm']);
+  assert.deepEqual(ids('ORS'), ['ors']);
 });
 
 test('selection containing a drug name inside a sentence', () => {
@@ -50,12 +56,15 @@ test('selection containing a drug name inside a sentence', () => {
 });
 
 test('partial selection is flagged as a possible match', () => {
-  assert.deepEqual(ids('แมกนีเซียม'), ['milk-of-magnesia']);
-  assert.deepEqual(types('แมกนีเซียม'), ['partial']);
+  assert.deepEqual(ids('พาราเซต'), ['paracetamol']);
+  assert.deepEqual(types('พาราเซต'), ['partial']);
 });
 
-test('no match returns an empty list', () => {
+test('no match returns an empty list (including common non-drug substrings)', () => {
   assert.deepEqual(ids('วิตามินซี'), []);
+  assert.deepEqual(ids('บรรเทา'), []);
+  assert.deepEqual(ids('สำหรับ'), []);
+  assert.deepEqual(ids('tablet'), []);
   assert.deepEqual(ids(''), []);
   assert.deepEqual(ids('   '), []);
 });

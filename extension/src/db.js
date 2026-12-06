@@ -11,7 +11,7 @@ import { CONFIG } from './config.js';
 
 let cache = null;
 
-const LIST_FIELDS = ['keywords', 'exact_keywords', 'indications', 'dosage', 'precautions', 'definition', 'references'];
+const LIST_FIELDS = ['keywords', 'exact_keywords', 'indications', 'dosage', 'precautions', 'missed_dose', 'definition', 'references'];
 
 function toList(value) {
   if (value == null) return [];
@@ -55,7 +55,10 @@ export function normalizeDatabase(raw) {
 
 export async function loadDatabase() {
   if (cache) return cache;
-  const url = chrome.runtime.getURL(CONFIG.DATABASE.PATH);
+  const url =
+    typeof chrome !== 'undefined' && chrome.runtime?.getURL
+      ? chrome.runtime.getURL(CONFIG.DATABASE.PATH)
+      : CONFIG.DATABASE.PATH;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Cannot load database (${response.status})`);
   cache = normalizeDatabase(await response.json());

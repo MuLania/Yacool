@@ -26,6 +26,7 @@
         const frame = () => new Promise((r) => setTimeout(r, 80));
         const payloads = window.YACOOL_PROTOTYPE.payloads;
         localStorage.removeItem('yacoolPrefs');
+        localStorage.removeItem('yacoolBookmarks');
 
         try {
           const r = document.getElementById('anchor').getBoundingClientRect();
@@ -40,28 +41,53 @@
           check('card rendered inside Shadow DOM', !!card && card.getBoundingClientRect().width > 300, card?.getBoundingClientRect().width);
           check('page font does not leak into card', !getComputedStyle(card).fontFamily.includes('Courier'), getComputedStyle(card).fontFamily);
           check('dialog semantics', card.getAttribute('role') === 'dialog' && card.getAttribute('aria-labelledby') === 'yc-title');
-          check('3 result tabs', $$('.yc-tab').length === 3, $$('.yc-tab').length);
+          check('2 result tabs', $$('.yc-tab').length === 2, $$('.yc-tab').length);
           check('first tab selected', $$('.yc-tab')[0].getAttribute('aria-selected') === 'true');
-          check('title is 500 mg', $('#yc-title').textContent.includes('500'), $('#yc-title').textContent);
+          check('title is aspirin', $('#yc-title').textContent.includes('แอสไพริน'), $('#yc-title').textContent);
+          check('highlighted text pill shows selected query', $('.yc-query-pill')?.textContent.includes('แอสไพริน'), $('.yc-query-pill')?.textContent);
+          const bmBtn = $('[data-action="bookmark"]');
+          check('bookmark button starts unbookmarked', bmBtn?.getAttribute('aria-pressed') === 'false');
+          bmBtn.click();
+          await frame();
+          check('bookmark button toggles and persists', bmBtn.getAttribute('aria-pressed') === 'true' && JSON.parse(localStorage.getItem('yacoolBookmarks') || '[]').includes('aspirin'));
+          bmBtn.click();
+          await frame();
+          check('bookmark button removes on second click', bmBtn.getAttribute('aria-pressed') === 'false');
           check('3 sections with headings', $$('.yc-section-title').map((n) => n.textContent).join('|') === 'สรรพคุณ|วิธีรับประทาน|ข้อควรระวัง', $$('.yc-section-title').map((n) => n.textContent).join('|'));
           const c = card.getBoundingClientRect();
           const overlaps = !(c.right <= r.left || c.left >= r.right || c.bottom <= r.top || c.top >= r.bottom);
           check('card does not cover the selected word', !overlaps, { card: [c.left, c.top, c.right, c.bottom], word: [r.left, r.top, r.right, r.bottom] });
           check('title focused on open', root.activeElement?.id === 'yc-title', root.activeElement?.id);
+          card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+          check('Tab from title moves to first card control (not out of dialog)', root.activeElement?.dataset?.action === 'close', root.activeElement?.dataset?.action);
+          root.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }));
+          check('Shift+Tab from first control wraps to last card control (voice)', root.activeElement?.dataset?.action === 'speak', root.activeElement?.dataset?.action);
+          root.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+          check('Tab from last control wraps to first card control', root.activeElement?.dataset?.action === 'close', root.activeElement?.dataset?.action);
           check('disclaimer present', $('.yc-disclaimer')?.textContent.includes('เภสัชกร'));
 
-          const width0 = card.getBoundingClientRect().width;
+          // Segmented section tabs (3 tabs; เมื่อลืมยา is inside ข้อควรระวัง)
+          check('3 segmented section tabs', $$('.yc-sec-tab').length === 3, $$('.yc-sec-tab').length);
+          check('only first section visible initially', $$('.yc-section').filter((s) => !s.hidden).length === 1);
+          $$('.yc-sec-tab')[2].click();
+          check('clicking precautions tab shows precautions + missed-dose subsection', !$$('.yc-section')[2].hidden && $$('.yc-section')[2].querySelector('.yc-subsection-title')?.textContent.includes('เมื่อลืมยา'));
+
+          // Bottom-left merged circular display-settings button + popover
+          const width0 = card.offsetWidth;
           const bodySize0 = parseFloat(getComputedStyle($('.yc-body')).fontSize);
-          const toolSize0 = parseFloat(getComputedStyle($('.yc-tool')).fontSize);
+          const fabSize0 = parseFloat(getComputedStyle($('[data-action="speak"]')).fontSize);
+          check('tools popover hidden initially', $('.yc-popover').hidden === true);
+          $('[data-action="tools-toggle"]').click();
+          check('tools circle opens popover', $('.yc-popover').hidden === false && $('[data-action="tools-toggle"]').getAttribute('aria-expanded') === 'true');
           $('[data-action="font-inc"]').click();
           $('[data-action="font-inc"]').click();
           await frame();
           const bodySize2 = parseFloat(getComputedStyle($('.yc-body')).fontSize);
           check('A+ enlarges body text', bodySize2 > bodySize0, { before: bodySize0, after: bodySize2 });
-          check('A+ keeps the frame width', card.getBoundingClientRect().width === width0, { before: width0, after: card.getBoundingClientRect().width });
-          check('A+ keeps toolbar size', parseFloat(getComputedStyle($('.yc-tool')).fontSize) === toolSize0);
+          check('A+ keeps the frame width', card.offsetWidth === width0, { before: width0, after: card.offsetWidth });
+          check('A+ keeps voice dock size', parseFloat(getComputedStyle($('[data-action="speak"]')).fontSize) === fabSize0);
           check('card stays inside viewport', card.getBoundingClientRect().bottom <= innerHeight && card.getBoundingClientRect().top >= 0);
-          check('font size announced to screen readers', /\d+%/.test($('.yc-sr-only').textContent), $('.yc-sr-only').textContent);
+          check('font size announced to screen readers', /\d+%/.test($('[role="status"].yc-sr-only').textContent), $('[role="status"].yc-sr-only').textContent);
           for (let i = 0; i < 10; i++) $('[data-action="font-dec"]').click();
           await frame();
           check('A- stops at the smallest size', $('[data-action="font-dec"]').disabled === true);
@@ -70,13 +96,47 @@
           $('[data-action="contrast"]').click();
           await frame();
           check('high contrast on', card.dataset.theme === 'contrast' && $('[data-action="contrast"]').getAttribute('aria-pressed') === 'true');
-          check('high contrast colours applied', getComputedStyle(card).backgroundColor === 'rgb(0, 0, 0)', getComputedStyle(card).backgroundColor);
+          check('high contrast colours applied', getComputedStyle(card).backgroundColor === 'rgb(9, 11, 16)', getComputedStyle(card).backgroundColor);
           $('[data-action="contrast"]').click();
           check('high contrast off', card.dataset.theme === 'default');
 
-          $$('.yc-tab')[2].click();
-          check('tab click switches result', $('#yc-title').textContent === 'ยาน้ำพาราเซตามอล', $('#yc-title').textContent);
-          $$('.yc-tab')[2].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, composed: true }));
+          // 5-theme swatches in Aa popover
+          check('5 theme swatches present', $$('.yc-swatch').length === 5, $$('.yc-swatch').length);
+          $('[data-action="theme"][data-theme="sepia"]').click();
+          await frame();
+          check('sepia theme applied and persisted', card.dataset.theme === 'sepia' && JSON.parse(localStorage.getItem('yacoolPrefs') || '{}').theme === 'sepia');
+          $('[data-action="theme"][data-theme="dark"]').click();
+          await frame();
+          check('dark theme applied', card.dataset.theme === 'dark');
+          $('[data-action="theme"][data-theme="default"]').click();
+          await frame();
+
+          // Free drag-to-resize handle at bottom-right corner
+          const grip = $('.yc-resize-handle');
+          check('resize handle present', !!grip);
+          const beforeResize = card.getBoundingClientRect();
+          grip.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1, clientX: 400, clientY: 500, bubbles: true }));
+          grip.dispatchEvent(new PointerEvent('pointermove', { button: 0, pointerId: 1, clientX: 520, clientY: 580, bubbles: true }));
+          grip.dispatchEvent(new PointerEvent('pointerup', { button: 0, pointerId: 1, clientX: 520, clientY: 580, bubbles: true }));
+          await frame();
+          const afterResize = card.getBoundingClientRect();
+          check('dragging resize handle freely resizes card', afterResize.width > beforeResize.width + 50 && afterResize.height > beforeResize.height + 30, { before: [beforeResize.width, beforeResize.height], after: [afterResize.width, afterResize.height] });
+          check('resized dimensions persisted', JSON.parse(localStorage.getItem('yacoolPrefs') || '{}').windowSize?.width >= 500);
+          grip.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+          await frame();
+          check('double-clicking resize handle resets size', JSON.parse(localStorage.getItem('yacoolPrefs') || '{}').windowSize === null);
+
+          card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+          check('Escape closes popover first without closing card', $('.yc-popover').hidden === true && !!document.getElementById('yacool-card-host'));
+
+          // Copy button copies formatted drug info & shows toast
+          $('[data-action="copy"]').click();
+          await new Promise((r) => setTimeout(r, 220));
+          check('copy button shows confirmation toast', !$('.yc-toast').hidden && $('.yc-toast').textContent.includes('คัดลอก'));
+
+          $$('.yc-tab')[1].click();
+          check('tab click switches result', $('#yc-title').textContent.includes('ขนาดต่ำ'), $('#yc-title').textContent);
+          $$('.yc-tab')[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, composed: true }));
           check('ArrowRight wraps to first tab', $$('.yc-tab')[0].getAttribute('aria-selected') === 'true' && root.activeElement === $$('.yc-tab')[0]);
 
           const speak = $('[data-action="speak"]');

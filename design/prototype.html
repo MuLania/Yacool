@@ -4,15 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Yacool — UI Prototype (Pop-up Card)</title>
+    <link rel="stylesheet" href="../extension/fonts.css" />
     <style>
       :root { color-scheme: light; }
       [hidden] { display: none !important; }
       body {
         margin: 0;
-        font-family: 'Sarabun', 'Leelawadee UI', Tahoma, sans-serif;
+        font-family: 'IBM Plex Sans Thai', 'Leelawadee UI', Tahoma, sans-serif;
         background: #f4f4f2;
         color: #222;
-        line-height: 1.7;
+        line-height: 1.72;
       }
       .proto-bar {
         position: sticky; top: 0; z-index: 10;
@@ -44,8 +45,16 @@
       <button type="button" data-state="partial">ชื่อใกล้เคียง</button>
       <button type="button" data-state="notfound">ไม่พบข้อมูล</button>
       <span class="sep"></span>
-      <button type="button" data-theme="default">ปกติ</button>
+      <button type="button" data-theme="default">บลูกลาส</button>
+      <button type="button" data-theme="sepia">ถนอมสายตา</button>
+      <button type="button" data-theme="mint">มินต์</button>
+      <button type="button" data-theme="dark">โหมดมืด</button>
       <button type="button" data-theme="contrast">คมชัดสูง</button>
+      <span class="sep"></span>
+      <button type="button" data-font-family="plex">IBM Plex</button>
+      <button type="button" data-font-family="sarabun">สารบัญ</button>
+      <button type="button" data-font-family="noto">Noto</button>
+      <button type="button" data-font-family="prompt">Prompt</button>
       <span class="sep"></span>
       <button type="button" data-font="1">100%</button>
       <button type="button" data-font="4">150%</button>
@@ -95,24 +104,35 @@
             state: params.get('state') || 'single',
             theme: params.get('theme'),
             font: params.get('font'),
+            fontFamily: params.get('fontFamily'),
             mode: params.get('mode'), // "page" = fallback-window layout (viewer.html)
+            tools: params.get('tools'), // "open" = open bottom-left display-settings popover
+            sec: params.get('sec'), // 0 | 1 | 2 = active section tab
           };
         }
 
         function render() {
-          const { state, theme, font, mode } = readHash();
+          const { state, theme, font, fontFamily, mode, tools, sec } = readHash();
           document.querySelector('.proto-bar').hidden = mode === 'page';
           document.querySelector('main').hidden = mode === 'page';
-          if (theme || font) {
+          if (theme || font || fontFamily) {
             const prefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
-            if (theme) prefs.highContrast = theme === 'contrast';
+            if (theme) {
+              prefs.theme = theme;
+              prefs.highContrast = theme === 'contrast';
+            }
             if (font) prefs.fontStep = Number(font);
+            if (fontFamily) prefs.fontFamily = fontFamily;
             localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
           }
           const prefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+          const activeTheme = prefs.theme || (prefs.highContrast ? 'contrast' : 'default');
+          const activeFontFamily = prefs.fontFamily || 'plex';
           document.querySelectorAll('[data-state]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
           document.querySelectorAll('[data-theme]').forEach((b) =>
-            b.setAttribute('aria-pressed', String((b.dataset.theme === 'contrast') === Boolean(prefs.highContrast))));
+            b.setAttribute('aria-pressed', String(b.dataset.theme === activeTheme)));
+          document.querySelectorAll('[data-font-family]').forEach((b) =>
+            b.setAttribute('aria-pressed', String(b.dataset.fontFamily === activeFontFamily)));
           document.querySelectorAll('[data-font]').forEach((b) =>
             b.setAttribute('aria-pressed', String(Number(b.dataset.font) === (prefs.fontStep ?? 1))));
 
@@ -122,9 +142,13 @@
             anchor: anchor && { left: anchor.left, top: anchor.top, right: anchor.right, bottom: anchor.bottom },
             shadowMode: 'open',
             mode: mode === 'page' ? 'page' : undefined,
+            fontsBase: '../extension/fonts/',
           }).then(() => {
             // Exposed for automated screenshot checks.
-            const card = document.getElementById('yacool-card-host')?.shadowRoot?.querySelector('.yc-card');
+            const root = document.getElementById('yacool-card-host')?.shadowRoot;
+            if (root && sec) root.querySelector(`.yc-sec-tab[data-sec-index="${sec}"]`)?.click();
+            if (root && tools === 'open') root.querySelector('[data-action="tools-toggle"]')?.click();
+            const card = root?.querySelector('.yc-card');
             if (card) document.body.dataset.cardRect = JSON.stringify({ anchor, card: card.getBoundingClientRect() });
           });
         }
@@ -140,6 +164,7 @@
           if (!b) return;
           if (b.dataset.state) setHash({ state: b.dataset.state });
           if (b.dataset.theme) setHash({ theme: b.dataset.theme });
+          if (b.dataset.fontFamily) setHash({ fontFamily: b.dataset.fontFamily });
           if (b.dataset.font) setHash({ font: b.dataset.font });
         });
         window.addEventListener('hashchange', render);

@@ -83,16 +83,17 @@ test('right-click lookup injects content.js and sends the result to the top fram
   assert.equal(payload.query, 'มะขามแขก');
   assert.equal(payload.results[0].id, 'senna');
   assert.deepEqual(payload.results[0].sections.map((s) => s.label), ['สรรพคุณ', 'วิธีรับประทาน', 'ข้อควรระวัง']);
+  assert.equal(payload.results[0].sections[2].subSections[0].label, 'เมื่อลืมยา');
   assert.ok(payload.cssText.includes('.yc-card'), 'stylesheet is sent along');
   assert.equal(payload.strings.lblSpeak, 'ฟังเสียง');
 });
 
 test('non-oral drugs use the "วิธีใช้" heading', async () => {
   calls.length = 0;
-  chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'ยาสวนทวาร' }, { id: 7 });
+  chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'เบนแซค' }, { id: 7 });
   await settle();
   const [[, , { payload }]] = find('tabs.sendMessage');
-  assert.equal(payload.results[0].id, 'sodium-chloride-enema');
+  assert.equal(payload.results[0].id, 'benzoyl-peroxide');
   assert.equal(payload.results[0].sections[1].label, 'วิธีใช้');
 });
 
@@ -118,11 +119,11 @@ test('restricted pages fall back to the Yacool window', async () => {
 
 test('keyboard shortcut reads the selection and shows the card', async () => {
   calls.length = 0;
-  pageSelection = 'Paracetamol';
+  pageSelection = 'แอสไพริน';
   chrome.commands.onCommand.fire('lookup-selection', { id: 11 });
   await settle();
   const [[, , { payload }]] = find('tabs.sendMessage');
-  assert.equal(payload.results.length, 3);
+  assert.equal(payload.results.length, 2);
 });
 
 test('keyboard shortcut with nothing selected does nothing', async () => {

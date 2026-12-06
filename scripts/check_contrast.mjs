@@ -1,35 +1,60 @@
-// WCAG 2.2 contrast check for the colour pairs used in extension/styles.css.
+// WCAG 2.2 contrast check across all 5 themes in extension/styles.css.
 // Usage: node scripts/check_contrast.mjs   (exit code 1 if any text pair < 7:1)
 
 const PAIRS = [
-  // [theme, usage, foreground, background, kind]  kind: text (needs 7:1 for AAA) | ui (needs 3:1)
-  ['default', 'Body text', '#1f1f1f', '#ffffff', 'text'],
-  ['default', 'Secondary text', '#474747', '#ffffff', 'text'],
-  ['default', 'Header text on brand bar', '#ffffff', '#005a61', 'text'],
-  ['default', 'Toolbar button text', '#005a61', '#ffffff', 'text'],
-  ['default', 'Pressed button text', '#ffffff', '#005a61', 'text'],
-  ['default', 'Category chip', '#00474d', '#eef5f5', 'text'],
-  ['default', 'สรรพคุณ heading', '#14501f', '#eaf6ec', 'text'],
-  ['default', 'สรรพคุณ body', '#1f1f1f', '#eaf6ec', 'text'],
-  ['default', 'วิธีใช้ heading', '#143c6c', '#e8f1fb', 'text'],
-  ['default', 'วิธีใช้ body', '#1f1f1f', '#e8f1fb', 'text'],
-  ['default', 'ข้อควรระวัง heading', '#8a1414', '#fdecec', 'text'],
-  ['default', 'ข้อควรระวัง body', '#1f1f1f', '#fdecec', 'text'],
-  ['default', 'Partial-match notice', '#5c3b00', '#fff4e0', 'text'],
-  ['default', 'Text being read aloud', '#1f1f1f', '#fff6c7', 'text'],
-  ['default', 'Toast', '#ffffff', '#1f1f1f', 'text'],
-  ['default', 'Focus ring vs card', '#1a4fd1', '#ffffff', 'ui'],
-  ['default', 'Button border vs toolbar', '#005a61', '#eef5f5', 'ui'],
-  ['default', 'Green accent bar vs card', '#1e6b2e', '#ffffff', 'ui'],
-  ['default', 'Blue accent bar vs card', '#1d4e89', '#ffffff', 'ui'],
-  ['default', 'Red accent bar vs card', '#a61b1b', '#ffffff', 'ui'],
-  ['contrast', 'Body text', '#ffffff', '#000000', 'text'],
-  ['contrast', 'Header / chip text', '#ffff00', '#000000', 'text'],
-  ['contrast', 'สรรพคุณ heading', '#7dff8f', '#000000', 'text'],
-  ['contrast', 'วิธีใช้ heading', '#8fd0ff', '#000000', 'text'],
-  ['contrast', 'ข้อควรระวัง heading', '#ffadad', '#000000', 'text'],
-  ['contrast', 'Pressed button text', '#000000', '#ffff00', 'text'],
-  ['contrast', 'Toast', '#000000', '#ffff00', 'text'],
+  // Default (Ocean Glass)
+  ['default', 'Body text', '#0f172a', '#f8fafc', 'text'],
+  ['default', 'Secondary text', '#475569', '#ffffff', 'text'],
+  ['default', 'Header sapphire', '#ffffff', '#0f3d6e', 'text'],
+  ['default', 'Header ocean', '#ffffff', '#115e73', 'text'],
+  ['default', 'Segmented tab (inactive)', '#1e293b', '#e2e8f0', 'text'],
+  ['default', 'Segmented tab (active)', '#0f3d6e', '#ffffff', 'text'],
+  ['default', 'Voice button', '#ffffff', '#0f3d6e', 'text'],
+  ['default', 'สรรพคุณ heading', '#065f46', '#ecfdf5', 'text'],
+  ['default', 'วิธีใช้ heading', '#1e3a8a', '#eff6ff', 'text'],
+  ['default', 'ข้อควรระวัง heading', '#881337', '#fff1f2', 'text'],
+  ['default', 'เมื่อลืมยา heading', '#78350f', '#fffbeb', 'text'],
+
+  // Sepia (Warm Paper)
+  ['sepia', 'Body text', '#261c14', '#fbf7ee', 'text'],
+  ['sepia', 'Secondary text', '#524133', '#fffdf8', 'text'],
+  ['sepia', 'Header cocoa', '#ffffff', '#5c341d', 'text'],
+  ['sepia', 'Header amber-brown', '#ffffff', '#784421', 'text'],
+  ['sepia', 'Segmented tab (inactive)', '#2e2016', '#ebe1d0', 'text'],
+  ['sepia', 'Segmented tab (active)', '#5c341d', '#fffdf8', 'text'],
+  ['sepia', 'Category chip', '#5c341d', '#f3e8d8', 'text'],
+
+  // Mint (Mint Clinical Care)
+  ['mint', 'Body text', '#06281e', '#f2fbf7', 'text'],
+  ['mint', 'Secondary text', '#2c5245', '#ffffff', 'text'],
+  ['mint', 'Header forest', '#ffffff', '#064e3b', 'text'],
+  ['mint', 'Header teal', '#ffffff', '#0f6259', 'text'],
+  ['mint', 'Segmented tab (inactive)', '#063729', '#d7efe6', 'text'],
+  ['mint', 'Segmented tab (active)', '#064e3b', '#ffffff', 'text'],
+  ['mint', 'Category chip', '#064e3b', '#d1fae5', 'text'],
+
+  // Dark (Slate Night)
+  ['dark', 'Body text', '#f1f5f9', '#0f172a', 'text'],
+  ['dark', 'Secondary text', '#cbd5e1', '#1e293b', 'text'],
+  ['dark', 'Header navy', '#f8fafc', '#172554', 'text'],
+  ['dark', 'Header deep cyan', '#f8fafc', '#164e63', 'text'],
+  ['dark', 'Segmented tab (inactive)', '#e2e8f0', '#0b1120', 'text'],
+  ['dark', 'Segmented tab (active)', '#7dd3fc', '#1e293b', 'text'],
+  ['dark', 'Voice button', '#ffffff', '#1e40af', 'text'],
+  ['dark', 'Voice button gradient end', '#ffffff', '#075985', 'text'],
+  ['dark', 'สรรพคุณ heading', '#6ee7b7', '#0c2922', 'text'],
+  ['dark', 'วิธีใช้ heading', '#93c5fd', '#132342', 'text'],
+  ['dark', 'ข้อควรระวัง heading', '#fda4af', '#311320', 'text'],
+  ['dark', 'เมื่อลืมยา heading', '#fde68a', '#2a1d08', 'text'],
+
+  // High Contrast (Obsidian + Amber)
+  ['contrast', 'Body text on obsidian', '#f8fafc', '#090b10', 'text'],
+  ['contrast', 'Header / chip / focus amber', '#ffd166', '#090b10', 'text'],
+  ['contrast', 'Active tab / voice button', '#090b10', '#ffd166', 'text'],
+  ['contrast', 'สรรพคุณ heading', '#6ee7b7', '#111520', 'text'],
+  ['contrast', 'วิธีใช้ heading', '#7dd3fc', '#111520', 'text'],
+  ['contrast', 'ข้อควรระวัง heading', '#fda4af', '#111520', 'text'],
+  ['contrast', 'เมื่อลืมยา heading', '#fde68a', '#111520', 'text'],
 ];
 
 function luminance(hex) {

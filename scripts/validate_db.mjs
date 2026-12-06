@@ -25,7 +25,7 @@ for (const field of ['schema_version', 'database_version', 'entries']) {
 const categoryIds = new Set((raw.categories ?? []).map((c) => c.id));
 const sourceIds = new Set((raw.sources ?? []).map((s) => s.id));
 const ids = new Set();
-const sectionKeys = CONFIG.SECTIONS.map((s) => s.key);
+const sectionKeys = CONFIG.SECTIONS.flatMap((s) => [s.key, ...(s.subSections ?? []).map((sub) => sub.key)]);
 
 for (const [i, entry] of (raw.entries ?? []).entries()) {
   const where = `entries[${i}] (${entry.id ?? 'no id'})`;
@@ -38,7 +38,9 @@ for (const [i, entry] of (raw.entries ?? []).entries()) {
   if (!['drug', 'term'].includes(entry.type)) errors.push(`${where}: type must be "drug" or "term"`);
   if (entry.category_id && !categoryIds.has(entry.category_id)) errors.push(`${where}: unknown category_id "${entry.category_id}"`);
   for (const ref of entry.references ?? []) if (!sourceIds.has(ref)) errors.push(`${where}: unknown reference "${ref}"`);
-  if (entry.route && !['oral', 'topical', 'rectal', 'other'].includes(entry.route)) errors.push(`${where}: unknown route "${entry.route}"`);
+  if (entry.route && !['oral', 'topical', 'rectal', 'inhaled', 'ophthalmic', 'otic', 'injection', 'other'].includes(entry.route)) {
+    errors.push(`${where}: unknown route "${entry.route}"`);
+  }
 
   const required = entry.type === 'term' ? ['definition'] : ['indications', 'dosage', 'precautions'];
   for (const key of required) {
@@ -47,8 +49,8 @@ for (const [i, entry] of (raw.entries ?? []).entries()) {
     if (empty) errors.push(`${where}: "${key}" is empty`);
   }
   for (const key of Object.keys(entry)) {
-    const known = ['id', 'type', 'category_id', 'thai_name', 'generic_name', 'active_ingredients', 'dosage_form', 'route',
-      'household_remedy', 'keywords', 'exact_keywords', 'summary', 'references', 'review', ...sectionKeys];
+    const known = ['id', 'code', 'type', 'category_id', 'drug_class', 'thai_name', 'generic_name', 'active_ingredients', 'dosage_form', 'route',
+      'safety_tag', 'household_remedy', 'keywords', 'exact_keywords', 'summary', 'references', 'review', ...sectionKeys];
     if (!known.includes(key)) warnings.push(`${where}: field "${key}" is not shown by the current UI (ok if intentional)`);
   }
   for (const k of [...(entry.keywords ?? []), ...(entry.exact_keywords ?? [])]) {

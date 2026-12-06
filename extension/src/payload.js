@@ -19,16 +19,32 @@ function uiSettings() {
   return {
     fontScales: [...CONFIG.UI.FONT_SCALES],
     defaultFontStep: CONFIG.UI.DEFAULT_FONT_STEP,
+    fonts: CONFIG.UI.FONTS.map((f) => ({ ...f })),
+    defaultFont: CONFIG.UI.DEFAULT_FONT,
+    themes: [...CONFIG.UI.THEMES],
+    defaultTheme: CONFIG.UI.DEFAULT_THEME,
+    minCardWidth: CONFIG.UI.MIN_CARD_WIDTH,
+    maxCardWidth: CONFIG.UI.MAX_CARD_WIDTH,
+    minCardHeight: CONFIG.UI.MIN_CARD_HEIGHT,
     ttsLang: CONFIG.UI.TTS_LANG,
     ttsRate: CONFIG.UI.TTS_RATE,
     prefKey: CONFIG.UI.PREF_KEY,
+    bookmarksKey: CONFIG.UI.BOOKMARKS_KEY,
+    historyKey: CONFIG.UI.HISTORY_KEY,
   };
 }
 
 function buildSections(entry, getMessage) {
   return CONFIG.SECTIONS.map((section) => {
     const items = Array.isArray(entry[section.key]) ? entry[section.key] : [];
-    if (items.length === 0) return null;
+    const subSections = (section.subSections ?? [])
+      .map((sub) => {
+        const subItems = Array.isArray(entry[sub.key]) ? entry[sub.key] : [];
+        if (subItems.length === 0) return null;
+        return { key: sub.key, label: getMessage(sub.labelKey) || sub.labelKey, icon: sub.icon, items: [...subItems] };
+      })
+      .filter(Boolean);
+    if (items.length === 0 && subSections.length === 0) return null;
     const labelKey = section.labelByRoute?.[entry.route] ?? section.labelKey;
     return {
       key: section.key,
@@ -36,6 +52,7 @@ function buildSections(entry, getMessage) {
       icon: section.icon,
       tone: section.tone,
       items: [...items],
+      subSections,
     };
   }).filter(Boolean);
 }
@@ -47,6 +64,7 @@ function toCardResult({ entry, matchType }, getMessage) {
     title: entry.thai_name,
     subtitle: entry.generic_name ?? '',
     category: entry.category_name ?? '',
+    safetyTag: entry.safety_tag ?? null,
     summary: entry.summary ?? '',
     matchType,
     reviewed: Boolean(entry.review?.reviewed),

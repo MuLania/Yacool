@@ -84,8 +84,24 @@ async function showInWindow(payload) {
   });
 }
 
+async function recordHistory(drugId) {
+  if (!drugId || !chrome.storage?.sync?.get) return;
+  try {
+    const key = CONFIG.UI.HISTORY_KEY;
+    const data = await chrome.storage.sync.get(key);
+    const prev = Array.isArray(data?.[key]) ? data[key] : [];
+    const next = [drugId, ...prev.filter((id) => id !== drugId)].slice(0, CONFIG.UI.MAX_HISTORY);
+    await chrome.storage.sync.set({ [key]: next });
+  } catch {
+    /* history is optional */
+  }
+}
+
 async function lookup(selectionText, tab) {
   const payload = await createPayload(selectionText);
+  if (payload?.results?.[0]?.id) {
+    recordHistory(payload.results[0].id);
+  }
   if (tab?.id != null && tab.id !== chrome.tabs.TAB_ID_NONE) {
     try {
       await showInTab(tab.id, payload);

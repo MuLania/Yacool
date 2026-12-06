@@ -2,8 +2,15 @@
 (async () => {
   const { yacoolLastPayload: payload } = await chrome.storage.session.get('yacoolLastPayload');
   if (payload?.results?.[0]?.title) document.title = `Yacool — ${payload.results[0].title}`;
-  window.__yacoolCard.show(payload ?? { results: [], strings: {} }, {
+  const fallbackStrings = {};
+  for (const key of ['brandName', 'notFoundTitle', 'notFoundHint', 'disclaimer', 'btnClose', 'lblClose',
+    'btnTools', 'lblTools', 'btnFontDecrease', 'lblFontDecrease', 'btnFontIncrease', 'lblFontIncrease',
+    'btnContrast', 'lblContrast', 'btnSpeak', 'lblSpeak', 'toolbarLabel']) {
+    fallbackStrings[key] = chrome.i18n.getMessage(key) || key;
+  }
+  window.__yacoolCard.show(payload ?? { query: '', results: [], strings: fallbackStrings }, {
     mode: 'page',
+    cssUrl: chrome.runtime.getURL('styles.css'),
     onClose: () => window.close(),
   });
 })();

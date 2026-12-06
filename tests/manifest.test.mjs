@@ -35,13 +35,21 @@ test('manifest.json follows Manifest V3 and declares required permissions', () =
 test('all files referenced by manifest.json and runtime exist', async () => {
   const requiredFiles = [
     manifest.background.service_worker,
+    manifest.action?.default_popup,
     ...Object.values(manifest.icons ?? {}),
     CONFIG.DATABASE.PATH,
     'content.js',
     'styles.css',
+    'fonts.css',
+    'popup.css',
+    'popup.js',
     'viewer.html',
     'viewer.js',
-  ];
+    ...CONFIG.UI.FONTS.flatMap((f) => {
+      const slug = f.id === 'plex' ? 'ibm-plex-sans-thai' : f.id === 'noto' ? 'noto-sans-thai' : f.id;
+      return [`fonts/${slug}-thai-400-normal.woff2`, `fonts/${slug}-latin-400-normal.woff2`];
+    }),
+  ].filter(Boolean);
   for (const rel of requiredFiles) {
     assert.equal(await exists(rel), true, `missing extension file: ${rel}`);
   }
@@ -49,7 +57,11 @@ test('all files referenced by manifest.json and runtime exist', async () => {
 
 test('every __MSG_*__ placeholder and UI/section key exists in both th and en locales', () => {
   const msgRefs = [...JSON.stringify(manifest).matchAll(/__MSG_(\w+)__/g)].map((m) => m[1]);
-  const sectionKeys = CONFIG.SECTIONS.flatMap((s) => [s.labelKey, ...Object.values(s.labelByRoute ?? {})]);
+  const sectionKeys = CONFIG.SECTIONS.flatMap((s) => [
+    s.labelKey,
+    ...Object.values(s.labelByRoute ?? {}),
+    ...(s.subSections ?? []).map((sub) => sub.labelKey),
+  ]);
   const requiredKeys = new Set(['contextMenuTitle', ...msgRefs, ...CONFIG.UI_STRING_KEYS, ...sectionKeys]);
 
   for (const [lang, dict] of Object.entries(locales)) {
