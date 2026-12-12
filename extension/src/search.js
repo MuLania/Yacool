@@ -50,7 +50,9 @@ export function buildIndex(entries) {
       seen.add(key + mode);
       index.push({ key, mode, position, entry });
     };
-    [entry.thai_name, entry.generic_name, ...(entry.keywords ?? [])].forEach((k) => add(k, 'contain'));
+    const nameMode = entry.type === 'term' ? 'exact' : 'contain';
+    [entry.thai_name, entry.generic_name].forEach((k) => add(k, nameMode));
+    (entry.keywords ?? []).forEach((k) => add(k, 'contain'));
     (entry.exact_keywords ?? []).forEach((k) => add(k, 'exact'));
   });
   return index;

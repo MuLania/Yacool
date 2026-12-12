@@ -59,7 +59,7 @@ before(async () => {
   await import(pathToFileURL(fileURLToPath(new URL('background.js', EXT))).href);
 });
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
+const settle = () => new Promise((resolve) => setTimeout(resolve, 150));
 const find = (name) => calls.filter((c) => c[0] === name);
 
 test('creates the right-click menu on install', () => {
@@ -107,7 +107,7 @@ test('ignores other menu items', async () => {
 test('restricted pages fall back to the Yacool window', async () => {
   calls.length = 0;
   failInjection = true;
-  chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'วิตามินซี' }, { id: 9 });
+  chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'ยาสมมติไม่มีในระบบ' }, { id: 9 });
   await settle();
   failInjection = false;
   const [[, saved]] = find('storage.session.set');

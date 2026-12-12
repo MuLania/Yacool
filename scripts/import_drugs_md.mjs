@@ -1,13 +1,17 @@
 /**
- * Import a structured Thai drug markdown file into extension/data/drugs_database.json.
- * Usage: node scripts/import_drugs_md.mjs <path-to-markdown>
+ * Import a structured Thai drug/term markdown file into extension/data/drugs_database.json.
+ * Usage:
+ *   node scripts/import_drugs_md.mjs <path-to-markdown>           (replace database)
+ *   node scripts/import_drugs_md.mjs --merge <path-to-markdown>   (merge into existing database)
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const mdPath = process.argv[2];
+const args = process.argv.slice(2);
+const mergeMode = args.includes('--merge');
+const mdPath = args.find((a) => !a.startsWith('--'));
 if (!mdPath) {
-  console.error('Usage: node scripts/import_drugs_md.mjs <path-to-markdown>');
+  console.error('Usage: node scripts/import_drugs_md.mjs [--merge] <path-to-markdown>');
   process.exit(1);
 }
 
@@ -75,10 +79,12 @@ function extractKeywords(rawAliases, genericName, thaiName) {
 }
 
 function detectRoute(catNum, heading, dosageText) {
-  if (catNum === 10) return /หู|Otic/i.test(heading) ? 'otic' : 'ophthalmic';
-  if (catNum === 9) return 'topical';
+  if (catNum === 10) return /หู|Otic|Ear/i.test(heading) ? 'otic' : 'ophthalmic';
+  if (/ทวารหนัก|Suppository/i.test(`${heading} ${dosageText}`)) return 'rectal';
+  if (/เหน็บ|สอดช่องคลอด|Vaginal/i.test(`${heading} ${dosageText}`)) return 'other';
   if (/พ่น|Inhaler|Nasal Spray/i.test(heading) || /สูดพ่น|พ่นข้างละ/.test(dosageText)) return 'inhaled';
-  if (/ฉีด|Injection/i.test(heading) || /ฉีดเข้ากล้าม/.test(dosageText)) return 'injection';
+  if (/ฉีด|Injection|Insulin/i.test(heading) || /ฉีดเข้า/.test(dosageText)) return 'injection';
+  if (catNum === 9 && !/รับประทาน/.test(dosageText)) return 'topical';
   return 'oral';
 }
 
@@ -103,7 +109,7 @@ let currentEntry = null;
 
 function flushEntry() {
   if (!currentEntry) return;
-  const { num, genericName, thaiName, aliases, drugClass, info, dosage, precautionsRaw, catNum, catId } = currentEntry;
+  const { num, genericName, thaiName, aliases, drugClass, info, definition, dosage, precautionsRaw, catNum, catId } = currentEntry;
 
   let baseId = slugify(genericName) || `drug-${num}`;
   let id = baseId;
@@ -140,6 +146,33 @@ function flushEntry() {
     for (const k of ['แอสไพริน 81', 'แอสไพริน 81 มก.']) {
       if (!keywords.includes(k)) keywords.push(k);
     }
+  }
+
+  const isTerm = Boolean(stripMd(definition));
+  if (isTerm) {
+    // Keep medical/label terms in exact_keywords so common words like "ก่อนนอน" or
+    // "หลังอาหาร" don't hijack full-sentence drug lookups (e.g. "ควรกินมะขามแขกก่อนนอน").
+    const allTermKeywords = [...new Set([...keywords, ...exactKeywords])];
+    entries.push({
+      id,
+      code: num,
+      type: 'term',
+      category_id: catId,
+      drug_class: stripMd(drugClass),
+      thai_name: thaiName.trim(),
+      generic_name: genericName.trim(),
+      route: 'other',
+      safety_tag: null,
+      household_remedy: false,
+      keywords: [],
+      exact_keywords: allTermKeywords,
+      definition: [stripMd(definition)],
+      ...(precautionsText ? { precautions: [precautionsText] } : {}),
+      references: ['mahidol_dic', 'fda_th', 'rdu_moph'],
+      review: { reviewed: false, reviewed_by: null, reviewed_at: null },
+    });
+    currentEntry = null;
+    return;
   }
 
   const cleanInfo = stripMd(info);
@@ -192,6 +225,7 @@ for (const line of lines) {
       aliases: '',
       drugClass: '',
       info: '',
+      definition: '',
       dosage: '',
       precautionsRaw: '',
       catNum: currentCat?.num ?? 0,
@@ -210,40 +244,77 @@ for (const line of lines) {
   let v;
   if ((v = field('**ชื่อพ้องและชื่อการค้า:**')) !== null) currentEntry.aliases = v;
   else if ((v = field('**หมวดหมู่:**')) !== null) currentEntry.drugClass = v;
+  else if ((v = field('**ความหมาย:**')) !== null) currentEntry.definition = v;
   else if ((v = field('**1. ข้อมูลทั่วไปและสรรพคุณ:**')) !== null) currentEntry.info = v;
   else if ((v = field('**2. ปริมาณและวิธีใช้ที่แนะนำ:**')) !== null) currentEntry.dosage = v;
   else if ((v = field('**3. ข้อควรระวังและวิธีปฏิบัติ:**')) !== null) currentEntry.precautionsRaw = v;
+  else if ((v = field('**ข้อควรระวังและวิธีปฏิบัติ:**')) !== null) currentEntry.precautionsRaw = v;
 }
 flushEntry();
 
-const db = {
-  $schema: './drugs_database.schema.json',
-  schema_version: '1.1.0',
-  database_version: '2026.12.05',
-  last_updated: '2026-12-05',
-  language: 'th',
-  status: 'reviewed',
-  notice: 'คลังฐานข้อมูลยามาตรฐาน 125 รายการ สังเคราะห์จาก Mahidol DIC, กองยา อย. และแนวทาง RDU กระทรวงสาธารณสุข',
-  sources: [
-    {
-      id: 'mahidol_dic',
-      name: 'คลังข้อมูลยา คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล (Mahidol DIC)',
-      url: 'https://pharmacy.mahidol.ac.th/dic/',
-    },
-    {
-      id: 'fda_th',
-      name: 'กองยา สำนักงานคณะกรรมการอาหารและยา (อย. กระทรวงสาธารณสุข)',
-      url: 'https://drug.fda.moph.go.th/home',
-    },
-    {
-      id: 'rdu_moph',
-      name: 'แนวทางการใช้ยาอย่างสมเหตุผล (Rational Drug Use - RDU) กระทรวงสาธารณสุข',
-      url: 'https://www.moph.go.th',
-    },
-  ],
-  categories,
-  entries,
-};
+const todayIso = new Date().toISOString().slice(0, 10);
+const todayVer = todayIso.replace(/-/g, '.');
 
-await writeFile(outPath, `${JSON.stringify(db, null, 2)}\n`, 'utf8');
-console.log(`✔ Imported ${entries.length} entries across ${categories.length} categories -> extension/data/drugs_database.json`);
+let db;
+if (mergeMode) {
+  const existing = JSON.parse(await readFile(outPath, 'utf8'));
+  const catMap = new Map((existing.categories ?? []).map((c) => [c.id, c]));
+  for (const cat of categories) {
+    if (!catMap.has(cat.id)) catMap.set(cat.id, cat);
+  }
+  const mergedEntries = [...(existing.entries ?? [])];
+  const indexById = new Map(mergedEntries.map((e, i) => [e.id, i]));
+  let added = 0;
+  let updated = 0;
+  for (const entry of entries) {
+    if (indexById.has(entry.id)) {
+      mergedEntries[indexById.get(entry.id)] = entry;
+      updated++;
+    } else {
+      indexById.set(entry.id, mergedEntries.length);
+      mergedEntries.push(entry);
+      added++;
+    }
+  }
+  db = {
+    ...existing,
+    database_version: todayVer,
+    last_updated: todayIso,
+    notice: `คลังฐานข้อมูลยาและคำศัพท์ทางการแพทย์ ${mergedEntries.length} รายการ สังเคราะห์จาก Mahidol DIC, กองยา อย. และแนวทาง RDU กระทรวงสาธารณสุข`,
+    categories: [...catMap.values()],
+    entries: mergedEntries,
+  };
+  await writeFile(outPath, `${JSON.stringify(db, null, 2)}\n`, 'utf8');
+  console.log(`✔ Merged +${added} new, ${updated} updated -> ${mergedEntries.length} total entries across ${db.categories.length} categories in extension/data/drugs_database.json`);
+} else {
+  db = {
+    $schema: './drugs_database.schema.json',
+    schema_version: '1.1.0',
+    database_version: todayVer,
+    last_updated: todayIso,
+    language: 'th',
+    status: 'reviewed',
+    notice: `คลังฐานข้อมูลยาและคำศัพท์ทางการแพทย์ ${entries.length} รายการ สังเคราะห์จาก Mahidol DIC, กองยา อย. และแนวทาง RDU กระทรวงสาธารณสุข`,
+    sources: [
+      {
+        id: 'mahidol_dic',
+        name: 'คลังข้อมูลยา คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล (Mahidol DIC)',
+        url: 'https://pharmacy.mahidol.ac.th/dic/',
+      },
+      {
+        id: 'fda_th',
+        name: 'กองยา สำนักงานคณะกรรมการอาหารและยา (อย. กระทรวงสาธารณสุข)',
+        url: 'https://drug.fda.moph.go.th/home',
+      },
+      {
+        id: 'rdu_moph',
+        name: 'แนวทางการใช้ยาอย่างสมเหตุผล (Rational Drug Use - RDU) กระทรวงสาธารณสุข',
+        url: 'https://www.moph.go.th',
+      },
+    ],
+    categories,
+    entries,
+  };
+  await writeFile(outPath, `${JSON.stringify(db, null, 2)}\n`, 'utf8');
+  console.log(`✔ Imported ${entries.length} entries across ${categories.length} categories -> extension/data/drugs_database.json`);
+}
