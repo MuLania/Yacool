@@ -14,6 +14,30 @@ const THAI_FALLBACK = {
 };
 const msg = (key, fallback = key) => ext?.i18n?.getMessage(key) || THAI_FALLBACK[key] || fallback;
 
+const UI_THEME_KEY = 'yacoolUiTheme';
+const DEFAULT_UI_THEME = 'liquid-glass';
+
+const localStore = {
+  getCached(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  },
+  setCached(key, value) {
+    try { localStorage.setItem(key, String(value)); } catch { /* ignore */ }
+  },
+  async get(key) {
+    try {
+      if (ext?.storage?.local) return (await ext.storage.local.get(key))[key] ?? null;
+      return localStorage.getItem(key);
+    } catch { return null; }
+  },
+  async set(key, value) {
+    this.setCached(key, value);
+    try {
+      if (ext?.storage?.local) await ext.storage.local.set({ [key]: value });
+    } catch { /* ignore */ }
+  },
+};
+
 const store = {
   async get(key) {
     try {
@@ -64,7 +88,42 @@ const state = {
   activeTab: 'bookmarks',
   detailId: null,
   speaking: false,
+  uiTheme: DEFAULT_UI_THEME,
 };
+
+function applyUiTheme(theme, { save = false } = {}) {
+  const next = theme === 'classic' ? 'classic' : 'liquid-glass';
+  state.uiTheme = next;
+  document.documentElement.dataset.theme = next;
+  localStore.setCached(UI_THEME_KEY, next);
+  const isGlass = next === 'liquid-glass';
+  const toggle = $('#pp-ui-theme-toggle');
+  const label = $('#pp-ui-theme-label');
+  if (toggle) toggle.setAttribute('aria-pressed', String(isGlass));
+  if (label) label.textContent = isGlass ? 'Liquid Glass' : 'Classic';
+  $$('[data-ui-theme]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.uiTheme === next));
+  });
+  if (save) localStore.set(UI_THEME_KEY, next);
+}
+
+function initSpecularTracking() {
+  const selector = '.pp-item, .pp-setting-card, .pp-preview-card, .pp-detail-card, .pp-ui-toggle, .pp-btn';
+  let activeEl = null;
+  document.addEventListener('pointermove', (e) => {
+    if (state.uiTheme !== 'liquid-glass') return;
+    const target = e.target.closest?.(selector);
+    if (activeEl && activeEl !== target) {
+      activeEl.style.removeProperty('--mx');
+      activeEl.style.removeProperty('--my');
+    }
+    activeEl = target || null;
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+    target.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+  }, { passive: true });
+}
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -473,13 +532,31 @@ async function savePrefs() {
 async function init() {
   applyLabels();
   buildSettingPickers();
-  const [db, rawCatDb, savedBookmarks, savedHistory, savedPrefs] = await Promise.all([
-    loadDatabase(),
-    fetch(ext?.runtime?.getURL ? ext.runtime.getURL(CONFIG.DATABASE.PATH) : 'data/drugs_database.json').then((r) => r.json()).catch(() => ({})),
-    store.get(CONFIG.UI.BOOKMARKS_KEY),
-    store.get(CONFIG.UI.HISTORY_KEY),
-    store.get(CONFIG.UI.PREF_KEY),
-  ]);
+  applyUiTheme(localStore.getCached(UI_THEME_KEY) || DEFAULT_UI_THEME, { save: false });
+  initSpecularTracking();
+  let db, rawCatDb, savedBookmarks, savedHistory, savedPrefs, savedUiTheme;
+  try {
+    [db, rawCatDb, savedBookmarks, savedHistory, savedPrefs, savedUiTheme] = await Promise.all([
+      loadDatabase(),
+      fetch(ext?.runtime?.getURL ? ext.runtime.getURL(CONFIG.DATABASE.PATH) : 'data/drugs_database.json').then((r) => r.json()).catch(() => ({})),
+      store.get(CONFIG.UI.BOOKMARKS_KEY),
+      store.get(CONFIG.UI.HISTORY_KEY),
+      store.get(CONFIG.UI.PREF_KEY),
+      localStore.get(UI_THEME_KEY),
+    ]);
+  } catch (err) {
+    const box = $('#bookmarks-list');
+    if (box) {
+      box.replaceChildren();
+      const errBox = document.createElement('div');
+      errBox.className = 'pp-error';
+      errBox.setAttribute('role', 'alert');
+      errBox.textContent = msg('errorTitle', 'ไม่สามารถโหลดข้อมูลยาได้');
+      box.append(errBox);
+    }
+    return;
+  }
+  if (savedUiTheme) applyUiTheme(savedUiTheme, { save: false });
   state.entries = db.entries;
   state.categories = Array.isArray(rawCatDb.categories) ? rawCatDb.categories : [];
   state.byId = new Map(db.entries.map((e) => [e.id, e]));
@@ -496,6 +573,20 @@ async function init() {
   renderSettings();
   const hashTab = new URLSearchParams(location.hash.slice(1)).get('tab');
   setTab(['bookmarks', 'search', 'settings'].includes(hashTab) ? hashTab : 'bookmarks');
+
+  $('#pp-ui-theme-toggle')?.addEventListener('click', () => {
+    applyUiTheme(state.uiTheme === 'liquid-glass' ? 'classic' : 'liquid-glass', { save: true });
+  });
+  $$('[data-ui-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => applyUiTheme(btn.dataset.uiTheme, { save: true }));
+  });
+  if (ext?.storage?.onChanged) {
+    ext.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && changes[UI_THEME_KEY]?.newValue) {
+        applyUiTheme(changes[UI_THEME_KEY].newValue, { save: false });
+      }
+    });
+  }
 
   $$('.pp-nav-btn').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
   $('#search-input').addEventListener('input', (e) => renderSearch(e.target.value));

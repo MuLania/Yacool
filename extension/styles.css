@@ -1,10 +1,18 @@
-/*
- * Yacool — pop-up card styles (Direction 3: Focused Tabbed Reader + Modern Glossy Glass).
+/* ==========================================================================
+ * Yacool — Shadow DOM Floating Drug Card Styles
  * Loaded *inside* the card's Shadow DOM so host-page CSS cannot leak in or out.
+ *
+ * Dual-Theme Architecture:
+ *   1. CLASSIC THEME      (.yc-root[data-theme="classic"]) — original design intact
+ *   2. LIQUID GLASS THEME (.yc-root[data-theme="liquid-glass"]) — default aesthetic
  *
  * Colour pairs are verified against WCAG 2.2 AAA (text >= 7:1, UI >= 3:1)
  * via scripts/check_contrast.mjs.
- */
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. CLASSIC THEME ([data-theme="classic"]) & Shared Base Rules
+ * ========================================================================== */
 
 :host {
   all: initial;
@@ -1069,6 +1077,421 @@
 /* Narrow screens */
 @media (max-width: 380px) {
   .yc-sec-tab { font-size: 13px; padding: 6px 4px; }
+}
+
+/* Ambient orb layer is hidden in Classic mode */
+.yc-ambient { display: none; }
+
+/* ==========================================================================
+ * 2. LIQUID GLASS THEME (.yc-root[data-theme="liquid-glass"])
+ * Design Guardrails:
+ *   - Materiality: single-layer GPU-accelerated blur(18px) saturate(180%)
+ *   - No nested glass: inner sections & controls use clean flat translucent tints
+ *   - Concentric nested border radii (Inner = Outer - Padding)
+ *   - 8pt / 4pt spatial grid, 70/20/10 visual balance
+ *   - Specular highlights + cursor-tracking sheen + ambient orbs (z-index: -1)
+ *   - Spring micro-interactions: cubic-bezier(0.22, 1, 0.36, 1)
+ *   - Optical typography: -0.015em & 1.2 lh on headings, 1.5 lh on body
+ * ========================================================================== */
+
+.yc-root[data-theme="liquid-glass"] {
+  color-scheme: light;
+  --lg-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --lg-card-bg: linear-gradient(180deg, rgba(248, 252, 255, 0.86) 0%, rgba(238, 246, 253, 0.76) 100%);
+  --lg-header-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 249, 255, 0.50) 100%);
+  --lg-header-text: #0f172a;
+  /* Calibrated light-mode edge contrast so card edges never wash out on pure white pages */
+  --lg-border-outer: rgba(15, 38, 68, 0.18);
+  --lg-border-spec: rgba(255, 255, 255, 0.86);
+  --lg-border-bevel: rgba(255, 255, 255, 0.44);
+  --lg-specular-glow: rgba(255, 255, 255, 0.56);
+  --lg-inner-bg: rgba(15, 61, 110, 0.06);
+  --lg-inner-hover: rgba(15, 61, 110, 0.11);
+  --lg-accent-grad: linear-gradient(135deg, #0f4c81 0%, #0e7490 100%);
+  --lg-accent-glow: rgba(14, 116, 144, 0.30);
+  --lg-orb-1: rgba(56, 189, 248, 0.26);
+  --lg-orb-2: rgba(45, 212, 191, 0.22);
+  --lg-scroll-thumb: rgba(15, 38, 68, 0.22);
+  --lg-scroll-thumb-hover: rgba(15, 38, 68, 0.38);
+  --lg-skel-base: rgba(15, 38, 68, 0.09);
+  --lg-skel-shine: rgba(255, 255, 255, 0.65);
+}
+
+/* OS Dark Mode edge calibration: keep Blue Glass (default) crisp light with subtle rim separation */
+@media (prefers-color-scheme: dark) {
+  .yc-root[data-theme="liquid-glass"] .yc-card[data-theme="default"] {
+    --lg-border-outer: rgba(255, 255, 255, 0.34);
+    --lg-border-spec: rgba(255, 255, 255, 0.92);
+  }
+}
+
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="sepia"] {
+  --lg-card-bg: linear-gradient(180deg, rgba(255, 252, 244, 0.88) 0%, rgba(249, 241, 228, 0.76) 100%);
+  --lg-header-bg: linear-gradient(180deg, rgba(255, 253, 248, 0.68) 0%, rgba(248, 240, 228, 0.44) 100%);
+  --lg-header-text: #261c14;
+  --lg-border-outer: rgba(92, 52, 29, 0.16);
+  --lg-inner-bg: rgba(92, 52, 29, 0.065);
+  --lg-inner-hover: rgba(92, 52, 29, 0.12);
+  --lg-accent-grad: linear-gradient(135deg, #6b3b20 0%, #92542b 100%);
+  --lg-accent-glow: rgba(120, 68, 33, 0.26);
+  --lg-orb-1: rgba(245, 158, 11, 0.20);
+  --lg-orb-2: rgba(217, 119, 6, 0.16);
+}
+
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="mint"] {
+  --lg-card-bg: linear-gradient(180deg, rgba(246, 253, 250, 0.86) 0%, rgba(232, 248, 241, 0.74) 100%);
+  --lg-header-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(236, 250, 244, 0.44) 100%);
+  --lg-header-text: #06281e;
+  --lg-border-outer: rgba(6, 78, 59, 0.15);
+  --lg-inner-bg: rgba(6, 78, 59, 0.06);
+  --lg-inner-hover: rgba(6, 78, 59, 0.11);
+  --lg-accent-grad: linear-gradient(135deg, #065f46 0%, #0d9488 100%);
+  --lg-accent-glow: rgba(13, 148, 136, 0.28);
+  --lg-orb-1: rgba(52, 211, 153, 0.24);
+  --lg-orb-2: rgba(45, 212, 191, 0.20);
+}
+
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="dark"] {
+  color-scheme: dark;
+  --lg-card-bg: linear-gradient(180deg, rgba(20, 30, 48, 0.84) 0%, rgba(11, 18, 32, 0.76) 100%);
+  --lg-header-bg: linear-gradient(180deg, rgba(30, 41, 59, 0.66) 0%, rgba(15, 23, 42, 0.46) 100%);
+  --lg-header-text: #f8fafc;
+  --lg-border-outer: rgba(255, 255, 255, 0.18);
+  --lg-border-spec: rgba(255, 255, 255, 0.24);
+  --lg-border-bevel: rgba(255, 255, 255, 0.10);
+  --lg-specular-glow: rgba(125, 211, 252, 0.18);
+  --lg-inner-bg: rgba(148, 163, 184, 0.14);
+  --lg-inner-hover: rgba(148, 163, 184, 0.22);
+  --lg-accent-grad: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  --lg-accent-glow: rgba(56, 189, 248, 0.32);
+  --lg-orb-1: rgba(56, 189, 248, 0.20);
+  --lg-orb-2: rgba(99, 102, 241, 0.18);
+  --lg-scroll-thumb: rgba(203, 213, 225, 0.28);
+  --lg-scroll-thumb-hover: rgba(203, 213, 225, 0.46);
+  --lg-skel-base: rgba(148, 163, 184, 0.16);
+  --lg-skel-shine: rgba(255, 255, 255, 0.18);
+}
+
+/* Single-Layer Refractive Glass Card */
+.yc-root[data-theme="liquid-glass"] .yc-card {
+  isolation: isolate;
+  border-radius: 24px;
+  border: 1px solid var(--lg-border-outer);
+  background:
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, -80px), var(--lg-specular-glow), transparent 70%),
+    var(--lg-card-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    0 24px 56px rgba(15, 23, 42, 0.22),
+    0 8px 20px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 var(--lg-border-spec),
+    inset 0 0 0 1px var(--lg-border-bevel);
+  line-height: 1.5;
+  transform: translateZ(0);
+}
+
+/* High Contrast keeps solid #090b10 background for WCAG AAA & test compliance */
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] {
+  background: #090b10;
+  border: 2px solid #f8fafc;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 0 0 2px #f8fafc, 0 20px 48px rgba(0, 0, 0, 0.7);
+}
+.yc-root[data-theme="liquid-glass"] .yc-card--page {
+  border-radius: 0;
+  border-width: 0;
+  box-shadow: none;
+}
+
+/* Ambient Orbs inside Card (z-index: -1, Liquid Glass only) */
+.yc-root[data-theme="liquid-glass"] .yc-ambient {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] .yc-ambient { display: none; }
+
+.yc-root[data-theme="liquid-glass"] .yc-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(44px);
+  will-change: transform;
+}
+.yc-root[data-theme="liquid-glass"] .yc-orb-1 {
+  width: 220px;
+  height: 220px;
+  top: -64px;
+  right: -48px;
+  background: radial-gradient(circle, var(--lg-orb-1) 0%, transparent 70%);
+  animation: yc-orb-drift 18s ease-in-out infinite alternate;
+}
+.yc-root[data-theme="liquid-glass"] .yc-orb-2 {
+  width: 200px;
+  height: 200px;
+  bottom: -56px;
+  left: -48px;
+  background: radial-gradient(circle, var(--lg-orb-2) 0%, transparent 70%);
+  animation: yc-orb-drift 22s ease-in-out infinite alternate-reverse;
+}
+@keyframes yc-orb-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-16px, 14px, 0) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yc-root[data-theme="liquid-glass"] .yc-orb { animation: none; }
+}
+
+/* Header (8pt grid: 12px 16px, translucent tint — no nested backdrop-filter) */
+.yc-root[data-theme="liquid-glass"] .yc-header {
+  padding: 12px 16px;
+  background: var(--lg-header-bg);
+  color: var(--lg-header-text);
+  border-bottom: 1px solid var(--lg-border-outer);
+  box-shadow: inset 0 1px 0 var(--lg-border-spec);
+}
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] .yc-header {
+  background: var(--yc-brand-grad);
+  color: var(--yc-on-brand);
+  border-bottom: 1.5px solid rgba(248, 250, 252, 0.4);
+  box-shadow: none;
+}
+
+.yc-root[data-theme="liquid-glass"] .yc-brand {
+  gap: 8px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.yc-root[data-theme="liquid-glass"] .yc-close {
+  border: 1px solid var(--lg-border-outer);
+  border-radius: 9999px;
+  background: var(--lg-inner-bg);
+  color: var(--lg-header-text);
+  transition: background 200ms var(--lg-spring), transform 180ms var(--lg-spring);
+}
+.yc-root[data-theme="liquid-glass"] .yc-close:hover {
+  background: var(--lg-inner-hover);
+  transform: scale(1.03);
+}
+.yc-root[data-theme="liquid-glass"] .yc-close:active { transform: scale(0.96); }
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] .yc-close {
+  border-color: #ffd166;
+  background: #161c2c;
+  color: #ffd166;
+}
+
+/* Body & Optical Typography (8pt grid: 16px padding) */
+.yc-root[data-theme="liquid-glass"] .yc-body {
+  padding: 16px 16px 80px;
+}
+.yc-root[data-theme="liquid-glass"] .yc-title {
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.yc-root[data-theme="liquid-glass"] .yc-subtitle {
+  line-height: 1.5;
+}
+.yc-root[data-theme="liquid-glass"] .yc-section-title {
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.yc-root[data-theme="liquid-glass"] .yc-list li {
+  line-height: 1.55;
+}
+
+/* Segmented Section Tabs — Concentric: Outer 16px, Padding 4px => Inner 12px */
+.yc-root[data-theme="liquid-glass"] .yc-sec-tabs {
+  padding: 4px;
+  gap: 4px;
+  margin: 12px 0 8px;
+  border-radius: 16px;
+  background: var(--lg-inner-bg);
+  border: 1px solid var(--lg-border-outer);
+}
+.yc-root[data-theme="liquid-glass"] .yc-sec-tab {
+  border-radius: 12px; /* 16px outer - 4px padding = 12px concentric */
+  transition: background 220ms var(--lg-spring), color 220ms var(--lg-spring), transform 180ms var(--lg-spring), box-shadow 220ms var(--lg-spring);
+}
+.yc-root[data-theme="liquid-glass"] .yc-sec-tab:active { transform: scale(0.97); }
+.yc-root[data-theme="liquid-glass"] .yc-sec-tab[aria-selected="true"] {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Section Panel (No nested backdrop-filter — clean tinted container) */
+.yc-root[data-theme="liquid-glass"] .yc-section {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--lg-border-outer);
+  border-left: 4px solid var(--yc-tone-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="dark"] .yc-section,
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] .yc-section {
+  box-shadow: none;
+}
+
+/* Floating Bottom Dock & Spring Micro-interactions */
+.yc-root[data-theme="liquid-glass"] .yc-dock {
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+.yc-root[data-theme="liquid-glass"] .yc-fab,
+.yc-root[data-theme="liquid-glass"] .yc-bookmark-btn,
+.yc-root[data-theme="liquid-glass"] .yc-copy-btn,
+.yc-root[data-theme="liquid-glass"] .yc-tab,
+.yc-root[data-theme="liquid-glass"] .yc-pop-btn,
+.yc-root[data-theme="liquid-glass"] .yc-pop-contrast {
+  transition: background 220ms var(--lg-spring), transform 200ms var(--lg-spring), box-shadow 220ms var(--lg-spring), border-color 220ms var(--lg-spring);
+}
+.yc-root[data-theme="liquid-glass"] .yc-fab:active,
+.yc-root[data-theme="liquid-glass"] .yc-bookmark-btn:active,
+.yc-root[data-theme="liquid-glass"] .yc-copy-btn:active,
+.yc-root[data-theme="liquid-glass"] .yc-pop-btn:active,
+.yc-root[data-theme="liquid-glass"] .yc-pop-contrast:active {
+  transform: scale(0.96);
+}
+.yc-root[data-theme="liquid-glass"] .yc-fab-voice {
+  background: var(--lg-accent-grad);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px var(--lg-accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] .yc-fab-voice {
+  background: #ffd166;
+  color: #090b10;
+  box-shadow: none;
+}
+
+/* Tools Popover — Concentric Geometry: Outer 20px, Padding 8px => Inner 12px */
+.yc-root[data-theme="liquid-glass"] .yc-popover {
+  padding: 8px;
+  gap: 8px;
+  border-radius: 20px;
+  border: 1px solid var(--lg-border-outer);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22), inset 0 1px 0 var(--lg-border-spec), inset 0 0 0 1px var(--lg-border-bevel);
+}
+.yc-root[data-theme="liquid-glass"] .yc-pop-btn,
+.yc-root[data-theme="liquid-glass"] .yc-pop-contrast {
+  border-radius: 12px; /* 20px outer - 8px padding = 12px concentric */
+}
+
+/* Custom Translucent Glass Scrollbar inside Card Body */
+.yc-root[data-theme="liquid-glass"] .yc-body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lg-scroll-thumb) transparent;
+}
+.yc-root[data-theme="liquid-glass"] .yc-body::-webkit-scrollbar { width: 6px; }
+.yc-root[data-theme="liquid-glass"] .yc-body::-webkit-scrollbar-track { background: transparent; }
+.yc-root[data-theme="liquid-glass"] .yc-body::-webkit-scrollbar-thumb {
+  background: var(--lg-scroll-thumb);
+  border-radius: 9999px;
+}
+.yc-root[data-theme="liquid-glass"] .yc-body::-webkit-scrollbar-thumb:hover {
+  background: var(--lg-scroll-thumb-hover);
+}
+
+/* Luminous Concentric Focus Rings (:focus-visible) */
+.yc-root[data-theme="liquid-glass"] .yc-close:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-tab:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-sec-tab:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-fab:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-pop-btn:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-bookmark-btn:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-copy-btn:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-swatch:focus-visible,
+.yc-root[data-theme="liquid-glass"] .yc-pop-contrast:focus-visible {
+  outline: 2px solid var(--yc-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--lg-accent-glow);
+}
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] :focus-visible {
+  outline: 3px solid #ffd166;
+  box-shadow: none;
+}
+
+/* Edge States: Empty, Notice, Loading Skeleton & Toast */
+.yc-root[data-theme="liquid-glass"] .yc-notice {
+  border-radius: 16px;
+  border: 1px solid var(--yc-notice-text);
+  border-left-width: 4px;
+  box-shadow: inset 0 1px 0 var(--lg-border-bevel);
+}
+.yc-root[data-theme="liquid-glass"] .yc-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--lg-inner-bg);
+  border: 1px solid var(--lg-border-outer);
+  box-shadow: inset 0 1px 0 var(--lg-border-spec);
+  margin-bottom: 12px;
+}
+.yc-root[data-theme="liquid-glass"] .yc-empty .yc-icon { width: 28px; height: 28px; }
+
+.yc-root[data-theme="liquid-glass"] .yc-toast {
+  margin: 0 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.90);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+.yc-root[data-theme="liquid-glass"] .yc-card[data-theme="contrast"] .yc-toast {
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  background: #ffd166;
+  color: #090b10;
+  box-shadow: none;
+}
+
+.yc-root[data-theme="liquid-glass"] .yc-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--lg-skel-base);
+}
+.yc-root[data-theme="liquid-glass"] .yc-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--lg-skel-shine) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: yc-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes yc-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* GPU & Motion Safety: pause ambient orb animations & spring motion when reduced motion is enabled */
+@media (prefers-reduced-motion: reduce) {
+  .yc-root[data-theme="liquid-glass"] .yc-orb {
+    animation-play-state: paused !important;
+    animation: none !important;
+    will-change: auto;
+  }
+  .yc-root[data-theme="liquid-glass"] .yc-skeleton::after {
+    animation: none !important;
+  }
+  .yc-root[data-theme="liquid-glass"] .yc-card,
+  .yc-root[data-theme="liquid-glass"] .yc-popover {
+    animation: none !important;
+  }
+  .yc-root[data-theme="liquid-glass"] .yc-close,
+  .yc-root[data-theme="liquid-glass"] .yc-sec-tab,
+  .yc-root[data-theme="liquid-glass"] .yc-fab,
+  .yc-root[data-theme="liquid-glass"] .yc-bookmark-btn,
+  .yc-root[data-theme="liquid-glass"] .yc-copy-btn,
+  .yc-root[data-theme="liquid-glass"] .yc-tab,
+  .yc-root[data-theme="liquid-glass"] .yc-pop-btn,
+  .yc-root[data-theme="liquid-glass"] .yc-pop-contrast {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
 }
 
 /* Respect OS-level forced colours (Windows High Contrast) */
