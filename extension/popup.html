@@ -1,13 +1,21 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-theme="liquid-glass">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Yacool</title>
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body data-theme="default" data-font="plex">
+    <!-- Ambient background mesh orbs (visible only in Liquid Glass mode) -->
+    <div class="pp-ambient" aria-hidden="true">
+      <span class="pp-orb pp-orb-1"></span>
+      <span class="pp-orb pp-orb-2"></span>
+      <span class="pp-orb pp-orb-3"></span>
+    </div>
+
     <header class="pp-header">
       <div class="pp-brand">
         <img class="pp-logo" src="icons/icon48.png" alt="" width="28" height="28" />
@@ -16,7 +24,13 @@
           <small class="pp-brand-sub" id="pp-db-count">125 รายการ</small>
         </div>
       </div>
-      <span class="pp-count" id="pp-bookmark-count" aria-label="ยาที่บันทึกไว้ 0 รายการ">★ 0</span>
+      <div class="pp-header-actions">
+        <button type="button" class="pp-ui-toggle" id="pp-ui-theme-toggle" aria-pressed="true" aria-label="Switch UI Style: Liquid Glass / Classic" data-lg-tip="สลับ Liquid Glass / Classic">
+          <span class="pp-ui-toggle-dot" aria-hidden="true"></span>
+          <span class="pp-ui-toggle-label" id="pp-ui-theme-label">Liquid Glass</span>
+        </button>
+        <span class="pp-count" id="pp-bookmark-count" aria-label="ยาที่บันทึกไว้ 0 รายการ">★ 0</span>
+      </div>
     </header>
 
     <nav class="pp-nav" id="pp-nav" role="tablist" aria-label="เมนูหลัก Yacool">
@@ -28,7 +42,16 @@
     <main class="pp-main" id="pp-main">
       <!-- Tab 1: Bookmarks & Recent History -->
       <section class="pp-view" id="view-bookmarks" role="tabpanel" aria-labelledby="tab-bookmarks">
-        <div id="bookmarks-list" class="pp-list"></div>
+        <div id="bookmarks-list" class="pp-list">
+          <div class="pp-skeleton-card" aria-hidden="true">
+            <div class="pp-skeleton-line pp-skeleton-title"></div>
+            <div class="pp-skeleton-line pp-skeleton-sub"></div>
+          </div>
+          <div class="pp-skeleton-card" aria-hidden="true">
+            <div class="pp-skeleton-line pp-skeleton-title"></div>
+            <div class="pp-skeleton-line pp-skeleton-sub"></div>
+          </div>
+        </div>
         <div id="recent-block" class="pp-recent-block" hidden>
           <div class="pp-section-head">
             <h2 class="pp-section-title" id="lbl-recent-title">ดูล่าสุด</h2>
@@ -63,6 +86,14 @@
             <span class="pp-preview-scale" id="preview-meta">100%</span>
           </div>
           <p class="pp-preview-text" id="settings-preview-text">ตัวอย่าง: ยาพาราเซตามอล 500 มก. รับประทานครั้งละ 1 เม็ด ทุก 4–6 ชั่วโมง</p>
+        </div>
+
+        <div class="pp-setting-card">
+          <div class="pp-setting-label" id="lbl-ui-style-setting">สไตล์อินเทอร์เฟซ</div>
+          <div class="pp-seg-2" role="group" aria-label="UI Style">
+            <button type="button" class="pp-btn" id="set-ui-liquid" data-ui-theme="liquid-glass" aria-pressed="true">✦ Liquid Glass</button>
+            <button type="button" class="pp-btn" id="set-ui-classic" data-ui-theme="classic" aria-pressed="false">Classic</button>
+          </div>
         </div>
 
         <div class="pp-setting-card">

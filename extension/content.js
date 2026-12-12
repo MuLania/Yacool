@@ -113,6 +113,38 @@
   // Preferences (font size, contrast) — chrome.storage.sync, or localStorage
   // when running outside the extension (prototype page)
   // ---------------------------------------------------------------------------
+  const UI_THEME_KEY = 'yacoolUiTheme';
+  const DEFAULT_UI_THEME = 'liquid-glass';
+
+  const canCacheLocally = () => !ext?.storage?.local || window.location.protocol === 'chrome-extension:';
+
+  const localPrefStore = {
+    getCached(key) {
+      if (!canCacheLocally()) return null;
+      try { return window.localStorage.getItem(key); } catch { return null; }
+    },
+    setCached(key, value) {
+      if (!canCacheLocally()) return;
+      try { window.localStorage.setItem(key, String(value)); } catch { /* ignore */ }
+    },
+    async get(key) {
+      try {
+        if (ext?.storage?.local) return (await ext.storage.local.get(key))[key] ?? null;
+        return window.localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    async set(key, value) {
+      this.setCached(key, value);
+      try {
+        if (ext?.storage?.local) await ext.storage.local.set({ [key]: value });
+      } catch {
+        /* preferences are optional */
+      }
+    },
+  };
+
   const prefStore = {
     async get(key) {
       try {
@@ -139,6 +171,7 @@
     payload: null,
     options: {},
     host: null,
+    rootWrap: null,
     card: null,
     body: null,
     panel: null,
@@ -155,6 +188,7 @@
     fontStep: 1,
     fontFamily: 'plex',
     theme: 'default',
+    uiTheme: DEFAULT_UI_THEME,
     lastNonContrastTheme: 'default',
     windowSize: null, // { width, height } when user freely resizes
     ttsRate: null,
@@ -429,6 +463,21 @@
     applyTheme(target, { save, speak });
   }
 
+  function applyUiTheme(uiTheme, { save = true } = {}) {
+    const next = uiTheme === 'classic' ? 'classic' : 'liquid-glass';
+    state.uiTheme = next;
+    if (state.rootWrap) state.rootWrap.dataset.theme = next;
+    localPrefStore.setCached(UI_THEME_KEY, next);
+    const isGlass = next === 'liquid-glass';
+    const btn = state.card?.querySelector('[data-action="ui-theme"]');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(isGlass));
+      const label = btn.querySelector('.yc-ui-theme-label');
+      if (label) label.textContent = isGlass ? '✦ Liquid Glass' : 'Classic';
+    }
+    if (save) localPrefStore.set(UI_THEME_KEY, next);
+  }
+
   function applyFontFamily(fontId, { save = true } = {}) {
     const allowed = Array.isArray(ui().fonts) && ui().fonts.length ? ui().fonts.map((f) => f.id) : ['plex', 'sarabun', 'noto', 'prompt'];
     state.fontFamily = allowed.includes(fontId) ? fontId : (ui().defaultFont || 'plex');
@@ -565,6 +614,11 @@
         h('span', { class: 'yc-tool-glyph', markup: icon('contrast') }),
         h('span', { text: t('lblContrast') }),
       ),
+      h(
+        'button',
+        { type: 'button', class: 'yc-pop-contrast yc-pop-ui-theme', 'data-action': 'ui-theme', title: 'Switch UI Style: Liquid Glass / Classic', 'aria-pressed': 'true' },
+        h('span', { class: 'yc-ui-theme-label', text: '✦ Liquid Glass' }),
+      ),
     );
     return state.popover;
   }
@@ -615,6 +669,13 @@
     state.toast = h('div', { class: 'yc-toast', role: 'status', hidden: true });
     const resizeHandle = pageMode ? null : h('div', { class: 'yc-resize-handle', title: t('resizeHint'), 'aria-hidden': 'true' });
 
+    const ambient = h(
+      'div',
+      { class: 'yc-ambient', 'aria-hidden': 'true' },
+      h('span', { class: 'yc-orb yc-orb-1' }),
+      h('span', { class: 'yc-orb yc-orb-2' }),
+    );
+
     const card = h(
       'section',
       {
@@ -625,6 +686,7 @@
         'data-theme': 'default',
         lang: 'th',
       },
+      ambient,
       header,
       state.body,
       h('div', { class: 'yc-dock' }, toolsWrap, voiceBtn),
@@ -638,6 +700,12 @@
 
     card.addEventListener('click', onCardClick);
     card.addEventListener('keydown', onCardKeydown);
+    card.addEventListener('pointermove', (e) => {
+      if (state.uiTheme !== 'liquid-glass') return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+      card.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+    }, { passive: true });
     if (!pageMode) {
       enableDrag(header);
       if (resizeHandle) enableResize(resizeHandle);
@@ -879,6 +947,7 @@
       case 'font-inc': applyFontStep(state.fontStep + 1); break;
       case 'theme': applyTheme(button.dataset.theme); break;
       case 'contrast': applyContrast(!state.contrast); break;
+      case 'ui-theme': applyUiTheme(state.uiTheme === 'liquid-glass' ? 'classic' : 'liquid-glass'); break;
       case 'bookmark': toggleBookmark(button.dataset.drugId); break;
       case 'copy': copyActiveResult(); break;
       case 'speak': if (tts.speaking) tts.stop(); else tts.start(); break;
@@ -1071,13 +1140,17 @@
     }
     const card = buildCard();
     card.style.visibility = 'hidden';
-    root.append(card);
+    const initialUiTheme = localPrefStore.getCached(UI_THEME_KEY) || (window.location.protocol === 'chrome-extension:' ? document.documentElement.dataset.theme : null) || DEFAULT_UI_THEME;
+    const rootWrap = h('div', { class: 'yc-root', 'data-theme': initialUiTheme === 'classic' ? 'classic' : 'liquid-glass' }, card);
+    state.rootWrap = rootWrap;
+    root.append(rootWrap);
     (options.container || document.body || document.documentElement).append(host);
     state.host = host;
 
-    const [prefs, savedBookmarks] = await Promise.all([
+    const [prefs, savedBookmarks, savedUiTheme] = await Promise.all([
       ui().prefKey ? prefStore.get(ui().prefKey) : null,
       prefStore.get(ui().bookmarksKey || 'yacoolBookmarks'),
+      localPrefStore.get(UI_THEME_KEY),
     ]);
     if (state.card !== card) return; // closed or replaced while loading prefs
     state.rawPrefs = prefs && typeof prefs === 'object' ? { ...prefs } : {};
@@ -1090,6 +1163,7 @@
     if (prefs?.windowSize) applyWindowSize(prefs.windowSize, { save: false });
     const initialTheme = prefs?.theme || (prefs?.highContrast ? 'contrast' : (ui().defaultTheme || 'default'));
     applyTheme(initialTheme, { save: false, speak: false });
+    applyUiTheme(savedUiTheme || DEFAULT_UI_THEME, { save: false });
 
     // Wait for layout (and for a <link> stylesheet if used) so we measure real sizes.
     await nextFrame();
@@ -1107,6 +1181,10 @@
 
     if (ext?.storage?.onChanged) {
       const onStorageChange = (changes, area) => {
+        if (area === 'local' && state.card && changes[UI_THEME_KEY]?.newValue) {
+          applyUiTheme(changes[UI_THEME_KEY].newValue, { save: false });
+          return;
+        }
         if (area !== 'sync' || !state.card) return;
         const pk = ui().prefKey;
         if (pk && changes[pk]?.newValue) {
@@ -1138,7 +1216,7 @@
     const focusTarget = state.restoreFocus;
     const onClose = state.options.onClose;
     Object.assign(state, {
-      host: null, card: null, body: null, panel: null, live: null, toast: null,
+      host: null, rootWrap: null, card: null, body: null, panel: null, live: null, toast: null,
       popover: null, fontBadge: null, toolsOpen: false, tabs: [], secTabs: [], secPanels: [], rawPrefs: {},
     });
     if (restoreFocus && focusTarget && typeof focusTarget.focus === 'function' && focusTarget.isConnected) {
