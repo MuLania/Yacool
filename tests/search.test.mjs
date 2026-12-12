@@ -61,7 +61,7 @@ test('partial selection is flagged as a possible match', () => {
 });
 
 test('no match returns an empty list (including common non-drug substrings)', () => {
-  assert.deepEqual(ids('วิตามินซี'), []);
+  assert.deepEqual(ids('ยาสมมติไม่มีในระบบ'), []);
   assert.deepEqual(ids('บรรเทา'), []);
   assert.deepEqual(ids('สำหรับ'), []);
   assert.deepEqual(ids('tablet'), []);

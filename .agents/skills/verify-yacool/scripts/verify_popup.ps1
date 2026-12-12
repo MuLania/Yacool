@@ -70,15 +70,17 @@ try {
     throw "Chrome --screenshot failed with exit code $($pShot.ExitCode)"
   }
 
+  $dbJson = Get-Content (Join-Path $repoRoot "extension\data\drugs_database.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+  $expectedCount = $dbJson.entries.Count
   $dom = Get-Content $domPath -Raw -Encoding UTF8
-  if ($dom -notmatch '125 รายการ') {
-    throw "Popup DOM did not render expected database count '125 รายการ'."
+  if ($dom -notmatch "$expectedCount รายการ") {
+    throw "Popup DOM did not render expected database count '$expectedCount รายการ'."
   }
   if (-not (Test-Path $shotPath)) {
     throw "Screenshot was not created at $shotPath"
   }
 
-  Write-Host "[PASS] Popup rendered 125 entries at $url"
+  Write-Host "[PASS] Popup rendered $expectedCount entries at $url"
   Write-Host "[PROOF] DOM: $domPath"
   Write-Host "[PROOF] Screenshot: $shotPath"
 }
