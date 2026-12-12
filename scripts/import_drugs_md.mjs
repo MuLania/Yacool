@@ -142,31 +142,32 @@ function flushEntry() {
     }
   }
 
+  const thaiNameClean = thaiName.trim();
+  const genericNameClean = genericName.trim();
+  const dedupedKeywords = keywords.filter(
+    (k) => k.toLowerCase() !== thaiNameClean.toLowerCase() && k.toLowerCase() !== genericNameClean.toLowerCase(),
+  );
   const cleanInfo = stripMd(info);
   const cleanDosage = stripMd(dosage);
   const route = detectRoute(catNum, `${genericName} ${thaiName}`, cleanDosage);
   const safetyTag = detectSafetyTag(catNum, drugClass, cleanInfo, cleanDosage);
 
-  entries.push({
+  const entry = {
     id,
-    code: num,
-    type: 'drug',
     category_id: catId,
-    drug_class: stripMd(drugClass),
-    thai_name: thaiName.trim(),
-    generic_name: genericName.trim(),
-    route,
-    safety_tag: safetyTag,
-    household_remedy: safetyTag === 'household',
-    keywords,
-    exact_keywords: exactKeywords,
-    indications: cleanInfo ? [cleanInfo] : [],
-    dosage: cleanDosage ? [cleanDosage] : [],
-    precautions: precautionsText ? [precautionsText] : [],
-    missed_dose: missedDoseText ? [missedDoseText] : [],
-    references: ['mahidol_dic', 'fda_th', 'rdu_moph'],
-    review: { reviewed: false, reviewed_by: null, reviewed_at: null },
-  });
+    thai_name: thaiNameClean,
+    generic_name: genericNameClean,
+  };
+  if (route !== 'oral') entry.route = route;
+  if (safetyTag) entry.safety_tag = safetyTag;
+  if (dedupedKeywords.length) entry.keywords = dedupedKeywords;
+  if (exactKeywords.length) entry.exact_keywords = exactKeywords;
+  if (cleanInfo) entry.indications = cleanInfo;
+  if (cleanDosage) entry.dosage = cleanDosage;
+  if (precautionsText) entry.precautions = precautionsText;
+  if (missedDoseText) entry.missed_dose = missedDoseText;
+
+  entries.push(entry);
   currentEntry = null;
 }
 

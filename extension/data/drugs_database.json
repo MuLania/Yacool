@@ -76,18 +76,11 @@
   "entries": [
     {
       "id": "paracetamol",
-      "code": "001",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "Analgesic & Antipyretic",
       "thai_name": "พาราเซตามอล",
       "generic_name": "Paracetamol",
-      "route": "oral",
       "safety_tag": "household",
-      "household_remedy": true,
       "keywords": [
-        "Paracetamol",
-        "พาราเซตามอล",
         "Acetaminophen",
         "ไทลินอล",
         "Tylenol",
@@ -105,43 +98,18 @@
         "พารา",
         "para"
       ],
-      "indications": [
-        "ยาสามัญประจำบ้านสำหรับบรรเทาอาการปวดระดับเล็กน้อยถึงปานกลาง (ปวดศีรษะ ปวดฟัน ปวดกล้ามเนื้อ) และลดไข้ทั่วไป ไม่ใช่ยาแก้อักเสบ"
-      ],
-      "dosage": [
-        "ผู้ใหญ่ (น้ำหนัก 34–50 กก.) รับประทาน 1 เม็ด (500 มก.), น้ำหนัก >50 กก. รับประทาน 1–2 เม็ด ทุก 4–6 ชั่วโมงเมื่อมีอาการ ไม่เกิน 8 เม็ด (4,000 มก.) ต่อวัน"
-      ],
-      "precautions": [
-        "ห้ามกินเกินขนาดเพราะเป็นพิษต่อตับ ผู้ป่วยโรคตับควรปรึกษาแพทย์ ไม่กินซ้ำซ้อนกับยาแก้หวัดสูตรผสม"
-      ],
-      "missed_dose": [
-        "เป็นยากินตามอาการ หากหายปวดหรือไม่มีไข้แล้วไม่ต้องกินชดเชย"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาสามัญประจำบ้านสำหรับบรรเทาอาการปวดระดับเล็กน้อยถึงปานกลาง (ปวดศีรษะ ปวดฟัน ปวดกล้ามเนื้อ) และลดไข้ทั่วไป ไม่ใช่ยาแก้อักเสบ",
+      "dosage": "ผู้ใหญ่ (น้ำหนัก 34–50 กก.) รับประทาน 1 เม็ด (500 มก.), น้ำหนัก >50 กก. รับประทาน 1–2 เม็ด ทุก 4–6 ชั่วโมงเมื่อมีอาการ ไม่เกิน 8 เม็ด (4,000 มก.) ต่อวัน",
+      "precautions": "ห้ามกินเกินขนาดเพราะเป็นพิษต่อตับ ผู้ป่วยโรคตับควรปรึกษาแพทย์ ไม่กินซ้ำซ้อนกับยาแก้หวัดสูตรผสม",
+      "missed_dose": "เป็นยากินตามอาการ หากหายปวดหรือไม่มีไข้แล้วไม่ต้องกินชดเชย"
     },
     {
       "id": "ibuprofen",
-      "code": "002",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "NSAIDs (ยาต้านการอักเสบที่ไม่ใช่สเตียรอยด์)",
       "thai_name": "ไอบูโพรเฟน",
       "generic_name": "Ibuprofen",
-      "route": "oral",
       "safety_tag": "dangerous",
-      "household_remedy": false,
       "keywords": [
-        "Ibuprofen",
-        "ไอบูโพรเฟน",
         "บรูเฟน",
         "Brufen",
         "โกเฟน",
@@ -151,339 +119,126 @@
       "exact_keywords": [
         "Ibu"
       ],
-      "indications": [
-        "ยาอันตราย ใช้บรรเทาอาการปวดที่มีการอักเสบร่วมด้วย เช่น ปวดประจำเดือน ปวดข้อ ปวดฟัน ปวดไมเกรน และลดไข้สูง"
-      ],
-      "dosage": [
-        "ครั้งละ 200–400 มก. วันละ 3 ครั้ง หลังอาหารทันทีและดื่มน้ำตามมากๆ"
-      ],
-      "precautions": [
-        "ระคายเคืองกระเพาะอาหาร ห้ามใช้ในผู้ที่มีแผลในทางเดินอาหาร โรคไตระยะรุนแรง หญิงตั้งครรภ์ไตรมาสสุดท้าย และผู้ป่วยสงสัยไข้เลือดออก"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้หลังมื้ออาหาร หากใกล้รอบถัดไปให้ข้ามไป ห้ามเพิ่มขนาดยาเป็นสองเท่า"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาอันตราย ใช้บรรเทาอาการปวดที่มีการอักเสบร่วมด้วย เช่น ปวดประจำเดือน ปวดข้อ ปวดฟัน ปวดไมเกรน และลดไข้สูง",
+      "dosage": "ครั้งละ 200–400 มก. วันละ 3 ครั้ง หลังอาหารทันทีและดื่มน้ำตามมากๆ",
+      "precautions": "ระคายเคืองกระเพาะอาหาร ห้ามใช้ในผู้ที่มีแผลในทางเดินอาหาร โรคไตระยะรุนแรง หญิงตั้งครรภ์ไตรมาสสุดท้าย และผู้ป่วยสงสัยไข้เลือดออก",
+      "missed_dose": "กินทันทีที่นึกได้หลังมื้ออาหาร หากใกล้รอบถัดไปให้ข้ามไป ห้ามเพิ่มขนาดยาเป็นสองเท่า"
     },
     {
       "id": "mefenamic-acid",
-      "code": "003",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "NSAIDs",
       "thai_name": "กรดเมเฟนามิก",
       "generic_name": "Mefenamic Acid",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Mefenamic Acid",
-        "กรดเมเฟนามิก",
         "พอนสแตน",
         "Ponstan",
         "มีฟานิค",
         "Mefanic"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาบรรเทาอาการปวดประจำเดือน (Dysmenorrhea) และปวดฟัน ปวดแผลผ่าตัดขนาดเล็ก"
-      ],
-      "dosage": [
-        "ครั้งละ 500 มก. วันละ 3 ครั้ง หลังอาหารทันที ไม่ควรใช้ติดต่อกันเกิน 7 วัน"
-      ],
-      "precautions": [
-        "ห้ามใช้ในผู้แพ้ยากลุ่ม NSAIDs หรือมีประวัติเลือดออกในกระเพาะอาหาร"
-      ],
-      "missed_dose": [
-        "กินหลังอาหารมื้อถัดไป ห้ามกินขณะท้องว่าง"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาบรรเทาอาการปวดประจำเดือน (Dysmenorrhea) และปวดฟัน ปวดแผลผ่าตัดขนาดเล็ก",
+      "dosage": "ครั้งละ 500 มก. วันละ 3 ครั้ง หลังอาหารทันที ไม่ควรใช้ติดต่อกันเกิน 7 วัน",
+      "precautions": "ห้ามใช้ในผู้แพ้ยากลุ่ม NSAIDs หรือมีประวัติเลือดออกในกระเพาะอาหาร",
+      "missed_dose": "กินหลังอาหารมื้อถัดไป ห้ามกินขณะท้องว่าง"
     },
     {
       "id": "naproxen",
-      "code": "004",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "NSAIDs",
       "thai_name": "นาพรอกเซน",
       "generic_name": "Naproxen",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Naproxen",
-        "นาพรอกเซน",
         "ซินแฟลกซ์",
         "Synflex",
         "นาโปรซิน",
         "Naprosyn"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการปวดและลดการอักเสบเรื้อรัง เช่น ข้ออักเสบ เกาต์เฉียบพลัน ปวดไมเกรน ออกฤทธิ์ยาวนาน"
-      ],
-      "dosage": [
-        "ครั้งละ 250–500 มก. วันละ 2 ครั้ง เช้า-เย็น หลังอาหารทันที"
-      ],
-      "precautions": [
-        "เพิ่มความเสี่ยงต่อระบบหัวใจและหลอดเลือดและการเกิดแผลในกระเพาะอาหาร ผู้สูงอายุควรใช้ด้วยความระมัดระวัง"
-      ],
-      "missed_dose": [
-        "กินทันทีหลังอาหาร หากใกล้รอบถัดไปให้ข้ามรอบที่ลืม"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการปวดและลดการอักเสบเรื้อรัง เช่น ข้ออักเสบ เกาต์เฉียบพลัน ปวดไมเกรน ออกฤทธิ์ยาวนาน",
+      "dosage": "ครั้งละ 250–500 มก. วันละ 2 ครั้ง เช้า-เย็น หลังอาหารทันที",
+      "precautions": "เพิ่มความเสี่ยงต่อระบบหัวใจและหลอดเลือดและการเกิดแผลในกระเพาะอาหาร ผู้สูงอายุควรใช้ด้วยความระมัดระวัง",
+      "missed_dose": "กินทันทีหลังอาหาร หากใกล้รอบถัดไปให้ข้ามรอบที่ลืม"
     },
     {
       "id": "diclofenac",
-      "code": "005",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "NSAIDs",
       "thai_name": "ไดโคลฟีแนก",
       "generic_name": "Diclofenac",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Diclofenac",
-        "ไดโคลฟีแนก",
         "โวลทาเรน",
         "Voltaren",
         "ไดฟีลีน",
         "Difene"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาปวดและต้านการอักเสบของกระดูก ข้อ กล้ามเนื้อ และข้ออักเสบรูมาตอยด์"
-      ],
-      "dosage": [
-        "ครั้งละ 25–50 มก. วันละ 2–3 ครั้ง หลังอาหารทันที"
-      ],
-      "precautions": [
-        "ผู้ป่วยโรคหัวใจและหลอดเลือดอุดตันควรหลีกเลี่ยง ห้ามเคี้ยวเม็ดยาเคลือบพิเศษ"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีพร้อมอาหารมื้อใกล้เคียง"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาปวดและต้านการอักเสบของกระดูก ข้อ กล้ามเนื้อ และข้ออักเสบรูมาตอยด์",
+      "dosage": "ครั้งละ 25–50 มก. วันละ 2–3 ครั้ง หลังอาหารทันที",
+      "precautions": "ผู้ป่วยโรคหัวใจและหลอดเลือดอุดตันควรหลีกเลี่ยง ห้ามเคี้ยวเม็ดยาเคลือบพิเศษ",
+      "missed_dose": "รับประทานทันทีพร้อมอาหารมื้อใกล้เคียง"
     },
     {
       "id": "celecoxib",
-      "code": "006",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "COX-2 Inhibitor (NSAIDs ชนิดระคายเคืองกระเพาะต่ำ)",
       "thai_name": "ซีลีค็อกซิบ",
       "generic_name": "Celecoxib",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Celecoxib",
-        "ซีลีค็อกซิบ",
         "ซีลีเบร็กซ์",
         "Celebrex",
         "ซีลิบ",
         "Celib"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดปวดและต้านการอักเสบของข้อเข่าเสื่อม ข้ออักเสบรูมาตอยด์ โดยมีผลข้างเคียงต่อกระเพาะอาหารน้อยกว่า NSAIDs ดั้งเดิม"
-      ],
-      "dosage": [
-        "ครั้งละ 100–200 มก. วันละ 1–2 ครั้ง หลังอาหาร"
-      ],
-      "precautions": [
-        "ห้ามใช้ในผู้ที่แพ้ยากลุ่มซัลฟา (Sulfa) และผู้มีประวัติโรคหลอดเลือดหัวใจ/สมอง"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดปวดและต้านการอักเสบของข้อเข่าเสื่อม ข้ออักเสบรูมาตอยด์ โดยมีผลข้างเคียงต่อกระเพาะอาหารน้อยกว่า NSAIDs ดั้งเดิม",
+      "dosage": "ครั้งละ 100–200 มก. วันละ 1–2 ครั้ง หลังอาหาร",
+      "precautions": "ห้ามใช้ในผู้ที่แพ้ยากลุ่มซัลฟา (Sulfa) และผู้มีประวัติโรคหลอดเลือดหัวใจ/สมอง",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "arcoxia-etoricoxib",
-      "code": "007",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "Selective COX-2 Inhibitor",
       "thai_name": "อีโทริค็อกซิบ",
       "generic_name": "Arcoxia / Etoricoxib",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Arcoxia",
         "Etoricoxib",
-        "อีโทริค็อกซิบ",
         "อาคอกเซีย"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการปวดเฉียบพลัน ปวดข้อ เกาต์เฉียบพลัน และปวดหลังผ่าตัดทางทันตกรรม"
-      ],
-      "dosage": [
-        "ครั้งละ 60, 90 หรือ 120 มก. วันละ 1 ครั้ง ขึ้นกับข้อบ่งใช้และคำสั่งแพทย์"
-      ],
-      "precautions": [
-        "อาจทำให้ความดันโลหิตสูงขึ้น ต้องตรวจวัดความดันสม่ำเสมอ ห้ามใช้ในผู้ป่วยความดันโลหิตสูงที่ยังควบคุมไม่ได้"
-      ],
-      "missed_dose": [
-        "รับประทานในวันนั้น หากข้ามวันแล้วให้กินขนาดปกติของวันใหม่"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการปวดเฉียบพลัน ปวดข้อ เกาต์เฉียบพลัน และปวดหลังผ่าตัดทางทันตกรรม",
+      "dosage": "ครั้งละ 60, 90 หรือ 120 มก. วันละ 1 ครั้ง ขึ้นกับข้อบ่งใช้และคำสั่งแพทย์",
+      "precautions": "อาจทำให้ความดันโลหิตสูงขึ้น ต้องตรวจวัดความดันสม่ำเสมอ ห้ามใช้ในผู้ป่วยความดันโลหิตสูงที่ยังควบคุมไม่ได้",
+      "missed_dose": "รับประทานในวันนั้น หากข้ามวันแล้วให้กินขนาดปกติของวันใหม่"
     },
     {
       "id": "tramadol",
-      "code": "008",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "Opioid Analgesic (ยาแก้ปวดกลุ่มอนุพันธ์ฝิ่น)",
       "thai_name": "ทรามาดอล",
       "generic_name": "Tramadol",
-      "route": "oral",
       "safety_tag": "controlled",
-      "household_remedy": false,
       "keywords": [
-        "Tramadol",
-        "ทรามาดอล",
         "ทรามาล",
         "Tramal"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาควบคุมพิเศษ ใช้บรรเทาอาการปวดระดับปานกลางถึงรุนแรงที่ไม่ตอบสนองต่อยาแก้ปวดทั่วไป"
-      ],
-      "dosage": [
-        "ครั้งละ 50 มก. ทุก 6 ชั่วโมงเมื่อปวด (ไม่เกิน 400 มก./วัน) ภายใต้การดูแลของแพทย์"
-      ],
-      "precautions": [
-        "ทำให้ง่วงซึม เวียนศีรษะ คลื่นไส้ เสพติดได้ ห้ามดื่มแอลกอฮอล์เด็ดขาด ห้ามใช้ในเด็กอายุต่ำกว่า 12 ปี"
-      ],
-      "missed_dose": [
-        "กินเมื่อมีอาการปวด ห้ามกินเบิ้ลยา"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาควบคุมพิเศษ ใช้บรรเทาอาการปวดระดับปานกลางถึงรุนแรงที่ไม่ตอบสนองต่อยาแก้ปวดทั่วไป",
+      "dosage": "ครั้งละ 50 มก. ทุก 6 ชั่วโมงเมื่อปวด (ไม่เกิน 400 มก./วัน) ภายใต้การดูแลของแพทย์",
+      "precautions": "ทำให้ง่วงซึม เวียนศีรษะ คลื่นไส้ เสพติดได้ ห้ามดื่มแอลกอฮอล์เด็ดขาด ห้ามใช้ในเด็กอายุต่ำกว่า 12 ปี",
+      "missed_dose": "กินเมื่อมีอาการปวด ห้ามกินเบิ้ลยา"
     },
     {
       "id": "aspirin",
-      "code": "009",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "NSAIDs / Salicylate",
       "thai_name": "แอสไพริน - ขนาดแก้ปวด",
       "generic_name": "Aspirin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Aspirin",
-        "แอสไพริน - ขนาดแก้ปวด",
         "Acetylsalicylic Acid",
         "แอสโปร",
         "Aspro"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาปวด ลดไข้ ต้านการอักเสบ (ขนาดยาแก้ปวด 300–650 มก.)"
-      ],
-      "dosage": [
-        "ครั้งละ 300–600 มก. ทุก 4–6 ชั่วโมง หลังอาหารทันที"
-      ],
-      "precautions": [
-        "ห้ามใช้ในเด็กและวัยรุ่นที่เป็นไข้หวัดหรืออีสุกอีใส (เสี่ยงต่อภาวะ Reye’s syndrome) ระวังเลือดออกในทางเดินอาหาร"
-      ],
-      "missed_dose": [
-        "กินหลังอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาปวด ลดไข้ ต้านการอักเสบ (ขนาดยาแก้ปวด 300–650 มก.)",
+      "dosage": "ครั้งละ 300–600 มก. ทุก 4–6 ชั่วโมง หลังอาหารทันที",
+      "precautions": "ห้ามใช้ในเด็กและวัยรุ่นที่เป็นไข้หวัดหรืออีสุกอีใส (เสี่ยงต่อภาวะ Reye’s syndrome) ระวังเลือดออกในทางเดินอาหาร",
+      "missed_dose": "กินหลังอาหารมื้อถัดไป"
     },
     {
       "id": "aspirin-81-mg",
-      "code": "010",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "Antiplatelet (ยาต้านเกล็ดเลือด)",
       "thai_name": "แอสไพรินขนาดต่ำ",
       "generic_name": "Aspirin 81 mg",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Aspirin 81 mg",
-        "แอสไพรินขนาดต่ำ",
         "Baby Aspirin",
         "แอสไพรินป้องกันลิ่มเลือด",
         "Cardiprin",
@@ -491,465 +246,172 @@
         "แอสไพริน 81",
         "แอสไพริน 81 มก."
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันการเกิดลิ่มเลือดอุดตันในหลอดเลือดหัวใจและสมองในกลุ่มผู้ป่วยเสี่ยง"
-      ],
-      "dosage": [
-        "ครั้งละ 81 มก. วันละ 1 ครั้ง หลังอาหารเช้าทันที"
-      ],
-      "precautions": [
-        "สังเกตภาวะเลือดออกผิดปกติ เช่น อุจจาระดำ จุดจ้ำเลือด เลือดกำเดาไหล แจ้งทันตแพทย์ก่อนทำหัตถการ"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ในวันนั้น หากเลยวันให้กินตามเวลาปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันการเกิดลิ่มเลือดอุดตันในหลอดเลือดหัวใจและสมองในกลุ่มผู้ป่วยเสี่ยง",
+      "dosage": "ครั้งละ 81 มก. วันละ 1 ครั้ง หลังอาหารเช้าทันที",
+      "precautions": "สังเกตภาวะเลือดออกผิดปกติ เช่น อุจจาระดำ จุดจ้ำเลือด เลือดกำเดาไหล แจ้งทันตแพทย์ก่อนทำหัตถการ",
+      "missed_dose": "กินทันทีที่นึกได้ในวันนั้น หากเลยวันให้กินตามเวลาปกติ"
     },
     {
       "id": "colchicine",
-      "code": "011",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "Antigout Agent",
       "thai_name": "โคลชิซีน",
       "generic_name": "Colchicine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Colchicine",
-        "โคลชิซีน",
         "โคลชิซิน",
         "ยาแก้ข้ออักเสบเกาต์"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาและป้องกันข้ออักเสบจากโรคเกาต์เฉียบพลัน"
-      ],
-      "dosage": [
-        "กรณีปวดเฉียบพลัน: 0.6–1.2 มก. ในครั้งแรก จากนั้น 0.6 มก. ทุก 1–2 ชั่วโมงจนกว่าจะทุเลา หรือเริ่มมีอาการท้องเสีย (ไม่เกิน 2–3 เม็ดต่อวัน)"
-      ],
-      "precautions": [
-        "หากมีอาการท้องเสีย ถ่ายเหลว คลื่นไส้อาเจียน ให้หยุดยาทันที"
-      ],
-      "missed_dose": [
-        "ปรึกษาแพทย์หรือกินเม็ดถัดไปตามตาราง ห้ามเพิ่มยา"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาและป้องกันข้ออักเสบจากโรคเกาต์เฉียบพลัน",
+      "dosage": "กรณีปวดเฉียบพลัน: 0.6–1.2 มก. ในครั้งแรก จากนั้น 0.6 มก. ทุก 1–2 ชั่วโมงจนกว่าจะทุเลา หรือเริ่มมีอาการท้องเสีย (ไม่เกิน 2–3 เม็ดต่อวัน)",
+      "precautions": "หากมีอาการท้องเสีย ถ่ายเหลว คลื่นไส้อาเจียน ให้หยุดยาทันที",
+      "missed_dose": "ปรึกษาแพทย์หรือกินเม็ดถัดไปตามตาราง ห้ามเพิ่มยา"
     },
     {
       "id": "allopurinol",
-      "code": "012",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "Xanthine Oxidase Inhibitor (ยาลดยูริก)",
       "thai_name": "อัลโลพูรินอล",
       "generic_name": "Allopurinol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Allopurinol",
-        "อัลโลพูรินอล",
         "ไซโลริก",
         "Zyloric"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาลดการสร้างกรดยูริกในเลือด ใช้ป้องกันการกำเริบของเกาต์และนิ่วในไต (ไม่ใช่ยาแก้ปวดเฉียบพลัน)"
-      ],
-      "dosage": [
-        "เริ่มต้น 100 มก. วันละ 1 ครั้ง หลังอาหาร และปรับขนาดยาตามระดับกรดยูริก"
-      ],
-      "precautions": [
-        "อาจเกิดการแพ้ยารุนแรง (ผื่นลอก แผลในปาก ตาแดง สตีเวนส์-จอห์นสัน) โดยเฉพาะผู้มีพันธุกรรม HLA-B*5801 หากมีผื่นให้หยุดยาทันที"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้พร้อมอาหาร"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาลดการสร้างกรดยูริกในเลือด ใช้ป้องกันการกำเริบของเกาต์และนิ่วในไต (ไม่ใช่ยาแก้ปวดเฉียบพลัน)",
+      "dosage": "เริ่มต้น 100 มก. วันละ 1 ครั้ง หลังอาหาร และปรับขนาดยาตามระดับกรดยูริก",
+      "precautions": "อาจเกิดการแพ้ยารุนแรง (ผื่นลอก แผลในปาก ตาแดง สตีเวนส์-จอห์นสัน) โดยเฉพาะผู้มีพันธุกรรม HLA-B*5801 หากมีผื่นให้หยุดยาทันที",
+      "missed_dose": "กินทันทีที่นึกได้พร้อมอาหาร"
     },
     {
       "id": "febuxostat",
-      "code": "013",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "Xanthine Oxidase Inhibitor",
       "thai_name": "ฟีบูโซสแตต",
       "generic_name": "Febuxostat",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Febuxostat",
-        "ฟีบูโซสแตต",
         "ฟีบูริก",
         "Feburic",
         "อูโลริก",
         "Uloric"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาลดระดับกรดยูริกในเลือดสำหรับผู้ป่วยเกาต์เรื้อรังที่ไม่สามารถใช้ Allopurinol ได้"
-      ],
-      "dosage": [
-        "ครั้งละ 40–80 มก. วันละ 1 ครั้ง พร้อมหรือไม่พร้อมอาหาร"
-      ],
-      "precautions": [
-        "ตรวจติดตามการทำงานของตับ ไม่ควรเริ่มยาขณะที่มีอาการปวดเกาต์กำเริบเฉียบพลัน"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาลดระดับกรดยูริกในเลือดสำหรับผู้ป่วยเกาต์เรื้อรังที่ไม่สามารถใช้ Allopurinol ได้",
+      "dosage": "ครั้งละ 40–80 มก. วันละ 1 ครั้ง พร้อมหรือไม่พร้อมอาหาร",
+      "precautions": "ตรวจติดตามการทำงานของตับ ไม่ควรเริ่มยาขณะที่มีอาการปวดเกาต์กำเริบเฉียบพลัน",
+      "missed_dose": "รับประทานในมื้อถัดไป"
     },
     {
       "id": "meloxicam",
-      "code": "014",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "NSAIDs",
       "thai_name": "เมล็อกซิแคม",
       "generic_name": "Meloxicam",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Meloxicam",
-        "เมล็อกซิแคม",
         "โมบิค",
         "Mobic",
         "เมลแคม",
         "Melcam"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการปวดและข้ออักเสบรูมาตอยด์ ข้อเข่าเสื่อม ออกฤทธิ์ยาวนาน"
-      ],
-      "dosage": [
-        "ครั้งละ 7.5–15 มก. วันละ 1 ครั้ง หลังอาหารทันที"
-      ],
-      "precautions": [
-        "ระวังอาการระคายเคืองกระเพาะอาหารและความดันโลหิตสูง"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีพร้อมอาหาร"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการปวดและข้ออักเสบรูมาตอยด์ ข้อเข่าเสื่อม ออกฤทธิ์ยาวนาน",
+      "dosage": "ครั้งละ 7.5–15 มก. วันละ 1 ครั้ง หลังอาหารทันที",
+      "precautions": "ระวังอาการระคายเคืองกระเพาะอาหารและความดันโลหิตสูง",
+      "missed_dose": "รับประทานทันทีพร้อมอาหาร"
     },
     {
       "id": "piroxicam",
-      "code": "015",
-      "type": "drug",
       "category_id": "group-01",
-      "drug_class": "NSAIDs",
       "thai_name": "ไพรอกซิแคม",
       "generic_name": "Piroxicam",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Piroxicam",
-        "ไพรอกซิแคม",
         "เฟลดีน",
         "Feldene"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาต้านการอักเสบและระงับปวดในโรคข้อกระดูกอักเสบเรื้อรัง"
-      ],
-      "dosage": [
-        "ครั้งละ 10–20 มก. วันละ 1 ครั้ง หลังอาหารทันที"
-      ],
-      "precautions": [
-        "เสี่ยงต่อการเกิดแผลและเลือดออกในทางเดินอาหารสูงกว่า NSAIDs ทั่วไป ผู้สูงอายุต้องระวังอย่างมาก"
-      ],
-      "missed_dose": [
-        "ข้ามไปกินมื้อถัดไปตามปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาต้านการอักเสบและระงับปวดในโรคข้อกระดูกอักเสบเรื้อรัง",
+      "dosage": "ครั้งละ 10–20 มก. วันละ 1 ครั้ง หลังอาหารทันที",
+      "precautions": "เสี่ยงต่อการเกิดแผลและเลือดออกในทางเดินอาหารสูงกว่า NSAIDs ทั่วไป ผู้สูงอายุต้องระวังอย่างมาก",
+      "missed_dose": "ข้ามไปกินมื้อถัดไปตามปกติ"
     },
     {
       "id": "chlorpheniramine-cpm",
-      "code": "016",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Antihistamine 1st Generation (ยาแก้แพ้รุ่นที่ 1)",
       "thai_name": "คลอร์เฟนิรามีน",
       "generic_name": "Chlorpheniramine / CPM",
-      "route": "oral",
       "safety_tag": "household",
-      "household_remedy": true,
       "keywords": [
         "Chlorpheniramine",
-        "คลอร์เฟนิรามีน",
         "คลอร์เฟน",
         "ยาเม็ดสีเหลืองแก้แพ้"
       ],
       "exact_keywords": [
         "CPM"
       ],
-      "indications": [
-        "ยาสามัญประจำบ้าน บรรเทาอาการแพ้อากาศ ลมพิษ น้ำมูกไหล จาม ผื่นคัน"
-      ],
-      "dosage": [
-        "ผู้ใหญ่ ครั้งละ 1 เม็ด (4 มก.) ทุก 4–6 ชั่วโมง"
-      ],
-      "precautions": [
-        "ทำให้ง่วงซึมมาก ห้ามขับขี่ยานพาหนะหรือทำงานกับเครื่องจักร หลีกเลี่ยงในผู้ป่วยต้อหินมุมปิดหรือต่อมลูกหมากโต"
-      ],
-      "missed_dose": [
-        "รับประทานเมื่อมีอาการ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาสามัญประจำบ้าน บรรเทาอาการแพ้อากาศ ลมพิษ น้ำมูกไหล จาม ผื่นคัน",
+      "dosage": "ผู้ใหญ่ ครั้งละ 1 เม็ด (4 มก.) ทุก 4–6 ชั่วโมง",
+      "precautions": "ทำให้ง่วงซึมมาก ห้ามขับขี่ยานพาหนะหรือทำงานกับเครื่องจักร หลีกเลี่ยงในผู้ป่วยต้อหินมุมปิดหรือต่อมลูกหมากโต",
+      "missed_dose": "รับประทานเมื่อมีอาการ"
     },
     {
       "id": "loratadine",
-      "code": "017",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Antihistamine 2nd Generation (ยาแก้แพ้ไม่ง่วง)",
       "thai_name": "ลอราทาดีน",
       "generic_name": "Loratadine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Loratadine",
-        "ลอราทาดีน",
         "คลาริติน",
         "Clarityne",
         "ลอราดีน",
         "Loradine"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการเยื่อบุจมูกอักเสบจากภูมิแพ้ น้ำมูก คันตา จาม ผื่นลมพิษเรื้อรัง ไม่ง่วงซึมในขนาดปกติ"
-      ],
-      "dosage": [
-        "ผู้ใหญ่และเด็กอายุเกิน 12 ปี ครั้งละ 1 เม็ด (10 มก.) วันละ 1 ครั้ง"
-      ],
-      "precautions": [
-        "ผู้ป่วยโรคตับรุนแรงควรลดขนาดยา"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้ในวันนั้น ไม่ต้องกินเพิ่มสองเท่า"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการเยื่อบุจมูกอักเสบจากภูมิแพ้ น้ำมูก คันตา จาม ผื่นลมพิษเรื้อรัง ไม่ง่วงซึมในขนาดปกติ",
+      "dosage": "ผู้ใหญ่และเด็กอายุเกิน 12 ปี ครั้งละ 1 เม็ด (10 มก.) วันละ 1 ครั้ง",
+      "precautions": "ผู้ป่วยโรคตับรุนแรงควรลดขนาดยา",
+      "missed_dose": "รับประทานทันทีที่นึกได้ในวันนั้น ไม่ต้องกินเพิ่มสองเท่า"
     },
     {
       "id": "cetirizine",
-      "code": "018",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Antihistamine 2nd Generation",
       "thai_name": "เซทิริซีน",
       "generic_name": "Cetirizine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Cetirizine",
-        "เซทิริซีน",
         "เซอร์เทค",
         "Zyrtec",
         "ซีเทค",
         "Cetec"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการแพ้อากาศ ลมพิษ ผื่นคัน ออกฤทธิ์เร็ว"
-      ],
-      "dosage": [
-        "ครั้งละ 1 เม็ด (10 มก.) วันละ 1 ครั้ง ก่อนนอนหรือตามแพทย์สั่ง"
-      ],
-      "precautions": [
-        "อาจมีอาการง่วงซึมได้ในบางคน ผู้ป่วยไตวายควรปรับลดขนาดยา"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการแพ้อากาศ ลมพิษ ผื่นคัน ออกฤทธิ์เร็ว",
+      "dosage": "ครั้งละ 1 เม็ด (10 มก.) วันละ 1 ครั้ง ก่อนนอนหรือตามแพทย์สั่ง",
+      "precautions": "อาจมีอาการง่วงซึมได้ในบางคน ผู้ป่วยไตวายควรปรับลดขนาดยา",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "fexofenadine",
-      "code": "019",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Antihistamine 2nd Generation",
       "thai_name": "เฟกโซเฟนาดีน",
       "generic_name": "Fexofenadine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Fexofenadine",
-        "เฟกโซเฟนาดีน",
         "เทลฟาสต์",
         "Telfast"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการแพ้อากาศ ลมพิษ โดยไม่ผ่านเข้าสู่สมองจึงไม่ทำให้ง่วงนอน"
-      ],
-      "dosage": [
-        "60 มก. วันละ 2 ครั้ง หรือ 180 มก. วันละ 1 ครั้ง พร้อมน้ำเปล่า"
-      ],
-      "precautions": [
-        "ไม่ควรรับประทานพร้อมน้ำผลไม้ (ส้ม เกรปฟรุต แอปเปิ้ล) หรือยาลดกรด เพราะจะลดการดูดซึมยา"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการแพ้อากาศ ลมพิษ โดยไม่ผ่านเข้าสู่สมองจึงไม่ทำให้ง่วงนอน",
+      "dosage": "60 มก. วันละ 2 ครั้ง หรือ 180 มก. วันละ 1 ครั้ง พร้อมน้ำเปล่า",
+      "precautions": "ไม่ควรรับประทานพร้อมน้ำผลไม้ (ส้ม เกรปฟรุต แอปเปิ้ล) หรือยาลดกรด เพราะจะลดการดูดซึมยา",
+      "missed_dose": "ข้ามไปรับประทานมื้อถัดไป"
     },
     {
       "id": "dextromethorphan",
-      "code": "020",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Antitussive (ยากดศูนย์ไอ)",
       "thai_name": "เดกซ์โทรเมทอร์แฟน",
       "generic_name": "Dextromethorphan",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Dextromethorphan",
-        "เดกซ์โทรเมทอร์แฟน",
         "ยาแก้ไอแห้ง",
         "โรบิทัสซิน",
         "Robitussin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ระงับอาการไอแห้ง ไร้เสมหะ ไอกลางคืนรบกวนการนอนหลับ"
-      ],
-      "dosage": [
-        "ครั้งละ 15–30 มก. ทุก 6–8 ชั่วโมง"
-      ],
-      "precautions": [
-        "ห้ามใช้กับผู้ที่มีอาการไอแบบมีเสมหะมาก หรือผู้ป่วยหอบหืด อาจทำให้ง่วงซึม ห้ามใช้เกินขนาด"
-      ],
-      "missed_dose": [
-        "รับประทานเมื่อมีอาการไอ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ระงับอาการไอแห้ง ไร้เสมหะ ไอกลางคืนรบกวนการนอนหลับ",
+      "dosage": "ครั้งละ 15–30 มก. ทุก 6–8 ชั่วโมง",
+      "precautions": "ห้ามใช้กับผู้ที่มีอาการไอแบบมีเสมหะมาก หรือผู้ป่วยหอบหืด อาจทำให้ง่วงซึม ห้ามใช้เกินขนาด",
+      "missed_dose": "รับประทานเมื่อมีอาการไอ"
     },
     {
       "id": "acetylcysteine-nac",
-      "code": "021",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Mucolytic (ยาละลายเสมหะ)",
       "thai_name": "แอซีทิลซิสเทอีน",
       "generic_name": "Acetylcysteine / NAC",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Acetylcysteine",
-        "แอซีทิลซิสเทอีน",
         "ฟลูมูซิล",
         "Fluimucil",
         "แนค ลอง",
@@ -959,629 +421,233 @@
       "exact_keywords": [
         "NAC"
       ],
-      "indications": [
-        "ละลายเสมหะที่ข้นเหนียวในหลอดลม ช่วยให้ขับออกง่าย และเป็นสารต้านอนุมูลอิสระ"
-      ],
-      "dosage": [
-        "เม็ดฟู่ 600 มก. ละลายน้ำ 1 แก้ว ดื่มวันละ 1 ครั้ง พร้อมอาหารหรือหลังอาหาร"
-      ],
-      "precautions": [
-        "ควรดื่มน้ำสะอาดตามมากๆ เพื่อช่วยให้เสมหะละลายตัว ระวังการใช้ในผู้ป่วยหอบหืดที่มีประวัติหลอดลมหดเกร็ง"
-      ],
-      "missed_dose": [
-        "ละลายดื่มเมื่อนึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ละลายเสมหะที่ข้นเหนียวในหลอดลม ช่วยให้ขับออกง่าย และเป็นสารต้านอนุมูลอิสระ",
+      "dosage": "เม็ดฟู่ 600 มก. ละลายน้ำ 1 แก้ว ดื่มวันละ 1 ครั้ง พร้อมอาหารหรือหลังอาหาร",
+      "precautions": "ควรดื่มน้ำสะอาดตามมากๆ เพื่อช่วยให้เสมหะละลายตัว ระวังการใช้ในผู้ป่วยหอบหืดที่มีประวัติหลอดลมหดเกร็ง",
+      "missed_dose": "ละลายดื่มเมื่อนึกได้"
     },
     {
       "id": "bromhexine",
-      "code": "022",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Mucolytic",
       "thai_name": "บรอมเฮกซีน",
       "generic_name": "Bromhexine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Bromhexine",
-        "บรอมเฮกซีน",
         "บิโซลวอน",
         "Bisolvon"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ช่วยย่อยสลายเสมหะ บรรเทาอาการไอมีเสมหะจากโรคทางเดินหายใจ"
-      ],
-      "dosage": [
-        "ผู้ใหญ่ ครั้งละ 8–16 มก. วันละ 3 ครั้ง หลังอาหาร"
-      ],
-      "precautions": [
-        "ระวังการใช้ในผู้ที่มีประวัติแผลในกระเพาะอาหาร"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ช่วยย่อยสลายเสมหะ บรรเทาอาการไอมีเสมหะจากโรคทางเดินหายใจ",
+      "dosage": "ผู้ใหญ่ ครั้งละ 8–16 มก. วันละ 3 ครั้ง หลังอาหาร",
+      "precautions": "ระวังการใช้ในผู้ที่มีประวัติแผลในกระเพาะอาหาร",
+      "missed_dose": "รับประทานในมื้อถัดไป"
     },
     {
       "id": "ambroxol",
-      "code": "023",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Mucolytic",
       "thai_name": "แอมโบรซอล",
       "generic_name": "Ambroxol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Ambroxol",
-        "แอมโบรซอล",
         "มูโคโซลแวน",
         "Mucosolvan",
         "สเตร็ปซิล เม็ดอมแอมโบรซอล"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ช่วยขับเสมหะ ละลายความข้นเหนียวของเสมหะในทางเดินหายใจ"
-      ],
-      "dosage": [
-        "ครั้งละ 30 มก. วันละ 3 ครั้ง หลังอาหาร"
-      ],
-      "precautions": [
-        "ดื่มน้ำอุ่นตามมากๆ เพื่อเพิ่มประสิทธิภาพการขับเสมหะ"
-      ],
-      "missed_dose": [
-        "กินตามรอบปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ช่วยขับเสมหะ ละลายความข้นเหนียวของเสมหะในทางเดินหายใจ",
+      "dosage": "ครั้งละ 30 มก. วันละ 3 ครั้ง หลังอาหาร",
+      "precautions": "ดื่มน้ำอุ่นตามมากๆ เพื่อเพิ่มประสิทธิภาพการขับเสมหะ",
+      "missed_dose": "กินตามรอบปกติ"
     },
     {
       "id": "salbutamol-albuterol",
-      "code": "024",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Short-Acting Beta-2 Agonist (SABA)",
       "thai_name": "ซัลบูทามอล",
       "generic_name": "Salbutamol / Albuterol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Salbutamol",
         "Albuterol",
-        "ซัลบูทามอล",
         "เวนโทลิน",
         "Ventolin",
         "ยาขยายหลอดลม"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ขยายหลอดลม บรรเทาอาการหอบเหนื่อยเฉียบพลันจากโรคหอบหืดและถุงลมโป่งพอง (COPD)"
-      ],
-      "dosage": [
-        "ชนิดพ่นสูด (MDI): พ่น 1–2 สูดเมื่อมีอาการหอบเหนื่อย / ชนิดเม็ด: ครั้งละ 2–4 มก. วันละ 3–4 ครั้ง"
-      ],
-      "precautions": [
-        "อาจมีอาการใจสั่น มือสั่น หัวใจเต้นเร็ว หากพ่นยาแล้วไม่ดีขึ้นใน 15 นาทีให้รีบพบแพทย์ฉุกเฉิน บ้วนปากหลังพ่นยา"
-      ],
-      "missed_dose": [
-        "ใช้เฉพาะเมื่อมีอาการ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ขยายหลอดลม บรรเทาอาการหอบเหนื่อยเฉียบพลันจากโรคหอบหืดและถุงลมโป่งพอง (COPD)",
+      "dosage": "ชนิดพ่นสูด (MDI): พ่น 1–2 สูดเมื่อมีอาการหอบเหนื่อย / ชนิดเม็ด: ครั้งละ 2–4 มก. วันละ 3–4 ครั้ง",
+      "precautions": "อาจมีอาการใจสั่น มือสั่น หัวใจเต้นเร็ว หากพ่นยาแล้วไม่ดีขึ้นใน 15 นาทีให้รีบพบแพทย์ฉุกเฉิน บ้วนปากหลังพ่นยา",
+      "missed_dose": "ใช้เฉพาะเมื่อมีอาการ"
     },
     {
       "id": "budesonide-inhaler",
-      "code": "025",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Inhaled Corticosteroid (ICS)",
       "thai_name": "บูดิโซไนด์ ชนิดพ่นสูด",
       "generic_name": "Budesonide Inhaler",
       "route": "inhaled",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Budesonide Inhaler",
-        "บูดิโซไนด์ ชนิดพ่นสูด",
         "พัลมิคอร์ท",
         "Pulmicort",
         "ซิมบิคอร์ท"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาคุมอาการหอบหืด ลดการอักเสบเรื้อรังของหลอดลม (ไม่ใช่ยาขยายหลอดลมฉุกเฉิน)"
-      ],
-      "dosage": [
-        "สูดพ่นวันละ 1–2 ครั้ง เป็นประจำทุกวันตามแพทย์สั่งอย่างต่อเนื่อง"
-      ],
-      "precautions": [
-        "ต้องบ้วนปาก กลั้วคอ และบ้วนทิ้งทุกครั้งหลังพ่นยา เพื่อป้องกันเชื้อราในช่องปากและเสียงแหบ"
-      ],
-      "missed_dose": [
-        "สูดพ่นทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาคุมอาการหอบหืด ลดการอักเสบเรื้อรังของหลอดลม (ไม่ใช่ยาขยายหลอดลมฉุกเฉิน)",
+      "dosage": "สูดพ่นวันละ 1–2 ครั้ง เป็นประจำทุกวันตามแพทย์สั่งอย่างต่อเนื่อง",
+      "precautions": "ต้องบ้วนปาก กลั้วคอ และบ้วนทิ้งทุกครั้งหลังพ่นยา เพื่อป้องกันเชื้อราในช่องปากและเสียงแหบ",
+      "missed_dose": "สูดพ่นทันทีที่นึกได้"
     },
     {
       "id": "fluticasone-nasal-spray",
-      "code": "026",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Intranasal Corticosteroid",
       "thai_name": "ฟลูติคาโซน สเปรย์พ่นจมูก",
       "generic_name": "Fluticasone Nasal Spray",
       "route": "inhaled",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Fluticasone Nasal Spray",
-        "ฟลูติคาโซน สเปรย์พ่นจมูก",
         "ฟลิโซเนส",
         "Flixonase",
         "อาวามิส",
         "Avamys"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "พ่นจมูกรักษาโรคภูมิแพ้อากาศ จมูกอักเสบเรื้อรัง คัดแน่นจมูก น้ำมูกไหล"
-      ],
-      "dosage": [
-        "พ่นข้างละ 1–2 สเปรย์ วันละ 1 ครั้งในตอนเช้า"
-      ],
-      "precautions": [
-        "ต้องพ่นเป็นประจำทุกวันจึงจะเห็นผลชัดเจน (ไม่ใช่ยาแก้คัดจมูกแบบหยอดชั่วคราว) ห้ามพ่นใส่ผนังกั้นช่องจมูกโดยตรง"
-      ],
-      "missed_dose": [
-        "พ่นเมื่อนึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "พ่นจมูกรักษาโรคภูมิแพ้อากาศ จมูกอักเสบเรื้อรัง คัดแน่นจมูก น้ำมูกไหล",
+      "dosage": "พ่นข้างละ 1–2 สเปรย์ วันละ 1 ครั้งในตอนเช้า",
+      "precautions": "ต้องพ่นเป็นประจำทุกวันจึงจะเห็นผลชัดเจน (ไม่ใช่ยาแก้คัดจมูกแบบหยอดชั่วคราว) ห้ามพ่นใส่ผนังกั้นช่องจมูกโดยตรง",
+      "missed_dose": "พ่นเมื่อนึกได้"
     },
     {
       "id": "pseudoephedrine",
-      "code": "027",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Systemic Decongestant (ยาควบคุมเข้มงวด)",
       "thai_name": "ซูโดเอเฟดรีน",
       "generic_name": "Pseudoephedrine",
-      "route": "oral",
       "safety_tag": "controlled",
-      "household_remedy": false,
       "keywords": [
-        "Pseudoephedrine",
-        "ซูโดเอเฟดรีน",
         "ซูโดแคป",
         "ยาลดน้ำมูกผสมแก้คัดจมูก"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการคัดแน่นจมูก ลดการบวมของเยื่อบุโพรงจมูกและไซนัส"
-      ],
-      "dosage": [
-        "ครั้งละ 30–60 มก. ทุก 4–6 ชั่วโมง (เฉพาะสถานพยาบาลจ่ายเท่านั้น)"
-      ],
-      "precautions": [
-        "กระตุ้นหัวใจและความดันโลหิต ห้ามใช้ในผู้ป่วยความดันโลหิตสูง ควบคุมไม่ได้ โรคหลอดเลือดหัวใจ ต่อมไทรอยด์เป็นพิษ"
-      ],
-      "missed_dose": [
-        "กินเมื่อมีอาการคัดจมูก"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการคัดแน่นจมูก ลดการบวมของเยื่อบุโพรงจมูกและไซนัส",
+      "dosage": "ครั้งละ 30–60 มก. ทุก 4–6 ชั่วโมง (เฉพาะสถานพยาบาลจ่ายเท่านั้น)",
+      "precautions": "กระตุ้นหัวใจและความดันโลหิต ห้ามใช้ในผู้ป่วยความดันโลหิตสูง ควบคุมไม่ได้ โรคหลอดเลือดหัวใจ ต่อมไทรอยด์เป็นพิษ",
+      "missed_dose": "กินเมื่อมีอาการคัดจมูก"
     },
     {
       "id": "oxymetazoline",
-      "code": "028",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Topical Nasal Decongestant",
       "thai_name": "ออกซีเมทาโซลีน",
       "generic_name": "Oxymetazoline",
       "route": "inhaled",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Oxymetazoline",
-        "ออกซีเมทาโซลีน",
         "อิลเลียดิน",
         "Iliadin",
         "แอฟริน",
         "Afrin",
         "ยาพ่นจมูกโล่ง"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "พ่นหรือหยอดจมูกช่วยให้จมูกโล่งทันทีภายในไม่กี่นาที"
-      ],
-      "dosage": [
-        "พ่นข้างละ 1–2 หยด วันละ 2 ครั้ง"
-      ],
-      "precautions": [
-        "ห้ามใช้ติดต่อกันเกิน 3–5 วันเด็ดขาด เพราะจะเกิดภาวะจมูกบวมตันถาวร (Rebound Congestion / Rhinitis Medicamentosa)"
-      ],
-      "missed_dose": [
-        "ใช้เฉพาะเมื่อคัดจมูก"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "พ่นหรือหยอดจมูกช่วยให้จมูกโล่งทันทีภายในไม่กี่นาที",
+      "dosage": "พ่นข้างละ 1–2 หยด วันละ 2 ครั้ง",
+      "precautions": "ห้ามใช้ติดต่อกันเกิน 3–5 วันเด็ดขาด เพราะจะเกิดภาวะจมูกบวมตันถาวร (Rebound Congestion / Rhinitis Medicamentosa)",
+      "missed_dose": "ใช้เฉพาะเมื่อคัดจมูก"
     },
     {
       "id": "montelukast",
-      "code": "029",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Leukotriene Receptor Antagonist (LTRA)",
       "thai_name": "มอนเทลูกาสต์",
       "generic_name": "Montelukast",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Montelukast",
-        "มอนเทลูกาสต์",
         "สิงกูแลร์",
         "Singulair",
         "มอนเท็ก",
         "Montek"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ควบคุมอาการหอบหืดและรักษาภูมิแพ้ทางเดินหายใจเรื้อรัง"
-      ],
-      "dosage": [
-        "ผู้ใหญ่ 10 มก. วันละ 1 ครั้ง ก่อนนอน"
-      ],
-      "precautions": [
-        "สังเกตพฤติกรรมหรืออารมณ์ที่เปลี่ยนแปลงผิดปกติ (ฝันร้าย ซึมเศร้า วิตกกังวล)"
-      ],
-      "missed_dose": [
-        "กินในคืนถัดไป ห้ามกินสองเม็ด"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ควบคุมอาการหอบหืดและรักษาภูมิแพ้ทางเดินหายใจเรื้อรัง",
+      "dosage": "ผู้ใหญ่ 10 มก. วันละ 1 ครั้ง ก่อนนอน",
+      "precautions": "สังเกตพฤติกรรมหรืออารมณ์ที่เปลี่ยนแปลงผิดปกติ (ฝันร้าย ซึมเศร้า วิตกกังวล)",
+      "missed_dose": "กินในคืนถัดไป ห้ามกินสองเม็ด"
     },
     {
       "id": "theophylline",
-      "code": "030",
-      "type": "drug",
       "category_id": "group-02",
-      "drug_class": "Methylxanthine (ยาขยายหลอดลม)",
       "thai_name": "ธีโอฟิลลีน",
       "generic_name": "Theophylline",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Theophylline",
-        "ธีโอฟิลลีน",
         "นีโอฟิลลีน",
         "Neophyllin",
         "ทีโอเดอร์",
         "Theo-Dur"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ขยายหลอดลมในผู้ป่วยหอบหืดและถุงลมโป่งพองเรื้อรัง"
-      ],
-      "dosage": [
-        "ขนาดตามแพทย์สั่งเฉพาะบุคคล (มีการตรวจระดับยาในเลือด)"
-      ],
-      "precautions": [
-        "ช่วงความปลอดภัยแคบ สังเกตอาการพิษ เช่น คลื่นไส้ ใจสั่น มือสั่น นอนไม่หลับ หัวใจเต้นผิดจังหวะ"
-      ],
-      "missed_dose": [
-        "กินมื้อถัดไปตามเวลาปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ขยายหลอดลมในผู้ป่วยหอบหืดและถุงลมโป่งพองเรื้อรัง",
+      "dosage": "ขนาดตามแพทย์สั่งเฉพาะบุคคล (มีการตรวจระดับยาในเลือด)",
+      "precautions": "ช่วงความปลอดภัยแคบ สังเกตอาการพิษ เช่น คลื่นไส้ ใจสั่น มือสั่น นอนไม่หลับ หัวใจเต้นผิดจังหวะ",
+      "missed_dose": "กินมื้อถัดไปตามเวลาปกติ"
     },
     {
       "id": "omeprazole",
-      "code": "031",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Proton Pump Inhibitor (PPI - ยาลดกรดชนิดยับยั้งการหลั่งกรด)",
       "thai_name": "โอเมพราโซล",
       "generic_name": "Omeprazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Omeprazole",
-        "โอเมพราโซล",
         "มิราซิด",
         "Miracid",
         "โลเสก",
         "Losec"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรคกรดไหลย้อน (GERD) แผลในกระเพาะอาหารและลำไส้เล็กส่วนต้น"
-      ],
-      "dosage": [
-        "ครั้งละ 20 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า 30–60 นาที (กลืนทั้งเม็ด ห้ามเคี้ยว)"
-      ],
-      "precautions": [
-        "การกินติดต่อกันเป็นเวลานานอาจลดการดูดซึมวิตามิน B12 แคลเซียม และแมกนีเซียม"
-      ],
-      "missed_dose": [
-        "กินก่อนอาหารมื้อถัดไปอย่างน้อย 30 นาที"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรคกรดไหลย้อน (GERD) แผลในกระเพาะอาหารและลำไส้เล็กส่วนต้น",
+      "dosage": "ครั้งละ 20 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า 30–60 นาที (กลืนทั้งเม็ด ห้ามเคี้ยว)",
+      "precautions": "การกินติดต่อกันเป็นเวลานานอาจลดการดูดซึมวิตามิน B12 แคลเซียม และแมกนีเซียม",
+      "missed_dose": "กินก่อนอาหารมื้อถัดไปอย่างน้อย 30 นาที"
     },
     {
       "id": "esomeprazole",
-      "code": "032",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Proton Pump Inhibitor (PPI)",
       "thai_name": "เอสโอเมพราโซล",
       "generic_name": "Esomeprazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Esomeprazole",
-        "เอสโอเมพราโซล",
         "เน็กเซียม",
         "Nexium"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ออกฤทธิ์ควบคุมกรดได้นาน รักษาโรคกรดไหลย้อนรุนแรง แผลในทางเดินอาหาร และกำจัดเชื้อ H. pylori"
-      ],
-      "dosage": [
-        "ครั้งละ 20–40 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า 30–60 นาที"
-      ],
-      "precautions": [
-        "กลืนทั้งเม็ดพร้อมน้ำ ห้ามบดหรือเคี้ยวเม็ดยา"
-      ],
-      "missed_dose": [
-        "รับประทานก่อนอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ออกฤทธิ์ควบคุมกรดได้นาน รักษาโรคกรดไหลย้อนรุนแรง แผลในทางเดินอาหาร และกำจัดเชื้อ H. pylori",
+      "dosage": "ครั้งละ 20–40 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า 30–60 นาที",
+      "precautions": "กลืนทั้งเม็ดพร้อมน้ำ ห้ามบดหรือเคี้ยวเม็ดยา",
+      "missed_dose": "รับประทานก่อนอาหารมื้อถัดไป"
     },
     {
       "id": "lansoprazole",
-      "code": "033",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Proton Pump Inhibitor (PPI)",
       "thai_name": "แลนโซพราโซล",
       "generic_name": "Lansoprazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Lansoprazole",
-        "แลนโซพราโซล",
         "พรีวาซิด",
         "Prevacid"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาแผลในทางเดินอาหาร ป้องกันแผลจากยาแก้ปวด NSAIDs และรักษาอาการแสบร้อนกลางอก"
-      ],
-      "dosage": [
-        "ครั้งละ 15–30 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า"
-      ],
-      "precautions": [
-        "ห้ามบดหรือเคี้ยวเม็ดยา"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้ก่อนมื้ออาหาร"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาแผลในทางเดินอาหาร ป้องกันแผลจากยาแก้ปวด NSAIDs และรักษาอาการแสบร้อนกลางอก",
+      "dosage": "ครั้งละ 15–30 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า",
+      "precautions": "ห้ามบดหรือเคี้ยวเม็ดยา",
+      "missed_dose": "รับประทานทันทีที่นึกได้ก่อนมื้ออาหาร"
     },
     {
       "id": "pantoprazole",
-      "code": "034",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Proton Pump Inhibitor (PPI)",
       "thai_name": "แพนโทพราโซล",
       "generic_name": "Pantoprazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Pantoprazole",
-        "แพนโทพราโซล",
         "คอนโทรล็อก",
         "Controloc"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาหลอดอาหารอักเสบจากกรดไหลย้อน ตีบตัน และแผลในกระเพาะ"
-      ],
-      "dosage": [
-        "ครั้งละ 20–40 มก. วันละ 1 ครั้ง ก่อนอาหาร"
-      ],
-      "precautions": [
-        "ปฏิกิริยาระหว่างยาน้อยกว่า Omeprazole แต่ยังต้องกลืนทั้งเม็ด"
-      ],
-      "missed_dose": [
-        "รับประทานก่อนมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาหลอดอาหารอักเสบจากกรดไหลย้อน ตีบตัน และแผลในกระเพาะ",
+      "dosage": "ครั้งละ 20–40 มก. วันละ 1 ครั้ง ก่อนอาหาร",
+      "precautions": "ปฏิกิริยาระหว่างยาน้อยกว่า Omeprazole แต่ยังต้องกลืนทั้งเม็ด",
+      "missed_dose": "รับประทานก่อนมื้อถัดไป"
     },
     {
       "id": "famotidine",
-      "code": "035",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "H2-Receptor Antagonist (H2RA)",
       "thai_name": "ฟาโมทิดีน",
       "generic_name": "Famotidine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Famotidine",
-        "ฟาโมทิดีน",
         "แกสเตอร์",
         "Gaster"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาลดการหลั่งกรดในกระเพาะอาหาร บรรเทากรดเกิน แสบร้อนยอดอก"
-      ],
-      "dosage": [
-        "ครั้งละ 20–40 มก. วันละ 1–2 ครั้ง ก่อนอาหารหรือก่อนนอน"
-      ],
-      "precautions": [
-        "ปรับลดขนาดยาในผู้ป่วยไตวาย ระวังอาการปวดศีรษะหรือมึนงง"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาลดการหลั่งกรดในกระเพาะอาหาร บรรเทากรดเกิน แสบร้อนยอดอก",
+      "dosage": "ครั้งละ 20–40 มก. วันละ 1–2 ครั้ง ก่อนอาหารหรือก่อนนอน",
+      "precautions": "ปรับลดขนาดยาในผู้ป่วยไตวาย ระวังอาการปวดศีรษะหรือมึนงง",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "antacid-gel-tablets",
-      "code": "036",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Antacid (ยาสะเทินกรด)",
       "thai_name": "ยาลดกรดชนิดน้ำแขวนตะกอน/เคี้ยว",
       "generic_name": "Antacid Gel / Tablets",
-      "route": "oral",
       "safety_tag": "household",
-      "household_remedy": true,
       "keywords": [
         "Antacid Gel",
         "ยาลดกรดชนิดน้ำแขวนตะกอน",
@@ -1593,44 +659,17 @@
         "กาวิทคอน",
         "Gaviscon"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาสามัญประจำบ้าน ปรับสภาพกรดในกระเพาะอาหารให้เป็นกลางอย่างรวดเร็ว บรรเทาอาการจุกเสียดแน่น"
-      ],
-      "dosage": [
-        "รับประทานหลังอาหาร 1 ชั่วโมง หรือเมื่อมีอาการปวดแสบท้อง ชนิดเม็ดต้องเคี้ยวให้ละเอียดก่อนกลืน"
-      ],
-      "precautions": [
-        "เว้นระยะห่างจากการรับประทานยาชนิดอื่นอย่างน้อย 2 ชั่วโมง (เพราะลดการดูดซึมยาอื่น)"
-      ],
-      "missed_dose": [
-        "รับประทานเมื่อมีอาการ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาสามัญประจำบ้าน ปรับสภาพกรดในกระเพาะอาหารให้เป็นกลางอย่างรวดเร็ว บรรเทาอาการจุกเสียดแน่น",
+      "dosage": "รับประทานหลังอาหาร 1 ชั่วโมง หรือเมื่อมีอาการปวดแสบท้อง ชนิดเม็ดต้องเคี้ยวให้ละเอียดก่อนกลืน",
+      "precautions": "เว้นระยะห่างจากการรับประทานยาชนิดอื่นอย่างน้อย 2 ชั่วโมง (เพราะลดการดูดซึมยาอื่น)",
+      "missed_dose": "รับประทานเมื่อมีอาการ"
     },
     {
       "id": "simethicone",
-      "code": "037",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Antiflatulent (ยาขับลม สลายฟองแก๊ส)",
       "thai_name": "ไซเมทิโคน",
       "generic_name": "Simethicone",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Simethicone",
-        "ไซเมทิโคน",
         "แอร์-เอ็กซ์",
         "แก๊ส-เอกซ์"
       ],
@@ -1638,2712 +677,972 @@
         "Air-X",
         "Gas-X"
       ],
-      "indications": [
-        "ลดแรงตึงผิวของฟองก๊าซในทางเดินอาหาร บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นท้อง"
-      ],
-      "dosage": [
-        "ครั้งละ 40–80 มก. เคี้ยวให้ละเอียดหลังอาหารและก่อนนอน"
-      ],
-      "precautions": [
-        "ยาไม่ถูกดูดซึมเข้ากระแสเลือด มีความปลอดภัยสูง แต่หากท้องอืดเรื้อรังควรตรวจหาสาเหตุ"
-      ],
-      "missed_dose": [
-        "รับประทานเมื่อมีอาการแน่นท้อง"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดแรงตึงผิวของฟองก๊าซในทางเดินอาหาร บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นท้อง",
+      "dosage": "ครั้งละ 40–80 มก. เคี้ยวให้ละเอียดหลังอาหารและก่อนนอน",
+      "precautions": "ยาไม่ถูกดูดซึมเข้ากระแสเลือด มีความปลอดภัยสูง แต่หากท้องอืดเรื้อรังควรตรวจหาสาเหตุ",
+      "missed_dose": "รับประทานเมื่อมีอาการแน่นท้อง"
     },
     {
       "id": "domperidone",
-      "code": "038",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Prokinetic / Antiemetic (ยากระตุ้นการเคลื่อนไหวทางเดินอาหาร)",
       "thai_name": "ดอมเพอริโดน",
       "generic_name": "Domperidone",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Domperidone",
-        "ดอมเพอริโดน",
         "โมทิเลียม",
         "Motilium",
         "ดอมเพอร์",
         "Domper"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "แก้อาการคลื่นไส้ อาเจียน และช่วยให้อาหารเคลื่อนตัวผ่านกระเพาะอาหารเร็วขึ้น ลดอาการแน่นอึดอัด"
-      ],
-      "dosage": [
-        "ครั้งละ 10 มก. วันละ 3 ครั้ง ก่อนอาหาร 15–30 นาที"
-      ],
-      "precautions": [
-        "อาจส่งผลต่อคลื่นไฟฟ้าหัวใจ (QT Prolongation) ห้ามใช้เกินขนาดที่แนะนำ"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานก่อนอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "แก้อาการคลื่นไส้ อาเจียน และช่วยให้อาหารเคลื่อนตัวผ่านกระเพาะอาหารเร็วขึ้น ลดอาการแน่นอึดอัด",
+      "dosage": "ครั้งละ 10 มก. วันละ 3 ครั้ง ก่อนอาหาร 15–30 นาที",
+      "precautions": "อาจส่งผลต่อคลื่นไฟฟ้าหัวใจ (QT Prolongation) ห้ามใช้เกินขนาดที่แนะนำ",
+      "missed_dose": "ข้ามไปรับประทานก่อนอาหารมื้อถัดไป"
     },
     {
       "id": "metoclopramide",
-      "code": "039",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Prokinetic / Dopamine Antagonist",
       "thai_name": "เมโทโคลพราไมด์",
       "generic_name": "Metoclopramide",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Metoclopramide",
-        "เมโทโคลพราไมด์",
         "พลาซิล",
         "Plasil"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันและรักษาอาการคลื่นไส้ อาเจียน อาการสะอึก และกรดไหลย้อน"
-      ],
-      "dosage": [
-        "ครั้งละ 5–10 มก. วันละ 3 ครั้ง ก่อนอาหาร 30 นาที"
-      ],
-      "precautions": [
-        "อาจทำให้เกิดอาการสั่น เคลื่อนไหวผิดปกติ (Extrapyramidal symptoms) โดยเฉพาะในเด็กและวัยรุ่น"
-      ],
-      "missed_dose": [
-        "รับประทานมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันและรักษาอาการคลื่นไส้ อาเจียน อาการสะอึก และกรดไหลย้อน",
+      "dosage": "ครั้งละ 5–10 มก. วันละ 3 ครั้ง ก่อนอาหาร 30 นาที",
+      "precautions": "อาจทำให้เกิดอาการสั่น เคลื่อนไหวผิดปกติ (Extrapyramidal symptoms) โดยเฉพาะในเด็กและวัยรุ่น",
+      "missed_dose": "รับประทานมื้อถัดไป"
     },
     {
       "id": "hyoscine-butylbromide",
-      "code": "040",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Antispasmodic (ยาคลายการบีบเกร็งช่องท้อง)",
       "thai_name": "ไฮออสซีน บิวทิลโบรไมด์",
       "generic_name": "Hyoscine Butylbromide",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Hyoscine Butylbromide",
-        "ไฮออสซีน บิวทิลโบรไมด์",
         "บัสโคพาน",
         "Buscopan"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการปวดเกร็งช่องท้อง ลำไส้ กระเพาะอาหาร ท่อน้ำดี และปวดบิดประจำเดือน"
-      ],
-      "dosage": [
-        "ครั้งละ 10–20 มก. วันละ 3–4 ครั้ง เมื่อมีอาการปวดเกร็ง"
-      ],
-      "precautions": [
-        "อาจทำให้ปากแห้ง ตาพร่ามัว ท้องผูก ปัสสาวะขัด ห้ามใช้ในผู้ป่วยต้อหินมุมปิดหรือต่อมลูกหมากโต"
-      ],
-      "missed_dose": [
-        "กินเมื่อมีอาการปวดบิด"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการปวดเกร็งช่องท้อง ลำไส้ กระเพาะอาหาร ท่อน้ำดี และปวดบิดประจำเดือน",
+      "dosage": "ครั้งละ 10–20 มก. วันละ 3–4 ครั้ง เมื่อมีอาการปวดเกร็ง",
+      "precautions": "อาจทำให้ปากแห้ง ตาพร่ามัว ท้องผูก ปัสสาวะขัด ห้ามใช้ในผู้ป่วยต้อหินมุมปิดหรือต่อมลูกหมากโต",
+      "missed_dose": "กินเมื่อมีอาการปวดบิด"
     },
     {
       "id": "ors",
-      "code": "041",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Oral Rehydration Salts",
       "thai_name": "ผงน้ำตาลเกลือแร่สำหรับผู้มีอาการท้องเสีย",
       "generic_name": "ORS",
-      "route": "oral",
       "safety_tag": "household",
-      "household_remedy": true,
       "keywords": [
-        "ผงน้ำตาลเกลือแร่สำหรับผู้มีอาการท้องเสีย",
         "โออาร์เอส",
         "ผงเกลือแร่แก้ท้องร่วง"
       ],
       "exact_keywords": [
         "ORS"
       ],
-      "indications": [
-        "ยาสามัญประจำบ้าน ทดแทนน้ำและเกลือแร่ที่สูญเสียไปจากการถ่ายอุจจาระเหลวหรืออาเจียน ป้องกันภาวะช็อก"
-      ],
-      "dosage": [
-        "ละลายผง 1 ซองในน้ำต้มสุกที่เย็นแล้วตามปริมาตรที่ระบุบนซอง (เช่น 250 หรือ 750 มล.) จิบทีละน้อยตลอดวัน"
-      ],
-      "precautions": [
-        "ห้ามชงในน้ำร้อน และห้ามใช้เกลือแร่นักกีฬาแทน ORS ท้องร่วง น้ำที่ชงแล้วใช้ไม่หมดใน 24 ชั่วโมงให้ทิ้ง"
-      ],
-      "missed_dose": [
-        "จิบได้ต่อเนื่องเมื่อกระหายน้ำ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาสามัญประจำบ้าน ทดแทนน้ำและเกลือแร่ที่สูญเสียไปจากการถ่ายอุจจาระเหลวหรืออาเจียน ป้องกันภาวะช็อก",
+      "dosage": "ละลายผง 1 ซองในน้ำต้มสุกที่เย็นแล้วตามปริมาตรที่ระบุบนซอง (เช่น 250 หรือ 750 มล.) จิบทีละน้อยตลอดวัน",
+      "precautions": "ห้ามชงในน้ำร้อน และห้ามใช้เกลือแร่นักกีฬาแทน ORS ท้องร่วง น้ำที่ชงแล้วใช้ไม่หมดใน 24 ชั่วโมงให้ทิ้ง",
+      "missed_dose": "จิบได้ต่อเนื่องเมื่อกระหายน้ำ"
     },
     {
       "id": "loperamide",
-      "code": "042",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Antimotility (ยาหยุดถ่าย)",
       "thai_name": "โลเพอราไมด์",
       "generic_name": "Loperamide",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Loperamide",
-        "โลเพอราไมด์",
         "อิโมเดียม",
         "Imodium"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดการบีบตัวของลำไส้ ช่วยให้อุจจาระเป็นก้อน บรรเทาอาการท้องเสียเฉียบพลันที่ไม่มีการติดเชื้อ"
-      ],
-      "dosage": [
-        "ผู้ใหญ่ เริ่มต้น 2 เม็ด (4 มก.) จากนั้นครั้งละ 1 เม็ดหลังถ่ายเหลวแต่ละครั้ง (ไม่เกิน 8 เม็ด/วัน)"
-      ],
-      "precautions": [
-        "ห้ามใช้เมื่อมีไข้สูง หรือถ่ายมีมูกเลือดปน (ติดเชื้อแบคทีเรีย) เพราะจะทำให้เชื้อสะสมในลำไส้จนเกิดลำไส้โป่งพองเป็นพิษ"
-      ],
-      "missed_dose": [
-        "กินเฉพาะหลังถ่ายเหลว"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดการบีบตัวของลำไส้ ช่วยให้อุจจาระเป็นก้อน บรรเทาอาการท้องเสียเฉียบพลันที่ไม่มีการติดเชื้อ",
+      "dosage": "ผู้ใหญ่ เริ่มต้น 2 เม็ด (4 มก.) จากนั้นครั้งละ 1 เม็ดหลังถ่ายเหลวแต่ละครั้ง (ไม่เกิน 8 เม็ด/วัน)",
+      "precautions": "ห้ามใช้เมื่อมีไข้สูง หรือถ่ายมีมูกเลือดปน (ติดเชื้อแบคทีเรีย) เพราะจะทำให้เชื้อสะสมในลำไส้จนเกิดลำไส้โป่งพองเป็นพิษ",
+      "missed_dose": "กินเฉพาะหลังถ่ายเหลว"
     },
     {
       "id": "senna",
-      "code": "043",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Stimulant Laxative (ยาระบายกระตุ้นลำไส้)",
       "thai_name": "มะขามแขก",
       "generic_name": "Senna",
-      "route": "oral",
       "safety_tag": "household",
-      "household_remedy": true,
       "keywords": [
-        "Senna",
-        "มะขามแขก",
         "ยาระบายมะขามแขก",
         "เซนโนไซด์",
         "Sennosides",
         "เซนโนคอต",
         "Senokot"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาสามัญประจำบ้าน บรรเทาอาการท้องผูกชั่วคราว กระตุ้นให้ลำไส้บีบตัวขับถ่าย (ออกฤทธิ์ใน 6–12 ชม.)"
-      ],
-      "dosage": [
-        "ครั้งละ 1–2 เม็ด หรือ 1 ซองชง ก่อนนอน"
-      ],
-      "precautions": [
-        "ไม่ควรใช้ติดต่อกันเกิน 1 สัปดาห์ เพราะจะทำให้ลำไส้ดื้อยาขับถ่ายเองไม่ได้ และปวดบิดท้อง"
-      ],
-      "missed_dose": [
-        "รับประทานในคืนถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาสามัญประจำบ้าน บรรเทาอาการท้องผูกชั่วคราว กระตุ้นให้ลำไส้บีบตัวขับถ่าย (ออกฤทธิ์ใน 6–12 ชม.)",
+      "dosage": "ครั้งละ 1–2 เม็ด หรือ 1 ซองชง ก่อนนอน",
+      "precautions": "ไม่ควรใช้ติดต่อกันเกิน 1 สัปดาห์ เพราะจะทำให้ลำไส้ดื้อยาขับถ่ายเองไม่ได้ และปวดบิดท้อง",
+      "missed_dose": "รับประทานในคืนถัดไป"
     },
     {
       "id": "bisacodyl",
-      "code": "044",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Stimulant Laxative",
       "thai_name": "บิซาโคดิล",
       "generic_name": "Bisacodyl",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Bisacodyl",
-        "บิซาโคดิล",
         "ดัลโคแลกซ์",
         "Dulcolax"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "กระตุ้นการเคลื่อนไหวของลำไส้ใหญ่ รักษาอาการท้องผูก และเตรียมลำไส้ก่อนส่องกล้อง"
-      ],
-      "dosage": [
-        "รับประทานครั้งละ 5–10 มก. (1–2 เม็ด) ก่อนนอน (ชนิดเหน็บทวารออกฤทธิ์ใน 15–60 นาที)"
-      ],
-      "precautions": [
-        "ห้ามเคี้ยวเม็ดยา และห้ามรับประทานพร้อมนมหรือยาลดกรดภายใน 1 ชั่วโมง เพราะจะทำลายสารเคลือบเม็ดยาจนระคายเคืองกระเพาะ"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานในคืนถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "กระตุ้นการเคลื่อนไหวของลำไส้ใหญ่ รักษาอาการท้องผูก และเตรียมลำไส้ก่อนส่องกล้อง",
+      "dosage": "รับประทานครั้งละ 5–10 มก. (1–2 เม็ด) ก่อนนอน (ชนิดเหน็บทวารออกฤทธิ์ใน 15–60 นาที)",
+      "precautions": "ห้ามเคี้ยวเม็ดยา และห้ามรับประทานพร้อมนมหรือยาลดกรดภายใน 1 ชั่วโมง เพราะจะทำลายสารเคลือบเม็ดยาจนระคายเคืองกระเพาะ",
+      "missed_dose": "ข้ามไปรับประทานในคืนถัดไป"
     },
     {
       "id": "lactulose",
-      "code": "045",
-      "type": "drug",
       "category_id": "group-03",
-      "drug_class": "Osmotic Laxative (ยาระบายดูดน้ำเข้าลำไส้)",
       "thai_name": "แล็กทูโลส",
       "generic_name": "Lactulose",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Lactulose",
-        "แล็กทูโลส",
         "ดูฟาแลค",
         "Duphalac"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ช่วยดูดซับน้ำเข้าสู่ลำไส้ให้อุจจาระนุ่ม ถ่ายง่าย เหมาะสำหรับสตรีมีครรภ์ ผู้สูงอายุ และโรคริดสีดวงทวาร"
-      ],
-      "dosage": [
-        "ครั้งละ 15–30 มล. วันละ 1 ครั้ง หลังอาหารเช้าหรือก่อนนอน"
-      ],
-      "precautions": [
-        "อาจมีอาการท้องอืด มีลมในท้องช่วง 2–3 วันแรก ดื่มน้ำมากๆ ร่วมด้วย"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ช่วยดูดซับน้ำเข้าสู่ลำไส้ให้อุจจาระนุ่ม ถ่ายง่าย เหมาะสำหรับสตรีมีครรภ์ ผู้สูงอายุ และโรคริดสีดวงทวาร",
+      "dosage": "ครั้งละ 15–30 มล. วันละ 1 ครั้ง หลังอาหารเช้าหรือก่อนนอน",
+      "precautions": "อาจมีอาการท้องอืด มีลมในท้องช่วง 2–3 วันแรก ดื่มน้ำมากๆ ร่วมด้วย",
+      "missed_dose": "รับประทานในมื้อถัดไป"
     },
     {
       "id": "amlodipine",
-      "code": "046",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Calcium Channel Blocker (CCB)",
       "thai_name": "แอมโลดิพีน",
       "generic_name": "Amlodipine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Amlodipine",
-        "แอมโลดิพีน",
         "นอร์วาสก์",
         "Norvasc",
         "แอมโลพิน",
         "Amlopin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ขยายหลอดเลือดแดง ลดความดันโลหิตสูง และป้องกันอาการปวดเค้นอก"
-      ],
-      "dosage": [
-        "ครั้งละ 5–10 มก. วันละ 1 ครั้ง เวลาเดิมทุกวัน"
-      ],
-      "precautions": [
-        "ผลข้างเคียงเด่นคือ ข้อเท้าบวม ขาบวม หน้าแดง หากบวมมากให้ปรึกษาแพทย์ ห้ามหยุดยาเอง"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ หากใกล้รอบวันใหม่ให้ข้ามไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ขยายหลอดเลือดแดง ลดความดันโลหิตสูง และป้องกันอาการปวดเค้นอก",
+      "dosage": "ครั้งละ 5–10 มก. วันละ 1 ครั้ง เวลาเดิมทุกวัน",
+      "precautions": "ผลข้างเคียงเด่นคือ ข้อเท้าบวม ขาบวม หน้าแดง หากบวมมากให้ปรึกษาแพทย์ ห้ามหยุดยาเอง",
+      "missed_dose": "กินทันทีที่นึกได้ หากใกล้รอบวันใหม่ให้ข้ามไป"
     },
     {
       "id": "enalapril",
-      "code": "047",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "ACE Inhibitor (ACEI)",
       "thai_name": "อีนาลาพริล",
       "generic_name": "Enalapril",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Enalapril",
-        "อีนาลาพริล",
         "เรนิเทค",
         "Renitec"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดความดันโลหิต ชะลอความเสื่อมของไตในเบาหวาน และรักษาภาวะหัวใจล้มเหลว"
-      ],
-      "dosage": [
-        "ครั้งละ 5–20 มก. วันละ 1–2 ครั้ง"
-      ],
-      "precautions": [
-        "อาจเกิดอาการ ไอแห้งเรื้อรัง หรือโพแทสเซียมในเลือดสูง ห้ามใช้ในหญิงตั้งครรภ์เด็ดขาด"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดความดันโลหิต ชะลอความเสื่อมของไตในเบาหวาน และรักษาภาวะหัวใจล้มเหลว",
+      "dosage": "ครั้งละ 5–20 มก. วันละ 1–2 ครั้ง",
+      "precautions": "อาจเกิดอาการ ไอแห้งเรื้อรัง หรือโพแทสเซียมในเลือดสูง ห้ามใช้ในหญิงตั้งครรภ์เด็ดขาด",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "losartan",
-      "code": "048",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Angiotensin II Receptor Blocker (ARB)",
       "thai_name": "โลซาร์แทน",
       "generic_name": "Losartan",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Losartan",
-        "โลซาร์แทน",
         "โคซาร์",
         "Cozaar",
         "โลซาร์",
         "Losar"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดความดันโลหิต ปกป้องไตในผู้ป่วยเบาหวาน (ไม่ก่อให้เกิดอาการไอแห้งเหมือน Enalapril)"
-      ],
-      "dosage": [
-        "ครั้งละ 50–100 มก. วันละ 1 ครั้ง"
-      ],
-      "precautions": [
-        "ห้ามใช้ในสตรีมีครรภ์ ตรวจติดตามระดับโพแทสเซียมและการทำงานของไต"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้อถัดไปตามปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดความดันโลหิต ปกป้องไตในผู้ป่วยเบาหวาน (ไม่ก่อให้เกิดอาการไอแห้งเหมือน Enalapril)",
+      "dosage": "ครั้งละ 50–100 มก. วันละ 1 ครั้ง",
+      "precautions": "ห้ามใช้ในสตรีมีครรภ์ ตรวจติดตามระดับโพแทสเซียมและการทำงานของไต",
+      "missed_dose": "รับประทานในมื้อถัดไปตามปกติ"
     },
     {
       "id": "atenolol",
-      "code": "049",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Beta-Blocker (Beta-1 Selective)",
       "thai_name": "อะทีโนลอล",
       "generic_name": "Atenolol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Atenolol",
-        "อะทีโนลอล",
         "ทีนอร์มิน",
         "Tenormin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดอัตราการเต้นของหัวใจ ลดความดันโลหิต และบรรเทาอาการใจสั่น"
-      ],
-      "dosage": [
-        "ครั้งละ 25–100 มก. วันละ 1 ครั้ง"
-      ],
-      "precautions": [
-        "ชีพจรเต้นช้า เหนื่อยง่าย อ่อนเพลีย ห้ามหยุดยาทันที เพราะอาจเกิดความดันพุ่งสูงหรือหัวใจขาดเลือดเฉียบพลัน"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ภายใน 12 ชั่วโมง"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดอัตราการเต้นของหัวใจ ลดความดันโลหิต และบรรเทาอาการใจสั่น",
+      "dosage": "ครั้งละ 25–100 มก. วันละ 1 ครั้ง",
+      "precautions": "ชีพจรเต้นช้า เหนื่อยง่าย อ่อนเพลีย ห้ามหยุดยาทันที เพราะอาจเกิดความดันพุ่งสูงหรือหัวใจขาดเลือดเฉียบพลัน",
+      "missed_dose": "กินทันทีที่นึกได้ภายใน 12 ชั่วโมง"
     },
     {
       "id": "propranolol",
-      "code": "050",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Non-Selective Beta-Blocker",
       "thai_name": "โพรพราโนลอล",
       "generic_name": "Propranolol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Propranolol",
-        "โพรพราโนลอล",
         "อินเดอรัล",
         "Inderal"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดอาการใจสั่น มือสั่นจากไทรอยด์เป็นพิษ ความตื่นเต้น ป้องกันไมเกรน และลดความดัน"
-      ],
-      "dosage": [
-        "ครั้งละ 10–40 มก. วันละ 2–3 ครั้ง"
-      ],
-      "precautions": [
-        "ห้ามใช้ในผู้ป่วยโรคหอบหืด เพราะจะทำให้หลอดลมหดเกร็งรุนแรง"
-      ],
-      "missed_dose": [
-        "ข้ามมื้อที่ลืมไปกินมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดอาการใจสั่น มือสั่นจากไทรอยด์เป็นพิษ ความตื่นเต้น ป้องกันไมเกรน และลดความดัน",
+      "dosage": "ครั้งละ 10–40 มก. วันละ 2–3 ครั้ง",
+      "precautions": "ห้ามใช้ในผู้ป่วยโรคหอบหืด เพราะจะทำให้หลอดลมหดเกร็งรุนแรง",
+      "missed_dose": "ข้ามมื้อที่ลืมไปกินมื้อถัดไป"
     },
     {
       "id": "carvedilol",
-      "code": "051",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Alpha & Beta-Blocker",
       "thai_name": "คาร์เวไดลอล",
       "generic_name": "Carvedilol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Carvedilol",
-        "คาร์เวไดลอล",
         "ไดแลทเรนด์",
         "Dilatrend"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ชะลอการเสื่อมของกล้ามเนื้อหัวใจในภาวะหัวใจล้มเหลวเรื้อรัง และลดความดันโลหิต"
-      ],
-      "dosage": [
-        "รับประทานพร้อมอาหารเพื่อลดอาการหน้ามืด ขนาดยาตามแพทย์สั่ง"
-      ],
-      "precautions": [
-        "ระวังความดันตกเมื่อเปลี่ยนอิริยาบถ ลุกขึ้นช้าๆ ห้ามหยุดยาเอง"
-      ],
-      "missed_dose": [
-        "กินพร้อมอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ชะลอการเสื่อมของกล้ามเนื้อหัวใจในภาวะหัวใจล้มเหลวเรื้อรัง และลดความดันโลหิต",
+      "dosage": "รับประทานพร้อมอาหารเพื่อลดอาการหน้ามืด ขนาดยาตามแพทย์สั่ง",
+      "precautions": "ระวังความดันตกเมื่อเปลี่ยนอิริยาบถ ลุกขึ้นช้าๆ ห้ามหยุดยาเอง",
+      "missed_dose": "กินพร้อมอาหารมื้อถัดไป"
     },
     {
       "id": "hydrochlorothiazide-hctz",
-      "code": "052",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Thiazide Diuretic",
       "thai_name": "ไฮโดรคลอโรไทอะไซด์",
       "generic_name": "Hydrochlorothiazide / HCTZ",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Hydrochlorothiazide",
-        "ไฮโดรคลอโรไทอะไซด์",
         "ยาขับปัสสาวะลดความดัน"
       ],
       "exact_keywords": [
         "HCTZ"
       ],
-      "indications": [
-        "ขับน้ำและเกลือแร่ส่วนเกินออกทางปัสสาวะเพื่อลดความดันโลหิต"
-      ],
-      "dosage": [
-        "ครั้งละ 12.5–25 มก. วันละ 1 ครั้งในตอนเช้า"
-      ],
-      "precautions": [
-        "หลีกเลี่ยงการกินตอนเย็นหรือก่อนนอนเพราะจะทำให้ปัสสาวะบ่อยตอนกลางคืน ระวังเกลือแร่โพแทสเซียมต่ำและกรดยูริกสูง"
-      ],
-      "missed_dose": [
-        "กินในตอนเช้าของวันถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ขับน้ำและเกลือแร่ส่วนเกินออกทางปัสสาวะเพื่อลดความดันโลหิต",
+      "dosage": "ครั้งละ 12.5–25 มก. วันละ 1 ครั้งในตอนเช้า",
+      "precautions": "หลีกเลี่ยงการกินตอนเย็นหรือก่อนนอนเพราะจะทำให้ปัสสาวะบ่อยตอนกลางคืน ระวังเกลือแร่โพแทสเซียมต่ำและกรดยูริกสูง",
+      "missed_dose": "กินในตอนเช้าของวันถัดไป"
     },
     {
       "id": "furosemide",
-      "code": "053",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Loop Diuretic (ยาขับปัสสาวะฤทธิ์แรง)",
       "thai_name": "ฟูโรซีไมด์",
       "generic_name": "Furosemide",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Furosemide",
-        "ฟูโรซีไมด์",
         "ลาซิกซ์",
         "Lasix"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดอาการบวมน้ำ น้ำท่วมปอด จากภาวะหัวใจล้มเหลว โรคตับ หรือโรคไต"
-      ],
-      "dosage": [
-        "ครั้งละ 20–80 มก. วันละ 1 ครั้งในตอนเช้า"
-      ],
-      "precautions": [
-        "ขับปัสสาวะปริมาณมาก เสี่ยงภาวะขาดน้ำ โพแทสเซียมต่ำ และความดันโลหิตต่ำ"
-      ],
-      "missed_dose": [
-        "กินทันทีในตอนกลางวัน หากตกค่ำให้ข้ามไปกินเช้าวันรุ่งขึ้น"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดอาการบวมน้ำ น้ำท่วมปอด จากภาวะหัวใจล้มเหลว โรคตับ หรือโรคไต",
+      "dosage": "ครั้งละ 20–80 มก. วันละ 1 ครั้งในตอนเช้า",
+      "precautions": "ขับปัสสาวะปริมาณมาก เสี่ยงภาวะขาดน้ำ โพแทสเซียมต่ำ และความดันโลหิตต่ำ",
+      "missed_dose": "กินทันทีในตอนกลางวัน หากตกค่ำให้ข้ามไปกินเช้าวันรุ่งขึ้น"
     },
     {
       "id": "spironolactone",
-      "code": "054",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Potassium-Sparing Diuretic / Aldosterone Antagonist",
       "thai_name": "สไปโรโนแลกโทน",
       "generic_name": "Spironolactone",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Spironolactone",
-        "สไปโรโนแลกโทน",
         "อัลดาโทน",
         "Aldactone"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาขับปัสสาวะที่ไม่ขับโพแทสเซียม รักษาภาวะหัวใจล้มเหลว ท้องมานจากตับแข็ง"
-      ],
-      "dosage": [
-        "ครั้งละ 25–100 มก. วันละ 1 ครั้ง พร้อมหรือหลังอาหาร"
-      ],
-      "precautions": [
-        "เสี่ยงโพแทสเซียมในเลือดสูง ในผู้ชายอาจทำให้เจ็บหรือคัดเต้านม (Gynecomastia)"
-      ],
-      "missed_dose": [
-        "กินในมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาขับปัสสาวะที่ไม่ขับโพแทสเซียม รักษาภาวะหัวใจล้มเหลว ท้องมานจากตับแข็ง",
+      "dosage": "ครั้งละ 25–100 มก. วันละ 1 ครั้ง พร้อมหรือหลังอาหาร",
+      "precautions": "เสี่ยงโพแทสเซียมในเลือดสูง ในผู้ชายอาจทำให้เจ็บหรือคัดเต้านม (Gynecomastia)",
+      "missed_dose": "กินในมื้อถัดไป"
     },
     {
       "id": "isosorbide-dinitrate-isdn",
-      "code": "055",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Nitrate Vasodilator",
       "thai_name": "ไอโซซอร์ไบด์ ไดไนเตรต",
       "generic_name": "Isosorbide Dinitrate / ISDN",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Isosorbide Dinitrate",
-        "ไอโซซอร์ไบด์ ไดไนเตรต",
         "ไอซอร์ดิล",
         "Isordil"
       ],
       "exact_keywords": [
         "ISDN"
       ],
-      "indications": [
-        "ขยายหลอดเลือดหัวใจ ป้องกันและบรรเทาอาการเจ็บแน่นหน้าอกกล้ามเนื้อหัวใจขาดเลือด"
-      ],
-      "dosage": [
-        "ครั้งละ 5–20 มก. วันละ 2–3 ครั้ง ก่อนอาหาร (ต้องมีช่วงปลอดสารไนเตรต 10–12 ชม.ต่อวัน)"
-      ],
-      "precautions": [
-        "มักทำให้ปวดศีรษะตุบๆ หน้าแดง ความดันต่ำ ห้ามใช้ร่วมกับยากลุ่มไวอากร้า (Sildenafil) เด็ดขาด เพราะความดันจะลดฮวบจนเสียชีวิต"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ขยายหลอดเลือดหัวใจ ป้องกันและบรรเทาอาการเจ็บแน่นหน้าอกกล้ามเนื้อหัวใจขาดเลือด",
+      "dosage": "ครั้งละ 5–20 มก. วันละ 2–3 ครั้ง ก่อนอาหาร (ต้องมีช่วงปลอดสารไนเตรต 10–12 ชม.ต่อวัน)",
+      "precautions": "มักทำให้ปวดศีรษะตุบๆ หน้าแดง ความดันต่ำ ห้ามใช้ร่วมกับยากลุ่มไวอากร้า (Sildenafil) เด็ดขาด เพราะความดันจะลดฮวบจนเสียชีวิต",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "nitroglycerin-sublingual",
-      "code": "056",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Nitrate (Rapid-acting)",
       "thai_name": "ไนโตรกลีเซอริน ชนิดอมใต้ลิ้น",
       "generic_name": "Nitroglycerin Sublingual",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Nitroglycerin Sublingual",
-        "ไนโตรกลีเซอริน ชนิดอมใต้ลิ้น",
         "ยาอมใต้ลิ้นแก้อาการแน่นหน้าอก",
         "ไนโตรสแตท",
         "Nitrostat"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการเจ็บแน่นหน้าอกเฉียบพลันจากกล้ามเนื้อหัวใจขาดเลือด"
-      ],
-      "dosage": [
-        "อมใต้ลิ้น 1 เม็ดทันทีเมื่อเจ็บแน่นหน้าอก หากไม่ทุเลาใน 5 นาที ให้อมซ้ำเม็ดที่ 2 และ 3 (หากเกิน 15 นาทีไม่ดีขึ้น ให้เรียกรถพยาบาล 1669 ทันที)"
-      ],
-      "precautions": [
-        "นั่งพักขณะอมยาเพราะอาจหน้ามืดเป็นลม ห้ามกลืนยา เก็บในขวดแก้วสีชาปิดสนิทพ้นความร้อน"
-      ],
-      "missed_dose": [
-        "ใช้เฉพาะเมื่อมีอาการ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการเจ็บแน่นหน้าอกเฉียบพลันจากกล้ามเนื้อหัวใจขาดเลือด",
+      "dosage": "อมใต้ลิ้น 1 เม็ดทันทีเมื่อเจ็บแน่นหน้าอก หากไม่ทุเลาใน 5 นาที ให้อมซ้ำเม็ดที่ 2 และ 3 (หากเกิน 15 นาทีไม่ดีขึ้น ให้เรียกรถพยาบาล 1669 ทันที)",
+      "precautions": "นั่งพักขณะอมยาเพราะอาจหน้ามืดเป็นลม ห้ามกลืนยา เก็บในขวดแก้วสีชาปิดสนิทพ้นความร้อน",
+      "missed_dose": "ใช้เฉพาะเมื่อมีอาการ"
     },
     {
       "id": "simvastatin",
-      "code": "057",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "HMG-CoA Reductase Inhibitor (Statin)",
       "thai_name": "ซิมวาสแตติน",
       "generic_name": "Simvastatin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Simvastatin",
-        "ซิมวาสแตติน",
         "โซคอร์",
         "Zocor",
         "ซิมวา",
         "Simva"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดระดับคอเลสเตอรอลชนิดเลว (LDL) และไตรกลีเซอไรด์ ป้องกันหลอดเลือดหัวใจและสมองตีบ"
-      ],
-      "dosage": [
-        "ครั้งละ 10–40 มก. วันละ 1 ครั้ง ก่อนนอน (เนื่องจากตับสร้างคอเลสเตอรอลมากสุดตอนกลางคืน)"
-      ],
-      "precautions": [
-        "ระวังอาการปวดเมื่อยกล้ามเนื้อผิดปกติ ปัสสาวะสีโค้ก (กล้ามเนื้อสลาย) หลีกเลี่ยงน้ำเกรปฟรุต"
-      ],
-      "missed_dose": [
-        "กินในคืนถัดไป ห้ามกินเบิ้ล"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดระดับคอเลสเตอรอลชนิดเลว (LDL) และไตรกลีเซอไรด์ ป้องกันหลอดเลือดหัวใจและสมองตีบ",
+      "dosage": "ครั้งละ 10–40 มก. วันละ 1 ครั้ง ก่อนนอน (เนื่องจากตับสร้างคอเลสเตอรอลมากสุดตอนกลางคืน)",
+      "precautions": "ระวังอาการปวดเมื่อยกล้ามเนื้อผิดปกติ ปัสสาวะสีโค้ก (กล้ามเนื้อสลาย) หลีกเลี่ยงน้ำเกรปฟรุต",
+      "missed_dose": "กินในคืนถัดไป ห้ามกินเบิ้ล"
     },
     {
       "id": "atorvastatin",
-      "code": "058",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Statin (High Potency)",
       "thai_name": "อะทอร์วาสแตติน",
       "generic_name": "Atorvastatin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Atorvastatin",
-        "อะทอร์วาสแตติน",
         "ลิปิเตอร์",
         "Lipitor"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดระดับไขมันคอเลสเตอรอลและลดความเสี่ยงโรคหัวใจ ออกฤทธิ์ยาวนาน"
-      ],
-      "dosage": [
-        "ครั้งละ 10–80 มก. วันละ 1 ครั้ง เวลาใดก็ได้ของวัน แต่ควรเป็นเวลาเดียวกันทุกวัน"
-      ],
-      "precautions": [
-        "ตรวจการทำงานของตับเป็นระยะ แจ้งแพทย์หากมีอาการปวดกล้ามเนื้อรุนแรง"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้ภายใน 12 ชั่วโมง"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดระดับไขมันคอเลสเตอรอลและลดความเสี่ยงโรคหัวใจ ออกฤทธิ์ยาวนาน",
+      "dosage": "ครั้งละ 10–80 มก. วันละ 1 ครั้ง เวลาใดก็ได้ของวัน แต่ควรเป็นเวลาเดียวกันทุกวัน",
+      "precautions": "ตรวจการทำงานของตับเป็นระยะ แจ้งแพทย์หากมีอาการปวดกล้ามเนื้อรุนแรง",
+      "missed_dose": "รับประทานทันทีที่นึกได้ภายใน 12 ชั่วโมง"
     },
     {
       "id": "rosuvastatin",
-      "code": "059",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Statin (High Potency)",
       "thai_name": "โรซูวาสแตติน",
       "generic_name": "Rosuvastatin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Rosuvastatin",
-        "โรซูวาสแตติน",
         "เครสท์เตอร์",
         "Crestor"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาลดไขมัน LDL ประสิทธิภาพสูง เพิ่มระดับไขมันดี (HDL) ชะลอคราบไขมันเกาะผนังหลอดเลือด"
-      ],
-      "dosage": [
-        "ครั้งละ 5–20 มก. วันละ 1 ครั้ง"
-      ],
-      "precautions": [
-        "เริ่มต้นขนาดต่ำในผู้ป่วยเอเชีย สังเกตอาการปวดกล้ามเนื้อ"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานรอบถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาลดไขมัน LDL ประสิทธิภาพสูง เพิ่มระดับไขมันดี (HDL) ชะลอคราบไขมันเกาะผนังหลอดเลือด",
+      "dosage": "ครั้งละ 5–20 มก. วันละ 1 ครั้ง",
+      "precautions": "เริ่มต้นขนาดต่ำในผู้ป่วยเอเชีย สังเกตอาการปวดกล้ามเนื้อ",
+      "missed_dose": "ข้ามไปรับประทานรอบถัดไป"
     },
     {
       "id": "fenofibrate",
-      "code": "060",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Fibrate",
       "thai_name": "ฟีโนไฟเบรต",
       "generic_name": "Fenofibrate",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Fenofibrate",
-        "ฟีโนไฟเบรต",
         "ลิแพนธิล",
         "Lipanthyl"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาลดระดับไขมันไตรกลีเซอไรด์ในเลือดสูงมาก เพื่อป้องกันตับอ่อนอักเสบเฉียบพลัน"
-      ],
-      "dosage": [
-        "ครั้งละ 160–200 มก. วันละ 1 ครั้ง พร้อมอาหาร"
-      ],
-      "precautions": [
-        "หากใช้ร่วมกับยากลุ่ม Statin จะเพิ่มความเสี่ยงต่อกล้ามเนื้อสลายตัว ตรวจค่าไตสม่ำเสมอ"
-      ],
-      "missed_dose": [
-        "รับประทานพร้อมอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาลดระดับไขมันไตรกลีเซอไรด์ในเลือดสูงมาก เพื่อป้องกันตับอ่อนอักเสบเฉียบพลัน",
+      "dosage": "ครั้งละ 160–200 มก. วันละ 1 ครั้ง พร้อมอาหาร",
+      "precautions": "หากใช้ร่วมกับยากลุ่ม Statin จะเพิ่มความเสี่ยงต่อกล้ามเนื้อสลายตัว ตรวจค่าไตสม่ำเสมอ",
+      "missed_dose": "รับประทานพร้อมอาหารมื้อถัดไป"
     },
     {
       "id": "clopidogrel",
-      "code": "061",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Antiplatelet (ยาต้านเกล็ดเลือด)",
       "thai_name": "โคลพิโดเกรล",
       "generic_name": "Clopidogrel",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Clopidogrel",
-        "โคลพิโดเกรล",
         "พลาวิกซ์",
         "Plavix"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันการอุดตันของลิ่มเลือดหลังการใส่ขดลวดหัวใจ (Stent) หรือโรคหลอดเลือดสมองขาดเลือด"
-      ],
-      "dosage": [
-        "ครั้งละ 75 มก. วันละ 1 ครั้ง เวลาเดิมสม่ำเสมอ"
-      ],
-      "precautions": [
-        "เลือดหยุดยาก รอยฟกช้ำง่าย ต้องแจ้งแพทย์/ทันตแพทย์ก่อนทำฟันหรือผ่าตัด"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ภายในวันนั้น"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันการอุดตันของลิ่มเลือดหลังการใส่ขดลวดหัวใจ (Stent) หรือโรคหลอดเลือดสมองขาดเลือด",
+      "dosage": "ครั้งละ 75 มก. วันละ 1 ครั้ง เวลาเดิมสม่ำเสมอ",
+      "precautions": "เลือดหยุดยาก รอยฟกช้ำง่าย ต้องแจ้งแพทย์/ทันตแพทย์ก่อนทำฟันหรือผ่าตัด",
+      "missed_dose": "กินทันทีที่นึกได้ภายในวันนั้น"
     },
     {
       "id": "warfarin",
-      "code": "062",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Vitamin K Antagonist (Anticoagulant)",
       "thai_name": "วาร์ฟาริน",
       "generic_name": "Warfarin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Warfarin",
-        "วาร์ฟาริน",
         "ยาละลายลิ่มเลือด",
         "ต้านการแข็งตัวของเลือด",
         "คูมาดิน",
         "Coumadin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันลิ่มเลือดอุดตันในผู้ป่วยลิ้นหัวใจเทียม หัวใจห้องบนสั่นพลิ้ว (AF) และลิ่มเลือดอุดตันหลอดเลือดดำ"
-      ],
-      "dosage": [
-        "รับประทานตามแพทย์สั่งเคร่งครัด วันละ 1 ครั้ง เวลาเดิม (แนะนำช่วงเย็นหรือก่อนนอน) ตรวจเลือด INR สม่ำเสมอ"
-      ],
-      "precautions": [
-        "มีช่วงการรักษาแคบมาก ระวังอาหารที่มีวิตามินเคสูง (ผักใบเขียวเข้ม) ห้ามกินสมุนไพร/อาหารเสริมโดยไม่ปรึกษาแพทย์ หากมีเลือดออกผิดปกติให้พบแพทย์ทันที"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ในวันเดียวกัน ห้ามเพิ่มขนาดเป็นสองเท่า จดบันทึกเวลาที่ลืมแจ้งแพทย์"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันลิ่มเลือดอุดตันในผู้ป่วยลิ้นหัวใจเทียม หัวใจห้องบนสั่นพลิ้ว (AF) และลิ่มเลือดอุดตันหลอดเลือดดำ",
+      "dosage": "รับประทานตามแพทย์สั่งเคร่งครัด วันละ 1 ครั้ง เวลาเดิม (แนะนำช่วงเย็นหรือก่อนนอน) ตรวจเลือด INR สม่ำเสมอ",
+      "precautions": "มีช่วงการรักษาแคบมาก ระวังอาหารที่มีวิตามินเคสูง (ผักใบเขียวเข้ม) ห้ามกินสมุนไพร/อาหารเสริมโดยไม่ปรึกษาแพทย์ หากมีเลือดออกผิดปกติให้พบแพทย์ทันที",
+      "missed_dose": "กินทันทีที่นึกได้ในวันเดียวกัน ห้ามเพิ่มขนาดเป็นสองเท่า จดบันทึกเวลาที่ลืมแจ้งแพทย์"
     },
     {
       "id": "digoxin",
-      "code": "063",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Cardiac Glycoside",
       "thai_name": "ไดจอกซิน",
       "generic_name": "Digoxin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Digoxin",
-        "ไดจอกซิน",
         "ลาโนซิน",
         "Lanoxin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "เพิ่มแรงบีบตัวของหัวใจและควบคุมอัตราการเต้นของหัวใจในภาวะหัวใจล้มเหลวและ AF"
-      ],
-      "dosage": [
-        "ครั้งละ 0.125–0.25 มก. วันละ 1 ครั้ง"
-      ],
-      "precautions": [
-        "สังเกตอาการพิษจากยา: คลื่นไส้ เบื่ออาหาร ตาพร่ามองเห็นแสงสีเหลืองเขียว หัวใจเต้นช้าผิดปกติ"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีภายใน 12 ชั่วโมง"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "เพิ่มแรงบีบตัวของหัวใจและควบคุมอัตราการเต้นของหัวใจในภาวะหัวใจล้มเหลวและ AF",
+      "dosage": "ครั้งละ 0.125–0.25 มก. วันละ 1 ครั้ง",
+      "precautions": "สังเกตอาการพิษจากยา: คลื่นไส้ เบื่ออาหาร ตาพร่ามองเห็นแสงสีเหลืองเขียว หัวใจเต้นช้าผิดปกติ",
+      "missed_dose": "รับประทานทันทีภายใน 12 ชั่วโมง"
     },
     {
       "id": "diltiazem",
-      "code": "064",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Non-Dihydropyridine CCB",
       "thai_name": "ดิลไทอะเซม",
       "generic_name": "Diltiazem",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Diltiazem",
-        "ดิลไทอะเซม",
         "เฮิร์บเซสเซอร์",
         "Herbesser"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาความดันโลหิตสูง อาการเจ็บหน้าอก และควบคุมจังหวะการเต้นของหัวใจ"
-      ],
-      "dosage": [
-        "ครั้งละ 30–60 มก. วันละ 3 ครั้ง ก่อนอาหารหรือตามแพทย์สั่ง"
-      ],
-      "precautions": [
-        "อาจทำให้ชีพจรเต้นช้า ท้องผูก ความดันต่ำ"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาความดันโลหิตสูง อาการเจ็บหน้าอก และควบคุมจังหวะการเต้นของหัวใจ",
+      "dosage": "ครั้งละ 30–60 มก. วันละ 3 ครั้ง ก่อนอาหารหรือตามแพทย์สั่ง",
+      "precautions": "อาจทำให้ชีพจรเต้นช้า ท้องผูก ความดันต่ำ",
+      "missed_dose": "ข้ามไปรับประทานมื้อถัดไป"
     },
     {
       "id": "verapamil",
-      "code": "065",
-      "type": "drug",
       "category_id": "group-04",
-      "drug_class": "Non-Dihydropyridine CCB",
       "thai_name": "เวราพามิล",
       "generic_name": "Verapamil",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Verapamil",
-        "เวราพามิล",
         "ไอโซปติน",
         "Isoptin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาหัวใจเต้นผิดจังหวะชนิดเร็ว ลดความดันโลหิต และอาการปวดเค้นอก"
-      ],
-      "dosage": [
-        "ครั้งละ 40–80 มก. วันละ 3–4 ครั้ง พร้อมอาหาร"
-      ],
-      "precautions": [
-        "ผลข้างเคียงเด่นคือท้องผูกอย่างรุนแรง และหัวใจเต้นช้า ห้ามใช้ร่วมกับ Beta-blocker ทางหลอดเลือด"
-      ],
-      "missed_dose": [
-        "รับประทานมื้อต่อไปตามปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาหัวใจเต้นผิดจังหวะชนิดเร็ว ลดความดันโลหิต และอาการปวดเค้นอก",
+      "dosage": "ครั้งละ 40–80 มก. วันละ 3–4 ครั้ง พร้อมอาหาร",
+      "precautions": "ผลข้างเคียงเด่นคือท้องผูกอย่างรุนแรง และหัวใจเต้นช้า ห้ามใช้ร่วมกับ Beta-blocker ทางหลอดเลือด",
+      "missed_dose": "รับประทานมื้อต่อไปตามปกติ"
     },
     {
       "id": "metformin",
-      "code": "066",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "Biguanide (ยารักษาเบาหวาน)",
       "thai_name": "เมทฟอร์มิน",
       "generic_name": "Metformin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Metformin",
-        "เมทฟอร์มิน",
         "กลูโคฟาส",
         "Glucophage"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาอันดับแรกในการรักษาเบาหวานชนิดที่ 2 ช่วยลดการสร้างน้ำตาลจากตับ และเพิ่มความไวต่ออินซูลิน ไม่ทำให้น้ำหนักเพิ่ม"
-      ],
-      "dosage": [
-        "ครั้งละ 500–850 มก. วันละ 2–3 ครั้ง พร้อมอาหารหรือหลังอาหารทันที"
-      ],
-      "precautions": [
-        "อาการพบบ่อยคือท้องอืด คลื่นไส้ ถ่ายเหลว การกินพร้อมอาหารช่วยลดอาการได้ ต้องหยุดยาก่อนฉีดสารทึบรังสีเอกซเรย์"
-      ],
-      "missed_dose": [
-        "กินพร้อมอาหารมื้อถัดไป ห้ามกินเพิ่มสองเท่า"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาอันดับแรกในการรักษาเบาหวานชนิดที่ 2 ช่วยลดการสร้างน้ำตาลจากตับ และเพิ่มความไวต่ออินซูลิน ไม่ทำให้น้ำหนักเพิ่ม",
+      "dosage": "ครั้งละ 500–850 มก. วันละ 2–3 ครั้ง พร้อมอาหารหรือหลังอาหารทันที",
+      "precautions": "อาการพบบ่อยคือท้องอืด คลื่นไส้ ถ่ายเหลว การกินพร้อมอาหารช่วยลดอาการได้ ต้องหยุดยาก่อนฉีดสารทึบรังสีเอกซเรย์",
+      "missed_dose": "กินพร้อมอาหารมื้อถัดไป ห้ามกินเพิ่มสองเท่า"
     },
     {
       "id": "glipizide",
-      "code": "067",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "Sulfonylurea",
       "thai_name": "กลิพิไซด์",
       "generic_name": "Glipizide",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Glipizide",
-        "กลิพิไซด์",
         "มินิดิแอบ",
         "Minidiab"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "กระตุ้นตับอ่อนให้หลั่งอินซูลินมากขึ้นเพื่อลดระดับน้ำตาลในเลือด"
-      ],
-      "dosage": [
-        "ครั้งละ 2.5–10 มก. วันละ 1–2 ครั้ง ก่อนอาหาร 30 นาที"
-      ],
-      "precautions": [
-        "เสี่ยงต่อ ภาวะน้ำตาลในเลือดต่ำ (Hypoglycemia) เช่น ใจสั่น เหงื่อแตก มือสั่น หิวโหย ต้องพกน้ำตาลหรือลูกอมติดตัวเสมอ ห้ามกินยาหากงดอาหาร"
-      ],
-      "missed_dose": [
-        "หากนึกได้ก่อนกินอาหารให้กินทันที หากกินอาหารไปแล้วให้ข้ามมื้อนั้นไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "กระตุ้นตับอ่อนให้หลั่งอินซูลินมากขึ้นเพื่อลดระดับน้ำตาลในเลือด",
+      "dosage": "ครั้งละ 2.5–10 มก. วันละ 1–2 ครั้ง ก่อนอาหาร 30 นาที",
+      "precautions": "เสี่ยงต่อ ภาวะน้ำตาลในเลือดต่ำ (Hypoglycemia) เช่น ใจสั่น เหงื่อแตก มือสั่น หิวโหย ต้องพกน้ำตาลหรือลูกอมติดตัวเสมอ ห้ามกินยาหากงดอาหาร",
+      "missed_dose": "หากนึกได้ก่อนกินอาหารให้กินทันที หากกินอาหารไปแล้วให้ข้ามมื้อนั้นไป"
     },
     {
       "id": "glibenclamide",
-      "code": "068",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "Sulfonylurea",
       "thai_name": "ไกลเบนคลาไมด์",
       "generic_name": "Glibenclamide",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Glibenclamide",
-        "ไกลเบนคลาไมด์",
         "ดาโอนิล",
         "Daonil"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาลดระดับน้ำตาลในเลือด กระตุ้นการหลั่งอินซูลิน ออกฤทธิ์ยาวนาน"
-      ],
-      "dosage": [
-        "ครั้งละ 2.5–5 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า 30 นาที"
-      ],
-      "precautions": [
-        "เสี่ยงน้ำตาลตกยาวนาน ไม่แนะนำในผู้สูงอายุหรือผู้มีปัญหาการทำงานของไตบกพร่อง"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานเช้าวันรุ่งขึ้น"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาลดระดับน้ำตาลในเลือด กระตุ้นการหลั่งอินซูลิน ออกฤทธิ์ยาวนาน",
+      "dosage": "ครั้งละ 2.5–5 มก. วันละ 1 ครั้ง ก่อนอาหารเช้า 30 นาที",
+      "precautions": "เสี่ยงน้ำตาลตกยาวนาน ไม่แนะนำในผู้สูงอายุหรือผู้มีปัญหาการทำงานของไตบกพร่อง",
+      "missed_dose": "ข้ามไปรับประทานเช้าวันรุ่งขึ้น"
     },
     {
       "id": "pioglitazone",
-      "code": "069",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "Thiazolidinedione (TZD)",
       "thai_name": "ไพโอกลิตาโซน",
       "generic_name": "Pioglitazone",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Pioglitazone",
-        "ไพโอกลิตาโซน",
         "แอคทอส",
         "Actos"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "เพิ่มการตอบสนองของเซลล์ต่ออินซูลิน ลดการดื้ออินซูลิน"
-      ],
-      "dosage": [
-        "ครั้งละ 15–30 มก. วันละ 1 ครั้ง พร้อมหรือไม่พร้อมอาหาร"
-      ],
-      "precautions": [
-        "อาจทำให้น้ำหนักตัวเพิ่ม บวมน้ำ ห้ามใช้ในผู้ป่วยภาวะหัวใจล้มเหลว"
-      ],
-      "missed_dose": [
-        "รับประทานในวันนั้นทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "เพิ่มการตอบสนองของเซลล์ต่ออินซูลิน ลดการดื้ออินซูลิน",
+      "dosage": "ครั้งละ 15–30 มก. วันละ 1 ครั้ง พร้อมหรือไม่พร้อมอาหาร",
+      "precautions": "อาจทำให้น้ำหนักตัวเพิ่ม บวมน้ำ ห้ามใช้ในผู้ป่วยภาวะหัวใจล้มเหลว",
+      "missed_dose": "รับประทานในวันนั้นทันทีที่นึกได้"
     },
     {
       "id": "sitagliptin",
-      "code": "070",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "DPP-4 Inhibitor",
       "thai_name": "ซิตากลิปติน",
       "generic_name": "Sitagliptin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Sitagliptin",
-        "ซิตากลิปติน",
         "จานูเวีย",
         "Januvia"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ช่วยเพิ่มฮอร์โมนอินครีติน กระตุ้นการหลั่งอินซูลินเมื่อระดับน้ำตาลในเลือดสูงขึ้น ความเสี่ยงน้ำตาลตกต่ำ"
-      ],
-      "dosage": [
-        "ครั้งละ 100 มก. วันละ 1 ครั้ง เวลาใดก็ได้"
-      ],
-      "precautions": [
-        "ระวังอาการตับอ่อนอักเสบเฉียบพลัน (ปวดท้องรุนแรงร้าวไปข้างหลัง)"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ช่วยเพิ่มฮอร์โมนอินครีติน กระตุ้นการหลั่งอินซูลินเมื่อระดับน้ำตาลในเลือดสูงขึ้น ความเสี่ยงน้ำตาลตกต่ำ",
+      "dosage": "ครั้งละ 100 มก. วันละ 1 ครั้ง เวลาใดก็ได้",
+      "precautions": "ระวังอาการตับอ่อนอักเสบเฉียบพลัน (ปวดท้องรุนแรงร้าวไปข้างหลัง)",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "dapagliflozin",
-      "code": "071",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "SGLT2 Inhibitor (ยาขับน้ำตาลทางปัสสาวะ)",
       "thai_name": "ดาพากลิโฟลซิน",
       "generic_name": "Dapagliflozin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Dapagliflozin",
-        "ดาพากลิโฟลซิน",
         "ฟาร์ซิกา",
         "Forxiga"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ขับน้ำตาลส่วนเกินออกทางปัสสาวะ ชะลอไตเสื่อม และลดอัตราการเสียชีวิตจากภาวะหัวใจล้มเหลว"
-      ],
-      "dosage": [
-        "ครั้งละ 10 มก. วันละ 1 ครั้ง ในตอนเช้า"
-      ],
-      "precautions": [
-        "เสี่ยงต่อการติดเชื้อราในทางเดินปัสสาวะและอวัยวะสืบพันธุ์ ควรดื่มน้ำสะอาดให้เพียงพอและรักษาความสะอาด"
-      ],
-      "missed_dose": [
-        "รับประทานในเช้าวันถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ขับน้ำตาลส่วนเกินออกทางปัสสาวะ ชะลอไตเสื่อม และลดอัตราการเสียชีวิตจากภาวะหัวใจล้มเหลว",
+      "dosage": "ครั้งละ 10 มก. วันละ 1 ครั้ง ในตอนเช้า",
+      "precautions": "เสี่ยงต่อการติดเชื้อราในทางเดินปัสสาวะและอวัยวะสืบพันธุ์ ควรดื่มน้ำสะอาดให้เพียงพอและรักษาความสะอาด",
+      "missed_dose": "รับประทานในเช้าวันถัดไป"
     },
     {
       "id": "empagliflozin",
-      "code": "072",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "SGLT2 Inhibitor",
       "thai_name": "เอ็มพากลิโฟลซิน",
       "generic_name": "Empagliflozin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Empagliflozin",
-        "เอ็มพากลิโฟลซิน",
         "จาร์เดียนซ์",
         "Jardiance"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ขับน้ำตาลทางปัสสาวะ ลดความเสี่ยงโรคหัวใจและหลอดเลือดในผู้ป่วยเบาหวาน"
-      ],
-      "dosage": [
-        "ครั้งละ 10–25 มก. วันละ 1 ครั้ง ในตอนเช้า"
-      ],
-      "precautions": [
-        "ดื่มน้ำมากๆ ระวังภาวะเลือดเป็นกรดจากคีโตน (euglycemic DKA) เมื่อเจ็บป่วยหนัก"
-      ],
-      "missed_dose": [
-        "กินมื้อถัดไปตามปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ขับน้ำตาลทางปัสสาวะ ลดความเสี่ยงโรคหัวใจและหลอดเลือดในผู้ป่วยเบาหวาน",
+      "dosage": "ครั้งละ 10–25 มก. วันละ 1 ครั้ง ในตอนเช้า",
+      "precautions": "ดื่มน้ำมากๆ ระวังภาวะเลือดเป็นกรดจากคีโตน (euglycemic DKA) เมื่อเจ็บป่วยหนัก",
+      "missed_dose": "กินมื้อถัดไปตามปกติ"
     },
     {
       "id": "levothyroxine",
-      "code": "073",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "Thyroid Hormone Replacement",
       "thai_name": "ลีโวไทรอกซิน",
       "generic_name": "Levothyroxine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Levothyroxine",
-        "ลีโวไทรอกซิน",
         "เอลทรอกซิน",
         "Eltroxin",
         "ไทรอยด์ฮอร์โมน"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ทดแทนฮอร์โมนไทรอยด์ในภาวะไทรอยด์ทำงานต่ำ (Hypothyroidism)"
-      ],
-      "dosage": [
-        "รับประทานตอนเช้าทันทีหลังตื่นนอน ก่อนอาหารอย่างน้อย 30–60 นาที พร้อมน้ำเปล่าเต็มแก้ว"
-      ],
-      "precautions": [
-        "ห้ามรับประทานร่วมกับนม แคลเซียม ยาลดกรด หรือธาตุเหล็ก เพราะจะขัดขวางการดูดซึมยาอย่างรุนแรง (ต้องห่างอย่างน้อย 4 ชม.)"
-      ],
-      "missed_dose": [
-        "ทานทันทีที่นึกได้ในท้องว่าง หากข้ามวันให้ทานขนาดปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ทดแทนฮอร์โมนไทรอยด์ในภาวะไทรอยด์ทำงานต่ำ (Hypothyroidism)",
+      "dosage": "รับประทานตอนเช้าทันทีหลังตื่นนอน ก่อนอาหารอย่างน้อย 30–60 นาที พร้อมน้ำเปล่าเต็มแก้ว",
+      "precautions": "ห้ามรับประทานร่วมกับนม แคลเซียม ยาลดกรด หรือธาตุเหล็ก เพราะจะขัดขวางการดูดซึมยาอย่างรุนแรง (ต้องห่างอย่างน้อย 4 ชม.)",
+      "missed_dose": "ทานทันทีที่นึกได้ในท้องว่าง หากข้ามวันให้ทานขนาดปกติ"
     },
     {
       "id": "methimazole-mmi",
-      "code": "074",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "Antithyroid Agent (ยาต้านไทรอยด์)",
       "thai_name": "เมทิมาโซล",
       "generic_name": "Methimazole / MMI",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Methimazole",
-        "เมทิมาโซล",
         "ทาปาโซล",
         "Tapazole"
       ],
       "exact_keywords": [
         "MMI"
       ],
-      "indications": [
-        "ยับยั้งการสร้างฮอร์โมนไทรอยด์ในภาวะต่อมไทรอยด์เป็นพิษ (Hyperthyroidism)"
-      ],
-      "dosage": [
-        "ครั้งละ 5–20 มก. วันละ 1–3 ครั้ง ตามแพทย์สั่ง"
-      ],
-      "precautions": [
-        "หากมีไข้ เจ็บคอ แผลในปากเฉียบพลัน ให้หยุดยาและพบแพทย์ทันที เพื่อตรวจเม็ดเลือดขาว (เสี่ยงภาวะ Agranulocytosis)"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยับยั้งการสร้างฮอร์โมนไทรอยด์ในภาวะต่อมไทรอยด์เป็นพิษ (Hyperthyroidism)",
+      "dosage": "ครั้งละ 5–20 มก. วันละ 1–3 ครั้ง ตามแพทย์สั่ง",
+      "precautions": "หากมีไข้ เจ็บคอ แผลในปากเฉียบพลัน ให้หยุดยาและพบแพทย์ทันที เพื่อตรวจเม็ดเลือดขาว (เสี่ยงภาวะ Agranulocytosis)",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "propylthiouracil-ptu",
-      "code": "075",
-      "type": "drug",
       "category_id": "group-05",
-      "drug_class": "Antithyroid Agent",
       "thai_name": "โพรพิลไทโอยูราซิล",
       "generic_name": "Propylthiouracil / PTU",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Propylthiouracil",
-        "โพรพิลไทโอยูราซิล",
         "พีทียู",
         "ยารักษาไทรอยด์เป็นพิษ"
       ],
       "exact_keywords": [
         "PTU"
       ],
-      "indications": [
-        "ต้านการสร้างฮอร์โมนไทรอยด์ นิยมใช้ในหญิงตั้งครรภ์ไตรมาสแรกที่มีภาวะไทรอยด์เป็นพิษ"
-      ],
-      "dosage": [
-        "ครั้งละ 50–100 มก. ทุก 8 ชั่วโมง"
-      ],
-      "precautions": [
-        "ระวังความเป็นพิษต่อตับ (ตัวเหลือง ตาเหลือง ปัสสาวะสีเข้ม) และภาวะเม็ดเลือดขาวต่ำ"
-      ],
-      "missed_dose": [
-        "ทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ต้านการสร้างฮอร์โมนไทรอยด์ นิยมใช้ในหญิงตั้งครรภ์ไตรมาสแรกที่มีภาวะไทรอยด์เป็นพิษ",
+      "dosage": "ครั้งละ 50–100 มก. ทุก 8 ชั่วโมง",
+      "precautions": "ระวังความเป็นพิษต่อตับ (ตัวเหลือง ตาเหลือง ปัสสาวะสีเข้ม) และภาวะเม็ดเลือดขาวต่ำ",
+      "missed_dose": "ทานทันทีที่นึกได้"
     },
     {
       "id": "amoxicillin",
-      "code": "076",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Penicillin Antibiotic",
       "thai_name": "อะม็อกซีซิลลิน",
       "generic_name": "Amoxicillin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Amoxicillin",
-        "อะม็อกซีซิลลิน",
         "อม็อกซี่",
         "กานาซิลลิน",
         "Amoxycillin",
         "แอมม็อกซิล",
         "Amoxil"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาปฏิชีวนะฆ่าเชื้อแบคทีเรีย รักษาการติดเชื้อทางเดินหายใจ หูชั้นกลางอักเสบ ไซนัส ทางเดินปัสสาวะ (ไม่ใช่ยาแก้เจ็บคอจากไวรัส)"
-      ],
-      "dosage": [
-        "ครั้งละ 500–875 มก. ทุก 8 หรือ 12 ชั่วโมง ต้องรับประทานติดต่อกันจนหมดตามแพทย์/เภสัชกรสั่ง"
-      ],
-      "precautions": [
-        "ห้ามใช้ในผู้แพ้ยากลุ่มเพนิซิลลิน (ผื่น แน่นหน้าอก ปากบวม) ห้ามหยุดยาเองแม้จะหายดีแล้ว เพื่อป้องกันเชื้อดื้อยา"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ หากใกล้รอบถัดไปให้เว้นไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาปฏิชีวนะฆ่าเชื้อแบคทีเรีย รักษาการติดเชื้อทางเดินหายใจ หูชั้นกลางอักเสบ ไซนัส ทางเดินปัสสาวะ (ไม่ใช่ยาแก้เจ็บคอจากไวรัส)",
+      "dosage": "ครั้งละ 500–875 มก. ทุก 8 หรือ 12 ชั่วโมง ต้องรับประทานติดต่อกันจนหมดตามแพทย์/เภสัชกรสั่ง",
+      "precautions": "ห้ามใช้ในผู้แพ้ยากลุ่มเพนิซิลลิน (ผื่น แน่นหน้าอก ปากบวม) ห้ามหยุดยาเองแม้จะหายดีแล้ว เพื่อป้องกันเชื้อดื้อยา",
+      "missed_dose": "กินทันทีที่นึกได้ หากใกล้รอบถัดไปให้เว้นไป"
     },
     {
       "id": "amoxicillin-clavulanic-acid",
-      "code": "077",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Beta-lactamase Inhibitor Combination",
       "thai_name": "อะม็อกซีซิลลิน ผสม กรดคลาวูลานิก",
       "generic_name": "Amoxicillin + Clavulanic Acid",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Amoxicillin + Clavulanic Acid",
-        "อะม็อกซีซิลลิน ผสม กรดคลาวูลานิก",
         "อ็อกเมนติน",
         "Augmentin",
         "คลาวาม็อกซ์",
         "Clavamox"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ฆ่าเชื้อแบคทีเรียที่ดื้อต่อยาอะม็อกซีซิลลินเดี่ยว เช่น ไซนัสอักเสบรุนแรง แผลติดเชื้อรุนแรง"
-      ],
-      "dosage": [
-        "ครั้งละ 625 มก. หรือ 1,000 มก. วันละ 2 ครั้ง พร้อมอาหารมื้อหลัก"
-      ],
-      "precautions": [
-        "ท้องเสีย ถ่ายเหลว คลื่นไส้ได้บ่อย การกินพร้อมอาหารช่วยลดผลข้างเคียง ต้องกินจนหมดชุดยา"
-      ],
-      "missed_dose": [
-        "กินพร้อมอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ฆ่าเชื้อแบคทีเรียที่ดื้อต่อยาอะม็อกซีซิลลินเดี่ยว เช่น ไซนัสอักเสบรุนแรง แผลติดเชื้อรุนแรง",
+      "dosage": "ครั้งละ 625 มก. หรือ 1,000 มก. วันละ 2 ครั้ง พร้อมอาหารมื้อหลัก",
+      "precautions": "ท้องเสีย ถ่ายเหลว คลื่นไส้ได้บ่อย การกินพร้อมอาหารช่วยลดผลข้างเคียง ต้องกินจนหมดชุดยา",
+      "missed_dose": "กินพร้อมอาหารมื้อถัดไป"
     },
     {
       "id": "cephalexin",
-      "code": "078",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "1st Gen Cephalosporin Antibiotic",
       "thai_name": "เซฟาเลกซิน",
       "generic_name": "Cephalexin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Cephalexin",
-        "เซฟาเลกซิน",
         "สปอริเดกซ์",
         "Sporidex",
         "เคเฟล็กซ์",
         "Keflex"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาการติดเชื้อแบคทีเรียที่ผิวหนัง เนื้อเยื่ออ่อน แผล ฝี หนอง และทางเดินปัสสาวะ"
-      ],
-      "dosage": [
-        "ครั้งละ 250–500 มก. ทุก 6 ชั่วโมง ท้องว่างหรือพร้อมอาหาร"
-      ],
-      "precautions": [
-        "ระวังการแพ้ข้ามกลุ่มในผู้ที่แพ้เพนิซิลลินรุนแรง กินให้ครบระยะเวลา"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาการติดเชื้อแบคทีเรียที่ผิวหนัง เนื้อเยื่ออ่อน แผล ฝี หนอง และทางเดินปัสสาวะ",
+      "dosage": "ครั้งละ 250–500 มก. ทุก 6 ชั่วโมง ท้องว่างหรือพร้อมอาหาร",
+      "precautions": "ระวังการแพ้ข้ามกลุ่มในผู้ที่แพ้เพนิซิลลินรุนแรง กินให้ครบระยะเวลา",
+      "missed_dose": "กินทันทีที่นึกได้"
     },
     {
       "id": "ciprofloxacin",
-      "code": "079",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Fluoroquinolone Antibiotic",
       "thai_name": "ซิโปรฟล็อกซาซิน",
       "generic_name": "Ciprofloxacin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Ciprofloxacin",
-        "ซิโปรฟล็อกซาซิน",
         "ซิโปรเบย์",
         "Ciprobay",
         "ซิฟล็อกซ์",
         "Ciflox"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาการติดเชื้อในทางเดินปัสสาวะรุนแรง ท้องเสียติดเชื้อรุนแรง และกระดูก/ข้ออักเสบ"
-      ],
-      "dosage": [
-        "ครั้งละ 250–500 มก. วันละ 2 ครั้ง ทุก 12 ชั่วโมง ดื่มน้ำตามมากๆ"
-      ],
-      "precautions": [
-        "ห้ามกินพร้อมนม ยาลดกรด หรือธาตุเหล็ก (เว้นห่าง 2 ชม.) เสี่ยงต่อเส้นเอ็นอักเสบหรือฉีกขาด (โดยเฉพาะเอ็นร้อยหวาย)"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาการติดเชื้อในทางเดินปัสสาวะรุนแรง ท้องเสียติดเชื้อรุนแรง และกระดูก/ข้ออักเสบ",
+      "dosage": "ครั้งละ 250–500 มก. วันละ 2 ครั้ง ทุก 12 ชั่วโมง ดื่มน้ำตามมากๆ",
+      "precautions": "ห้ามกินพร้อมนม ยาลดกรด หรือธาตุเหล็ก (เว้นห่าง 2 ชม.) เสี่ยงต่อเส้นเอ็นอักเสบหรือฉีกขาด (โดยเฉพาะเอ็นร้อยหวาย)",
+      "missed_dose": "กินทันทีที่นึกได้"
     },
     {
       "id": "norfloxacin",
-      "code": "080",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Fluoroquinolone Antibiotic",
       "thai_name": "นอร์ฟล็อกซาซิน",
       "generic_name": "Norfloxacin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Norfloxacin",
-        "นอร์ฟล็อกซาซิน",
         "นอร์ซิน",
         "Noracin",
         "เล็กซิน",
         "Lexinor"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรคติดเชื้อทางเดินปัสสาวะ (กระเพาะปัสสาวะอักเสบ) และท้องเสียติดเชื้อแบคทีเรีย"
-      ],
-      "dosage": [
-        "ครั้งละ 400 มก. วันละ 2 ครั้ง ก่อนอาหาร 1 ชั่วโมง หรือหลังอาหาร 2 ชั่วโมง"
-      ],
-      "precautions": [
-        "หลีกเลี่ยงแสงแดดจัด ดื่มน้ำมากๆ ห้ามใช้ในเด็กและหญิงตั้งครรภ์ กินยาให้ครบกำหนด"
-      ],
-      "missed_dose": [
-        "กินก่อนอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรคติดเชื้อทางเดินปัสสาวะ (กระเพาะปัสสาวะอักเสบ) และท้องเสียติดเชื้อแบคทีเรีย",
+      "dosage": "ครั้งละ 400 มก. วันละ 2 ครั้ง ก่อนอาหาร 1 ชั่วโมง หรือหลังอาหาร 2 ชั่วโมง",
+      "precautions": "หลีกเลี่ยงแสงแดดจัด ดื่มน้ำมากๆ ห้ามใช้ในเด็กและหญิงตั้งครรภ์ กินยาให้ครบกำหนด",
+      "missed_dose": "กินก่อนอาหารมื้อถัดไป"
     },
     {
       "id": "azithromycin",
-      "code": "081",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Macrolide Antibiotic",
       "thai_name": "อะซิโทรไมซิน",
       "generic_name": "Azithromycin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Azithromycin",
-        "อะซิโทรไมซิน",
         "ซิโทรแมกซ์",
         "Zithromax"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาการติดเชื้อระบบทางเดินหายใจ หลอดลมอักเสบ ปอดบวม และโรคติดต่อทางเพศสัมพันธ์ (หนองในเทียม)"
-      ],
-      "dosage": [
-        "วันละ 500 มก. วันละ 1 ครั้ง ติดต่อกัน 3 วัน (หรือตามแพทย์สั่ง) ก่อนอาหาร 1 ชม. หรือหลังอาหาร 2 ชม."
-      ],
-      "precautions": [
-        "ระวังอาการคลื่นไส้ ปวดท้อง และผลกระทบต่อจังหวะการเต้นของหัวใจ"
-      ],
-      "missed_dose": [
-        "ทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาการติดเชื้อระบบทางเดินหายใจ หลอดลมอักเสบ ปอดบวม และโรคติดต่อทางเพศสัมพันธ์ (หนองในเทียม)",
+      "dosage": "วันละ 500 มก. วันละ 1 ครั้ง ติดต่อกัน 3 วัน (หรือตามแพทย์สั่ง) ก่อนอาหาร 1 ชม. หรือหลังอาหาร 2 ชม.",
+      "precautions": "ระวังอาการคลื่นไส้ ปวดท้อง และผลกระทบต่อจังหวะการเต้นของหัวใจ",
+      "missed_dose": "ทานทันทีที่นึกได้"
     },
     {
       "id": "clarithromycin",
-      "code": "082",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Macrolide Antibiotic",
       "thai_name": "คลาริโทรไมซิน",
       "generic_name": "Clarithromycin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Clarithromycin",
-        "คลาริโทรไมซิน",
         "คลาซิด",
         "Klacid"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาการติดเชื้อทางเดินหายใจ และใช้ร่วมกับยาลดกรดเพื่อกำจัดเชื้อแบคทีเรีย H. pylori ในกระเพาะ"
-      ],
-      "dosage": [
-        "ครั้งละ 250–500 มก. วันละ 2 ครั้ง หลังอาหาร"
-      ],
-      "precautions": [
-        "อาจรู้สึกขมคอ รับรสเปลี่ยน มีปฏิกิริยากับยาอื่นจำนวนมาก ปรึกษาเภสัชกรทุกครั้ง"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาการติดเชื้อทางเดินหายใจ และใช้ร่วมกับยาลดกรดเพื่อกำจัดเชื้อแบคทีเรีย H. pylori ในกระเพาะ",
+      "dosage": "ครั้งละ 250–500 มก. วันละ 2 ครั้ง หลังอาหาร",
+      "precautions": "อาจรู้สึกขมคอ รับรสเปลี่ยน มีปฏิกิริยากับยาอื่นจำนวนมาก ปรึกษาเภสัชกรทุกครั้ง",
+      "missed_dose": "รับประทานในมื้อถัดไป"
     },
     {
       "id": "doxycycline",
-      "code": "083",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Tetracycline Antibiotic",
       "thai_name": "ด็อกซีไซคลิน",
       "generic_name": "Doxycycline",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Doxycycline",
-        "ด็อกซีไซคลิน",
         "ไวบรามัยซิน",
         "Vibramycin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรคสิวอักเสบรุนแรง โรคไข้ฉี่หนู (Leptospirosis) โรคริกเก็ตเซีย และมาลาเรีย"
-      ],
-      "dosage": [
-        "ครั้งละ 100 มก. วันละ 1–2 ครั้ง ดื่มน้ำตามอย่างน้อย 1 แก้วเต็ม และห้ามนอนราบทันทีหลังกินยาอย่างน้อย 30 นาที"
-      ],
-      "precautions": [
-        "ยาระคายเคืองหลอดอาหารอย่างรุนแรงทำให้เกิดแผล ห้ามใช้ในเด็กต่ำกว่า 8 ปีและหญิงมีครรภ์ (ทำให้ฟันเหลืองถาวร)"
-      ],
-      "missed_dose": [
-        "รับประทานพร้อมน้ำมากๆ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรคสิวอักเสบรุนแรง โรคไข้ฉี่หนู (Leptospirosis) โรคริกเก็ตเซีย และมาลาเรีย",
+      "dosage": "ครั้งละ 100 มก. วันละ 1–2 ครั้ง ดื่มน้ำตามอย่างน้อย 1 แก้วเต็ม และห้ามนอนราบทันทีหลังกินยาอย่างน้อย 30 นาที",
+      "precautions": "ยาระคายเคืองหลอดอาหารอย่างรุนแรงทำให้เกิดแผล ห้ามใช้ในเด็กต่ำกว่า 8 ปีและหญิงมีครรภ์ (ทำให้ฟันเหลืองถาวร)",
+      "missed_dose": "รับประทานพร้อมน้ำมากๆ"
     },
     {
       "id": "co-trimoxazole",
-      "code": "084",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Sulfonamide Antibacterial",
       "thai_name": "โคไตรม็อกซาโซล",
       "generic_name": "Co-trimoxazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Co-trimoxazole",
-        "โคไตรม็อกซาโซล",
         "ซัลฟาเมทอกซาโซล + ไตรเมโธพริม",
         "แบคทริม",
         "Bactrim"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาการติดเชื้อทางเดินปัสสาวะ ทางเดินอาหาร และป้องกันปอดบวม PCP ในผู้มีภูมิคุ้มกันบกพร่อง"
-      ],
-      "dosage": [
-        "ผู้ใหญ่ ครั้งละ 2 เม็ด (สูตรปกติ) หรือ 1 เม็ด (สูตร Forte) วันละ 2 ครั้ง หลังอาหาร"
-      ],
-      "precautions": [
-        "ห้ามใช้ในผู้แพ้ยากลุ่มซัลฟา ดื่มน้ำมากๆ วันละ 2–3 ลิตร เพื่อป้องกันผลึกยาตกตะกอนในไต ผื่นแพ้อาจรุนแรง"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาการติดเชื้อทางเดินปัสสาวะ ทางเดินอาหาร และป้องกันปอดบวม PCP ในผู้มีภูมิคุ้มกันบกพร่อง",
+      "dosage": "ผู้ใหญ่ ครั้งละ 2 เม็ด (สูตรปกติ) หรือ 1 เม็ด (สูตร Forte) วันละ 2 ครั้ง หลังอาหาร",
+      "precautions": "ห้ามใช้ในผู้แพ้ยากลุ่มซัลฟา ดื่มน้ำมากๆ วันละ 2–3 ลิตร เพื่อป้องกันผลึกยาตกตะกอนในไต ผื่นแพ้อาจรุนแรง",
+      "missed_dose": "กินทันทีที่นึกได้"
     },
     {
       "id": "metronidazole",
-      "code": "085",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Nitroimidazole (ยาฆ่าเชื้อแบคทีเรียไร้อากาศและโปรโตซัว)",
       "thai_name": "เมโทรนิดาโซล",
       "generic_name": "Metronidazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Metronidazole",
-        "เมโทรนิดาโซล",
         "แฟลกจิล",
         "Flagyl"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาการติดเชื้อโปรโตซัว พยาธิช่องคลอด ลำไส้อักเสบติดเชื้อบิดมีตัว และฝีในตับ"
-      ],
-      "dosage": [
-        "ครั้งละ 200–500 มก. วันละ 3 ครั้ง พร้อมหรือหลังอาหาร"
-      ],
-      "precautions": [
-        "ห้ามดื่มเครื่องดื่มแอลกอฮอล์เด็ดขาดขณะใช้ยาและหลังหยุดยา 48 ชั่วโมง เพราะจะเกิดปฏิกิริยาหน้าแดง คลื่นไส้อาเจียนรุนแรง หายใจไม่ออก (Disulfiram-like reaction)"
-      ],
-      "missed_dose": [
-        "กินมื้อถัดไปตามปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาการติดเชื้อโปรโตซัว พยาธิช่องคลอด ลำไส้อักเสบติดเชื้อบิดมีตัว และฝีในตับ",
+      "dosage": "ครั้งละ 200–500 มก. วันละ 3 ครั้ง พร้อมหรือหลังอาหาร",
+      "precautions": "ห้ามดื่มเครื่องดื่มแอลกอฮอล์เด็ดขาดขณะใช้ยาและหลังหยุดยา 48 ชั่วโมง เพราะจะเกิดปฏิกิริยาหน้าแดง คลื่นไส้อาเจียนรุนแรง หายใจไม่ออก (Disulfiram-like reaction)",
+      "missed_dose": "กินมื้อถัดไปตามปกติ"
     },
     {
       "id": "acyclovir",
-      "code": "086",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Antiviral Agent (ยาต้านไวรัส)",
       "thai_name": "อะไซโคลเวียร์",
       "generic_name": "Acyclovir",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Acyclovir",
-        "อะไซโคลเวียร์",
         "โซวิแรกซ์",
         "Zovirax",
         "ยาเริม งูสวัด"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาและยับยั้งการเพิ่มจำนวนของเชื้อไวรัสเริม (Herpes Simplex) และโรคงูสวัด อีสุกอีใส"
-      ],
-      "dosage": [
-        "งูสวัด: 800 มก. วันละ 5 ครั้ง ทุก 4 ชั่วโมง (เว้นช่วงนอน) ติดต่อกัน 7 วัน เริ่มยาเร็วที่สุดภายใน 72 ชม."
-      ],
-      "precautions": [
-        "ดื่มน้ำมากๆ เพื่อป้องกันยาตกตะกอนในไต กินยาให้ครบกำหนดตามแพทย์สั่ง"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาและยับยั้งการเพิ่มจำนวนของเชื้อไวรัสเริม (Herpes Simplex) และโรคงูสวัด อีสุกอีใส",
+      "dosage": "งูสวัด: 800 มก. วันละ 5 ครั้ง ทุก 4 ชั่วโมง (เว้นช่วงนอน) ติดต่อกัน 7 วัน เริ่มยาเร็วที่สุดภายใน 72 ชม.",
+      "precautions": "ดื่มน้ำมากๆ เพื่อป้องกันยาตกตะกอนในไต กินยาให้ครบกำหนดตามแพทย์สั่ง",
+      "missed_dose": "กินทันทีที่นึกได้"
     },
     {
       "id": "fluconazole",
-      "code": "087",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Triazole Antifungal (ยาฆ่าเชื้อรา)",
       "thai_name": "ฟลูโคนาโซล",
       "generic_name": "Fluconazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Fluconazole",
-        "ฟลูโคนาโซล",
         "ดิฟลูกาน",
         "Diflucan"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาเชื้อราในช่องคลอด เชื้อราในช่องปาก หลอดอาหาร และเชื้อราในกระแสเลือด"
-      ],
-      "dosage": [
-        "เชื้อราช่องคลอดเฉียบพลัน: รับประทาน 150 มก. ครั้งเดียว"
-      ],
-      "precautions": [
-        "มีปฏิกิริยากับยาหลายชนิด ห้ามใช้ในสตรีมีครรภ์ ระวังผลข้างเคียงต่อตับ"
-      ],
-      "missed_dose": [
-        "ปรึกษาแพทย์หรือกินเม็ดถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาเชื้อราในช่องคลอด เชื้อราในช่องปาก หลอดอาหาร และเชื้อราในกระแสเลือด",
+      "dosage": "เชื้อราช่องคลอดเฉียบพลัน: รับประทาน 150 มก. ครั้งเดียว",
+      "precautions": "มีปฏิกิริยากับยาหลายชนิด ห้ามใช้ในสตรีมีครรภ์ ระวังผลข้างเคียงต่อตับ",
+      "missed_dose": "ปรึกษาแพทย์หรือกินเม็ดถัดไป"
     },
     {
       "id": "clotrimazole-troche-cream",
-      "code": "088",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Imidazole Antifungal",
       "thai_name": "โคลไตรมาโซล",
       "generic_name": "Clotrimazole Troche / Cream",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
         "Clotrimazole Troche",
-        "โคลไตรมาโซล",
         "คาเนสเทน",
         "Canesten",
         "ยาอมฆ่าเชื้อราในปาก",
         "ยาเหน็บช่องคลอด"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาเชื้อราเฉพาะที่ เชื้อราแคนดิดาในช่องปาก กลาก เกลื้อน และเชื้อราในช่องคลอด"
-      ],
-      "dosage": [
-        "เม็ดอม: อมให้ละลายช้าๆ ในปากวันละ 4–5 ครั้ง / ยาเหน็บ: เหน็บช่องคลอดก่อนนอนติดต่อกันตามกำหนด"
-      ],
-      "precautions": [
-        "ชนิดอมห้ามเคี้ยวหรือกลืนทั้งเม็ด ชนิดทาควรทาต่อเนื่องจนหายสนิทและทาต่ออีก 1–2 สัปดาห์"
-      ],
-      "missed_dose": [
-        "ใช้ทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาเชื้อราเฉพาะที่ เชื้อราแคนดิดาในช่องปาก กลาก เกลื้อน และเชื้อราในช่องคลอด",
+      "dosage": "เม็ดอม: อมให้ละลายช้าๆ ในปากวันละ 4–5 ครั้ง / ยาเหน็บ: เหน็บช่องคลอดก่อนนอนติดต่อกันตามกำหนด",
+      "precautions": "ชนิดอมห้ามเคี้ยวหรือกลืนทั้งเม็ด ชนิดทาควรทาต่อเนื่องจนหายสนิทและทาต่ออีก 1–2 สัปดาห์",
+      "missed_dose": "ใช้ทันทีที่นึกได้"
     },
     {
       "id": "oseltamivir",
-      "code": "089",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Neuraminidase Inhibitor (ยาต้านไวรัสไข้หวัดใหญ่)",
       "thai_name": "โอเซลทามิเวียร์",
       "generic_name": "Oseltamivir",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Oseltamivir",
-        "โอเซลทามิเวียร์",
         "ทามิฟลู",
         "Tamiflu",
         "จีพีโอ-เอ-ฟลู",
         "GPO-A-Flu"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยับยั้งเชื้อไวรัสไข้หวัดใหญ่สายพันธุ์ A และ B ช่วยลดความรุนแรงและระยะเวลาการเจ็บป่วย"
-      ],
-      "dosage": [
-        "ครั้งละ 75 มก. วันละ 2 ครั้ง เช้า-เย็น ติดต่อกัน 5 วัน (ควรเริ่มยาภายใน 48 ชม. หลังมีอาการ)"
-      ],
-      "precautions": [
-        "ต้องรับประทานติดต่อกันจนครบ 5 วัน แม้อาการจะดีขึ้นแล้ว อาจมีอาการคลื่นไส้อาเจียน กินพร้อมอาหารช่วยได้"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ภายใน 2 ชั่วโมงก่อนรอบถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยับยั้งเชื้อไวรัสไข้หวัดใหญ่สายพันธุ์ A และ B ช่วยลดความรุนแรงและระยะเวลาการเจ็บป่วย",
+      "dosage": "ครั้งละ 75 มก. วันละ 2 ครั้ง เช้า-เย็น ติดต่อกัน 5 วัน (ควรเริ่มยาภายใน 48 ชม. หลังมีอาการ)",
+      "precautions": "ต้องรับประทานติดต่อกันจนครบ 5 วัน แม้อาการจะดีขึ้นแล้ว อาจมีอาการคลื่นไส้อาเจียน กินพร้อมอาหารช่วยได้",
+      "missed_dose": "กินทันทีที่นึกได้ภายใน 2 ชั่วโมงก่อนรอบถัดไป"
     },
     {
       "id": "albendazole",
-      "code": "090",
-      "type": "drug",
       "category_id": "group-06",
-      "drug_class": "Anthelmintic (ยาถ่ายพยาธิ)",
       "thai_name": "อัลเบนดาโซล",
       "generic_name": "Albendazole",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Albendazole",
-        "อัลเบนดาโซล",
         "เซนเทล",
         "Zentel",
         "ยาถ่ายพยาธิรวม"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "กำจัดพยาธิในลำไส้ได้ครอบคลุม เช่น พยาธิเส้นด้าย พยาธิปากขอ พยาธิไส้เดือน พยาธิตัวตืด"
-      ],
-      "dosage": [
-        "ครั้งละ 400 มก. (1 เม็ด) เคี้ยวให้ละเอียดก่อนกลืน ครั้งเดียวพร้อมอาหาร (พยาธิตัวตืดกิน 3 วันติด)"
-      ],
-      "precautions": [
-        "ห้ามใช้ในสตรีมีครรภ์ เคี้ยวเม็ดยาให้ละเอียดก่อนกลืนพร้อมอาหารที่มีไขมัน"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้ออาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "กำจัดพยาธิในลำไส้ได้ครอบคลุม เช่น พยาธิเส้นด้าย พยาธิปากขอ พยาธิไส้เดือน พยาธิตัวตืด",
+      "dosage": "ครั้งละ 400 มก. (1 เม็ด) เคี้ยวให้ละเอียดก่อนกลืน ครั้งเดียวพร้อมอาหาร (พยาธิตัวตืดกิน 3 วันติด)",
+      "precautions": "ห้ามใช้ในสตรีมีครรภ์ เคี้ยวเม็ดยาให้ละเอียดก่อนกลืนพร้อมอาหารที่มีไขมัน",
+      "missed_dose": "รับประทานในมื้ออาหารมื้อถัดไป"
     },
     {
       "id": "diazepam",
-      "code": "091",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Benzodiazepine (วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 2)",
       "thai_name": "ไดอะซีแพม",
       "generic_name": "Diazepam",
-      "route": "oral",
       "safety_tag": "controlled",
-      "household_remedy": false,
       "keywords": [
-        "Diazepam",
-        "ไดอะซีแพม",
         "วาเลียม",
         "Valium"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการวิตกกังวล ตื่นตระหนก คลายกล้ามเนื้อเกร็ง และช่วยให้นอนหลับ"
-      ],
-      "dosage": [
-        "ครั้งละ 2–5 มก. ก่อนนอนหรือเมื่อมีอาการ ภายใต้คำสั่งแพทย์เท่านั้น"
-      ],
-      "precautions": [
-        "ทำให้ติดยาและดื้อยาได้ง่าย ห้ามหยุดยาเองกะทันหัน ห้ามดื่มแอลกอฮอล์ ห้ามขับขี่ยานพาหนะ"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานคืนถัดไป ห้ามกินเพิ่ม"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการวิตกกังวล ตื่นตระหนก คลายกล้ามเนื้อเกร็ง และช่วยให้นอนหลับ",
+      "dosage": "ครั้งละ 2–5 มก. ก่อนนอนหรือเมื่อมีอาการ ภายใต้คำสั่งแพทย์เท่านั้น",
+      "precautions": "ทำให้ติดยาและดื้อยาได้ง่าย ห้ามหยุดยาเองกะทันหัน ห้ามดื่มแอลกอฮอล์ ห้ามขับขี่ยานพาหนะ",
+      "missed_dose": "ข้ามไปรับประทานคืนถัดไป ห้ามกินเพิ่ม"
     },
     {
       "id": "lorazepam",
-      "code": "092",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Benzodiazepine",
       "thai_name": "ลอราซีแพม",
       "generic_name": "Lorazepam",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Lorazepam",
-        "ลอราซีแพม",
         "อะติแวน",
         "Ativan"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรควิตกกังวล บรรเทาอาการนอนไม่หลับเฉียบพลัน"
-      ],
-      "dosage": [
-        "ครั้งละ 0.5–2 มก. ก่อนนอน ตามแพทย์สั่ง"
-      ],
-      "precautions": [
-        "ผู้สูงอายุเสี่ยงต่อการหกล้มและสับสน ง่วงซึม ห้ามใช้ติดต่อกันเป็นเวลานานโดยไม่มีแพทย์ดูแล"
-      ],
-      "missed_dose": [
-        "กินก่อนนอนเท่านั้น หากตื่นนอนแล้วให้ข้ามไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรควิตกกังวล บรรเทาอาการนอนไม่หลับเฉียบพลัน",
+      "dosage": "ครั้งละ 0.5–2 มก. ก่อนนอน ตามแพทย์สั่ง",
+      "precautions": "ผู้สูงอายุเสี่ยงต่อการหกล้มและสับสน ง่วงซึม ห้ามใช้ติดต่อกันเป็นเวลานานโดยไม่มีแพทย์ดูแล",
+      "missed_dose": "กินก่อนนอนเท่านั้น หากตื่นนอนแล้วให้ข้ามไป"
     },
     {
       "id": "clonazepam",
-      "code": "093",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Benzodiazepine / Anticonvulsant",
       "thai_name": "คลอนาซีแพม",
       "generic_name": "Clonazepam",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Clonazepam",
-        "คลอนาซีแพม",
         "ริโวทริล",
         "Rivotril"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันอาการชัก รักษาโรคตื่นตระหนก (Panic Disorder) และอาการนอนสะดุ้งกระตุก"
-      ],
-      "dosage": [
-        "ครั้งละ 0.5–2 มก. วันละ 1–2 ครั้ง หรือก่อนนอน"
-      ],
-      "precautions": [
-        "ห้ามหยุดยาเองทันทีเพราะอาจเกิดอาการชักรุนแรง (Rebound Seizure)"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันอาการชัก รักษาโรคตื่นตระหนก (Panic Disorder) และอาการนอนสะดุ้งกระตุก",
+      "dosage": "ครั้งละ 0.5–2 มก. วันละ 1–2 ครั้ง หรือก่อนนอน",
+      "precautions": "ห้ามหยุดยาเองทันทีเพราะอาจเกิดอาการชักรุนแรง (Rebound Seizure)",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "zolpidem",
-      "code": "094",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Non-Benzodiazepine Hypnotic (ยานอนหลับ)",
       "thai_name": "โซลพิเดม",
       "generic_name": "Zolpidem",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Zolpidem",
-        "โซลพิเดม",
         "สติลนอกซ์",
         "Stilnox"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรคนอนไม่หลับระยะสั้น ช่วยให้หลับเร็ว ออกฤทธิ์เร็ว"
-      ],
-      "dosage": [
-        "ครั้งละ 5–10 มก. รับประทานก่อนเข้านอนทันที (และต้องมีเวลานอนอย่างน้อย 7–8 ชม.)"
-      ],
-      "precautions": [
-        "อาจเกิดพฤติกรรมละเมอทำกิจกรรมโดยไม่รู้ตัว (เช่น ละเมอกินอาหาร ละเมอขับรถ) ห้ามใช้เกิน 2–4 สัปดาห์"
-      ],
-      "missed_dose": [
-        "กินเฉพาะเมื่อพร้อมจะนอนหลับทันที"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรคนอนไม่หลับระยะสั้น ช่วยให้หลับเร็ว ออกฤทธิ์เร็ว",
+      "dosage": "ครั้งละ 5–10 มก. รับประทานก่อนเข้านอนทันที (และต้องมีเวลานอนอย่างน้อย 7–8 ชม.)",
+      "precautions": "อาจเกิดพฤติกรรมละเมอทำกิจกรรมโดยไม่รู้ตัว (เช่น ละเมอกินอาหาร ละเมอขับรถ) ห้ามใช้เกิน 2–4 สัปดาห์",
+      "missed_dose": "กินเฉพาะเมื่อพร้อมจะนอนหลับทันที"
     },
     {
       "id": "sertraline",
-      "code": "095",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "SSRI Antidepressant (ยาต้านเศร้า)",
       "thai_name": "เซอร์ทราลีน",
       "generic_name": "Sertraline",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Sertraline",
-        "เซอร์ทราลีน",
         "โซลอฟท์",
         "Zoloft"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรคซึมเศร้า โรควิตกกังวล โรคย้ำคิดย้ำทำ (OCD) และแพนิก"
-      ],
-      "dosage": [
-        "ครั้งละ 50–100 มก. วันละ 1 ครั้ง ในตอนเช้าหรือก่อนนอน"
-      ],
-      "precautions": [
-        "ยาใช้เวลา 2–4 สัปดาห์จึงจะเห็นผลเต็มที่ ห้ามหยุดยาเอง อาจมีอาการคลื่นไส้ นอนไม่หลับในช่วง 1–2 สัปดาห์แรก"
-      ],
-      "missed_dose": [
-        "กินในเวลาเดิมของวันถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรคซึมเศร้า โรควิตกกังวล โรคย้ำคิดย้ำทำ (OCD) และแพนิก",
+      "dosage": "ครั้งละ 50–100 มก. วันละ 1 ครั้ง ในตอนเช้าหรือก่อนนอน",
+      "precautions": "ยาใช้เวลา 2–4 สัปดาห์จึงจะเห็นผลเต็มที่ ห้ามหยุดยาเอง อาจมีอาการคลื่นไส้ นอนไม่หลับในช่วง 1–2 สัปดาห์แรก",
+      "missed_dose": "กินในเวลาเดิมของวันถัดไป"
     },
     {
       "id": "fluoxetine",
-      "code": "096",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "SSRI Antidepressant",
       "thai_name": "ฟลูออกซิทีน",
       "generic_name": "Fluoxetine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Fluoxetine",
-        "ฟลูออกซิทีน",
         "โปรแซก",
         "Prozac"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรคซึมเศร้า โรคตื่นตระหนก และโรคกินไม่หยุด (Bulimia)"
-      ],
-      "dosage": [
-        "ครั้งละ 20 มก. วันละ 1 ครั้ง ในตอนเช้า (ป้องกันนอนไม่หลับ)"
-      ],
-      "precautions": [
-        "ติดตามความคิดทำร้ายตัวเองในช่วงเริ่มยาในวัยรุ่น ห้ามหยุดยากะทันหัน"
-      ],
-      "missed_dose": [
-        "รับประทานในตอนเช้าถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรคซึมเศร้า โรคตื่นตระหนก และโรคกินไม่หยุด (Bulimia)",
+      "dosage": "ครั้งละ 20 มก. วันละ 1 ครั้ง ในตอนเช้า (ป้องกันนอนไม่หลับ)",
+      "precautions": "ติดตามความคิดทำร้ายตัวเองในช่วงเริ่มยาในวัยรุ่น ห้ามหยุดยากะทันหัน",
+      "missed_dose": "รับประทานในตอนเช้าถัดไป"
     },
     {
       "id": "amitriptyline",
-      "code": "097",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Tricyclic Antidepressant (TCA)",
       "thai_name": "อะมิทริปไทลีน",
       "generic_name": "Amitriptyline",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Amitriptyline",
-        "อะมิทริปไทลีน",
         "ทริปทิซอล",
         "Tryptizol"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการปวดปลายประสาท ป้องกันไมเกรน และช่วยให้นอนหลับในผู้ป่วยซึมเศร้า"
-      ],
-      "dosage": [
-        "เริ่มต้นขนาดต่ำ 10–25 มก. วันละ 1 ครั้ง ก่อนนอน"
-      ],
-      "precautions": [
-        "ผลข้างเคียง: ปากแห้ง คอแห้ง ตาพร่า ท้องผูก ปัสสาวะคั่ง และง่วงซึมตอนเช้า"
-      ],
-      "missed_dose": [
-        "ข้ามไปรับประทานในคืนถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการปวดปลายประสาท ป้องกันไมเกรน และช่วยให้นอนหลับในผู้ป่วยซึมเศร้า",
+      "dosage": "เริ่มต้นขนาดต่ำ 10–25 มก. วันละ 1 ครั้ง ก่อนนอน",
+      "precautions": "ผลข้างเคียง: ปากแห้ง คอแห้ง ตาพร่า ท้องผูก ปัสสาวะคั่ง และง่วงซึมตอนเช้า",
+      "missed_dose": "ข้ามไปรับประทานในคืนถัดไป"
     },
     {
       "id": "gabapentin",
-      "code": "098",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Anticonvulsant / Neuropathic Pain Agent",
       "thai_name": "กาบาเพนติน",
       "generic_name": "Gabapentin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Gabapentin",
-        "กาบาเพนติน",
         "นิวรอนติน",
         "Neurontin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาอาการปวดปลายประสาทจากโรคงูสวัด ปวดประสาทเบาหวาน และควบคุมอาการชัก"
-      ],
-      "dosage": [
-        "เริ่มต้น 300 มก. วันละ 1 ครั้งก่อนนอน และค่อยๆ ปรับเพิ่มตามแพทย์สั่ง"
-      ],
-      "precautions": [
-        "อาการเวียนศีรษะ เดินเซ ง่วงซึม ห้ามหยุดยาเองกะทันหัน"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาอาการปวดปลายประสาทจากโรคงูสวัด ปวดประสาทเบาหวาน และควบคุมอาการชัก",
+      "dosage": "เริ่มต้น 300 มก. วันละ 1 ครั้งก่อนนอน และค่อยๆ ปรับเพิ่มตามแพทย์สั่ง",
+      "precautions": "อาการเวียนศีรษะ เดินเซ ง่วงซึม ห้ามหยุดยาเองกะทันหัน",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "tolperisone",
-      "code": "099",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Centrally Acting Muscle Relaxant (ยาคลายกล้ามเนื้อ)",
       "thai_name": "โทลเพอริโซน",
       "generic_name": "Tolperisone",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Tolperisone",
-        "โทลเพอริโซน",
         "ไมโดคาล์ม",
         "Mydocalm"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการตึงเกร็งและปวดกล้ามเนื้อจากออฟฟิศซินโดรม ปวดคอ ปวดหลัง"
-      ],
-      "dosage": [
-        "ครั้งละ 50–150 มก. วันละ 3 ครั้ง หลังอาหารทันที"
-      ],
-      "precautions": [
-        "ทำให้ง่วงซึมน้อยกว่ายาคลายกล้ามเนื้อตัวอื่น แต่ควรระวังอาการแพ้ยา"
-      ],
-      "missed_dose": [
-        "รับประทานหลังอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการตึงเกร็งและปวดกล้ามเนื้อจากออฟฟิศซินโดรม ปวดคอ ปวดหลัง",
+      "dosage": "ครั้งละ 50–150 มก. วันละ 3 ครั้ง หลังอาหารทันที",
+      "precautions": "ทำให้ง่วงซึมน้อยกว่ายาคลายกล้ามเนื้อตัวอื่น แต่ควรระวังอาการแพ้ยา",
+      "missed_dose": "รับประทานหลังอาหารมื้อถัดไป"
     },
     {
       "id": "orphenadrine-paracetamol",
-      "code": "100",
-      "type": "drug",
       "category_id": "group-07",
-      "drug_class": "Muscle Relaxant Combination",
       "thai_name": "ออร์เฟนาดรีน ผสม พาราเซตามอล",
       "generic_name": "Orphenadrine + Paracetamol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Orphenadrine + Paracetamol",
-        "ออร์เฟนาดรีน ผสม พาราเซตามอล",
         "นอร์จีสิก",
         "Norgesic",
         "ออร์เฟนพารา"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการปวดเมื่อยกล้ามเนื้อ ตึงคอ ปวดหลัง เคล็ดขัดยอกที่มีการหดเกร็ง"
-      ],
-      "dosage": [
-        "ครั้งละ 1–2 เม็ด วันละ 3 ครั้ง หลังอาหาร"
-      ],
-      "precautions": [
-        "มีพาราเซตามอลผสมอยู่ (450 มก./เม็ด) ห้ามกินร่วมกับยาพาราเซตามอลเดี่ยว อาจทำให้ปากแห้ง ใจสั่น ตาพร่า"
-      ],
-      "missed_dose": [
-        "กินเมื่อมีอาการปวดกล้ามเนื้อ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการปวดเมื่อยกล้ามเนื้อ ตึงคอ ปวดหลัง เคล็ดขัดยอกที่มีการหดเกร็ง",
+      "dosage": "ครั้งละ 1–2 เม็ด วันละ 3 ครั้ง หลังอาหาร",
+      "precautions": "มีพาราเซตามอลผสมอยู่ (450 มก./เม็ด) ห้ามกินร่วมกับยาพาราเซตามอลเดี่ยว อาจทำให้ปากแห้ง ใจสั่น ตาพร่า",
+      "missed_dose": "กินเมื่อมีอาการปวดกล้ามเนื้อ"
     },
     {
       "id": "levonorgestrel-emergency-contraceptive",
-      "code": "101",
-      "type": "drug",
       "category_id": "group-08",
-      "drug_class": "Emergency Contraceptive Pill (ECP)",
       "thai_name": "ลีโวนอร์เจสเตรล ยาคุมฉุกเฉิน",
       "generic_name": "Levonorgestrel Emergency Contraceptive",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Levonorgestrel Emergency Contraceptive",
-        "ลีโวนอร์เจสเตรล ยาคุมฉุกเฉิน",
         "โพสตินอร์",
         "Postinor",
         "มาดอนน่า",
         "Madonna",
         "ยาคุมฉุกเฉิน"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันการตั้งครรภ์หลังมีเพศสัมพันธ์ที่ไม่ได้ป้องกันหรือการคุมกำเนิดผิดพลาด ใช้เฉพาะกรณีฉุกเฉินเท่านั้น ไม่ใช่ยาทำแท้ง"
-      ],
-      "dosage": [
-        "สูตร 1 เม็ด (1.5 มก.): กิน 1 เม็ดทันที หรือสูตร 2 เม็ด (0.75 มก.): เม็ดแรกทันที และเม็ดที่ 2 ห่างกัน 12 ชม. (ควรกินภายใน 72 ชั่วโมง ยิ่งเร็วยิ่งมีประสิทธิภาพ)"
-      ],
-      "precautions": [
-        "หากอาเจียนภายใน 2 ชั่วโมงหลังกินยา ต้องกินซ้ำทันที ประจำเดือนอาจมาคลาดเคลื่อน ห้ามใช้เป็นยาคุมประจำ"
-      ],
-      "missed_dose": [
-        "ต้องรีบกินทันทีที่นึกได้ภายใน 72 ชม. หลังมีเพศสัมพันธ์"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันการตั้งครรภ์หลังมีเพศสัมพันธ์ที่ไม่ได้ป้องกันหรือการคุมกำเนิดผิดพลาด ใช้เฉพาะกรณีฉุกเฉินเท่านั้น ไม่ใช่ยาทำแท้ง",
+      "dosage": "สูตร 1 เม็ด (1.5 มก.): กิน 1 เม็ดทันที หรือสูตร 2 เม็ด (0.75 มก.): เม็ดแรกทันที และเม็ดที่ 2 ห่างกัน 12 ชม. (ควรกินภายใน 72 ชั่วโมง ยิ่งเร็วยิ่งมีประสิทธิภาพ)",
+      "precautions": "หากอาเจียนภายใน 2 ชั่วโมงหลังกินยา ต้องกินซ้ำทันที ประจำเดือนอาจมาคลาดเคลื่อน ห้ามใช้เป็นยาคุมประจำ",
+      "missed_dose": "ต้องรีบกินทันทีที่นึกได้ภายใน 72 ชม. หลังมีเพศสัมพันธ์"
     },
     {
       "id": "ethinylestradiol-drospirenone",
-      "code": "102",
-      "type": "drug",
       "category_id": "group-08",
-      "drug_class": "Combined Oral Contraceptive (COC)",
       "thai_name": "ยาเม็ดคุมกำเนิดรายเดือน สูตรไม่อ้วน ไม่บวมน้ำ",
       "generic_name": "Ethinylestradiol + Drospirenone",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Ethinylestradiol + Drospirenone",
-        "ยาเม็ดคุมกำเนิดรายเดือน สูตรไม่อ้วน ไม่บวมน้ำ",
         "ยาสมิน",
         "Yasmin",
         "จัสติมา",
@@ -4353,43 +1652,17 @@
         "ยาซ",
         "Yaz"
       ],
-      "indications": [
-        "ยาคุมกำเนิดชนิดฮอร์โมนรวม ป้องกันการตั้งครรภ์ ช่วยลดอาการบวมน้ำก่อนมีประจำเดือน และช่วยลดสิวฮอร์โมน"
-      ],
-      "dosage": [
-        "รับประทานวันละ 1 เม็ด เวลาเดิมทุกวันสม่ำเสมอ แผงละ 21 หรือ 28 เม็ด"
-      ],
-      "precautions": [
-        "ห้ามใช้ในผู้สูบบุหรี่อายุเกิน 35 ปี หรือมีประวัติลิ่มเลือดอุดตันในหลอดเลือดดำ"
-      ],
-      "missed_dose": [
-        "เมื่อลืมยา 1 เม็ด: ให้กินเม็ดที่ลืมทันทีที่นึกได้ และกินเม็ดของวันนั้นตามเวลาปกติ (อาจกินพร้อมกัน 2 เม็ด)"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาคุมกำเนิดชนิดฮอร์โมนรวม ป้องกันการตั้งครรภ์ ช่วยลดอาการบวมน้ำก่อนมีประจำเดือน และช่วยลดสิวฮอร์โมน",
+      "dosage": "รับประทานวันละ 1 เม็ด เวลาเดิมทุกวันสม่ำเสมอ แผงละ 21 หรือ 28 เม็ด",
+      "precautions": "ห้ามใช้ในผู้สูบบุหรี่อายุเกิน 35 ปี หรือมีประวัติลิ่มเลือดอุดตันในหลอดเลือดดำ",
+      "missed_dose": "เมื่อลืมยา 1 เม็ด: ให้กินเม็ดที่ลืมทันทีที่นึกได้ และกินเม็ดของวันนั้นตามเวลาปกติ (อาจกินพร้อมกัน 2 เม็ด)"
     },
     {
       "id": "cyproterone-acetate-ethinylestradiol",
-      "code": "103",
-      "type": "drug",
       "category_id": "group-08",
-      "drug_class": "Oral Contraceptive & Antiandrogen",
       "thai_name": "ไซโปรเทอโรน ผสม เอทินิลเอสตราไดออล",
       "generic_name": "Cyproterone Acetate + Ethinylestradiol",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Cyproterone Acetate + Ethinylestradiol",
-        "ไซโปรเทอโรน ผสม เอทินิลเอสตราไดออล",
         "ไดแอน-35",
         "Diane-35",
         "พรีม",
@@ -4397,43 +1670,17 @@
         "แดฟเน่",
         "Daphne"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "คุมกำเนิดและรักษาภาวะแอนโดรเจนสูงในเพศหญิง เช่น สิวรุนแรง หน้ามันมาก ขนดกผิดปกติ และภาวะถุงน้ำรังไข่หลายใบ (PCOS)"
-      ],
-      "dosage": [
-        "กินวันละ 1 เม็ด เวลาเดิมทุกวัน ติดต่อกัน 21 วัน เว้น 7 วันแล้วเริ่มแผงใหม่"
-      ],
-      "precautions": [
-        "เสี่ยงต่อการเกิดลิ่มเลือดอุดตันมากกว่าฮอร์โมนรุ่นใหม่ ห้ามใช้ในผู้มีประวัติโรคหลอดเลือด"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ใน 12 ชม. หากเกิน 12 ชม. ประสิทธิภาพการคุมกำเนิดอาจลดลง ให้ใช้ถุงยางอนามัยร่วมด้วย 7 วัน"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "คุมกำเนิดและรักษาภาวะแอนโดรเจนสูงในเพศหญิง เช่น สิวรุนแรง หน้ามันมาก ขนดกผิดปกติ และภาวะถุงน้ำรังไข่หลายใบ (PCOS)",
+      "dosage": "กินวันละ 1 เม็ด เวลาเดิมทุกวัน ติดต่อกัน 21 วัน เว้น 7 วันแล้วเริ่มแผงใหม่",
+      "precautions": "เสี่ยงต่อการเกิดลิ่มเลือดอุดตันมากกว่าฮอร์โมนรุ่นใหม่ ห้ามใช้ในผู้มีประวัติโรคหลอดเลือด",
+      "missed_dose": "กินทันทีที่นึกได้ใน 12 ชม. หากเกิน 12 ชม. ประสิทธิภาพการคุมกำเนิดอาจลดลง ให้ใช้ถุงยางอนามัยร่วมด้วย 7 วัน"
     },
     {
       "id": "norethisterone",
-      "code": "104",
-      "type": "drug",
       "category_id": "group-08",
-      "drug_class": "Progestogen",
       "thai_name": "นอร์เอทิสเตอโรน / ยาเลื่อนประจำเดือน",
       "generic_name": "Norethisterone",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Norethisterone",
         "นอร์เอทิสเตอโรน",
         "ยาเลื่อนประจำเดือน",
         "พรีโมลูท เอ็น",
@@ -4441,43 +1688,18 @@
         "สเตอโรน",
         "Steron"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ใช้เลื่อนรอบประจำเดือนออกไปชั่วคราว รักษาอาการเลือดออกผิดปกติจากโพรงมดลูก และเยื่อบุโพรงมดลูกเจริญผิดที่"
-      ],
-      "dosage": [
-        "เลื่อนประจำเดือน: ครั้งละ 1 เม็ด (5 มก.) วันละ 2–3 ครั้ง เริ่มกินก่อนวันที่คาดว่าประจำเดือนจะมาอย่างน้อย 3 วัน และกินต่อเนื่องจนถึงวันที่ต้องการให้ประจำเดือนมา (ไม่ควรเกิน 14 วัน)"
-      ],
-      "precautions": [
-        "ไม่ใช่ยาคุมกำเนิดและไม่ใช่ยาทำแท้ง ประจำเดือนจะมาหลังหยุดยาประมาณ 2–3 วัน ห้ามใช้ในหญิงตั้งครรภ์"
-      ],
-      "missed_dose": [
-        "กินทันทีที่นึกได้ แต่ห้ามเพิ่มขนาดยาเป็นสองเท่า"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ใช้เลื่อนรอบประจำเดือนออกไปชั่วคราว รักษาอาการเลือดออกผิดปกติจากโพรงมดลูก และเยื่อบุโพรงมดลูกเจริญผิดที่",
+      "dosage": "เลื่อนประจำเดือน: ครั้งละ 1 เม็ด (5 มก.) วันละ 2–3 ครั้ง เริ่มกินก่อนวันที่คาดว่าประจำเดือนจะมาอย่างน้อย 3 วัน และกินต่อเนื่องจนถึงวันที่ต้องการให้ประจำเดือนมา (ไม่ควรเกิน 14 วัน)",
+      "precautions": "ไม่ใช่ยาคุมกำเนิดและไม่ใช่ยาทำแท้ง ประจำเดือนจะมาหลังหยุดยาประมาณ 2–3 วัน ห้ามใช้ในหญิงตั้งครรภ์",
+      "missed_dose": "กินทันทีที่นึกได้ แต่ห้ามเพิ่มขนาดยาเป็นสองเท่า"
     },
     {
       "id": "medroxyprogesterone-acetate",
-      "code": "105",
-      "type": "drug",
       "category_id": "group-08",
-      "drug_class": "Progestin Contraceptive Injection",
       "thai_name": "DMPA / ยาฉีดคุมกำเนิด",
       "generic_name": "Medroxyprogesterone Acetate",
       "route": "injection",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Medroxyprogesterone Acetate",
         "ยาฉีดคุมกำเนิด",
         "เดโป-โปรเวร่า",
         "Depo-Provera",
@@ -4486,166 +1708,67 @@
       "exact_keywords": [
         "DMPA"
       ],
-      "indications": [
-        "ยาฉีดคุมกำเนิดชนิดฮอร์โมนเดี่ยว ป้องกันการตั้งครรภ์ได้นาน 3 เดือนต่อการฉีด 1 เข็ม ปลอดภัยสำหรับสตรีให้นมบุตร"
-      ],
-      "dosage": [
-        "ฉีดเข้ากล้ามเนื้อ 150 มก. ทุกๆ 12–13 สัปดาห์ (3 เดือน)"
-      ],
-      "precautions": [
-        "ทำให้ไม่มีประจำเดือน หรือมีเลือดออกกะปริดกะปรอย น้ำหนักตัวอาจเพิ่มขึ้น การใช้ระยะยาวอาจลดความหนาแน่นมวลกระดูก"
-      ],
-      "missed_dose": [
-        "เมื่อลืมฉีดยาตรงนัด: หากเกินกำหนดเกิน 2 สัปดาห์ ต้องตรวจการตั้งครรภ์ก่อนฉีดเข็มถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาฉีดคุมกำเนิดชนิดฮอร์โมนเดี่ยว ป้องกันการตั้งครรภ์ได้นาน 3 เดือนต่อการฉีด 1 เข็ม ปลอดภัยสำหรับสตรีให้นมบุตร",
+      "dosage": "ฉีดเข้ากล้ามเนื้อ 150 มก. ทุกๆ 12–13 สัปดาห์ (3 เดือน)",
+      "precautions": "ทำให้ไม่มีประจำเดือน หรือมีเลือดออกกะปริดกะปรอย น้ำหนักตัวอาจเพิ่มขึ้น การใช้ระยะยาวอาจลดความหนาแน่นมวลกระดูก",
+      "missed_dose": "เมื่อลืมฉีดยาตรงนัด: หากเกินกำหนดเกิน 2 สัปดาห์ ต้องตรวจการตั้งครรภ์ก่อนฉีดเข็มถัดไป"
     },
     {
       "id": "tranexamic-acid",
-      "code": "106",
-      "type": "drug",
       "category_id": "group-08",
-      "drug_class": "Antifibrinolytic (ยาห้ามเลือด)",
       "thai_name": "กรดทราเนกซามิก",
       "generic_name": "Tranexamic Acid",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Tranexamic Acid",
-        "กรดทราเนกซามิก",
         "ทรานซามิน",
         "Transamin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาห้ามเลือด ใช้บรรเทาภาวะเลือดประจำเดือนออกมากผิดปกติ (Menorrhagia) และเลือดออกจากแผลผ่าตัด"
-      ],
-      "dosage": [
-        "ครั้งละ 500–1,000 มก. วันละ 3 ครั้ง เฉพาะช่วงที่มีเลือดประจำเดือนออกมาก (ไม่เกิน 4 วัน)"
-      ],
-      "precautions": [
-        "ห้ามซื้อมากินเพื่อหวังผลผิวขาวเด็ดขาด เพราะเสี่ยงต่อลิ่มเลือดอุดตันในปอดและสมองจนถึงแก่ชีวิต ห้ามใช้ในผู้มีประวัติลิ่มเลือดอุดตัน"
-      ],
-      "missed_dose": [
-        "กินมื้อถัดไปตามปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาห้ามเลือด ใช้บรรเทาภาวะเลือดประจำเดือนออกมากผิดปกติ (Menorrhagia) และเลือดออกจากแผลผ่าตัด",
+      "dosage": "ครั้งละ 500–1,000 มก. วันละ 3 ครั้ง เฉพาะช่วงที่มีเลือดประจำเดือนออกมาก (ไม่เกิน 4 วัน)",
+      "precautions": "ห้ามซื้อมากินเพื่อหวังผลผิวขาวเด็ดขาด เพราะเสี่ยงต่อลิ่มเลือดอุดตันในปอดและสมองจนถึงแก่ชีวิต ห้ามใช้ในผู้มีประวัติลิ่มเลือดอุดตัน",
+      "missed_dose": "กินมื้อถัดไปตามปกติ"
     },
     {
       "id": "benzoyl-peroxide",
-      "code": "107",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Topical Anti-acne Agent",
       "thai_name": "เบนโซอิลเปอร์ออกไซด์",
       "generic_name": "Benzoyl Peroxide",
       "route": "topical",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Benzoyl Peroxide",
-        "เบนโซอิลเปอร์ออกไซด์",
         "เบนแซค",
         "Benzac AC",
         "ยาละลายหัวสิว"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ฆ่าเชื้อแบคทีเรีย C. acnes ลดการอุดตันของรูขุมขน และสลายสิวอุดตัน สิวอักเสบ"
-      ],
-      "dosage": [
-        "ความเข้มข้น 2.5% หรือ 5% ทาทั่วใบหน้าหรือบริเวณที่เป็นสิวก่อนล้างหน้า ทิ้งไว้ 5–15 นาที แล้วล้างออกด้วยน้ำสะอาด วันละ 1–2 ครั้ง"
-      ],
-      "precautions": [
-        "ระวังการระคายเคือง แสบ แดง ลอก (เริ่มจากความเข้มข้นต่ำและทิ้งเวลาสั้นๆ ก่อน) ระวังเปื้อนเสื้อผ้าเพราะจะทำให้ผ้าฟอกขาว"
-      ],
-      "missed_dose": [
-        "ทาในรอบถัดไปตามปกติ"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ฆ่าเชื้อแบคทีเรีย C. acnes ลดการอุดตันของรูขุมขน และสลายสิวอุดตัน สิวอักเสบ",
+      "dosage": "ความเข้มข้น 2.5% หรือ 5% ทาทั่วใบหน้าหรือบริเวณที่เป็นสิวก่อนล้างหน้า ทิ้งไว้ 5–15 นาที แล้วล้างออกด้วยน้ำสะอาด วันละ 1–2 ครั้ง",
+      "precautions": "ระวังการระคายเคือง แสบ แดง ลอก (เริ่มจากความเข้มข้นต่ำและทิ้งเวลาสั้นๆ ก่อน) ระวังเปื้อนเสื้อผ้าเพราะจะทำให้ผ้าฟอกขาว",
+      "missed_dose": "ทาในรอบถัดไปตามปกติ"
     },
     {
       "id": "clindamycin-topical",
-      "code": "108",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Topical Antibiotic",
       "thai_name": "คลินดามัยซิน ชนิดทาภายนอก",
       "generic_name": "Clindamycin Topical",
       "route": "topical",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Clindamycin Topical",
-        "คลินดามัยซิน ชนิดทาภายนอก",
         "คลินด้า-เอ็ม",
         "Clinda-M",
         "ดาลาซิน ที",
         "Dalacin T"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาปฏิชีวนะชนิดทาภายนอกสำหรับแต้มหัวสิวอักเสบ สิวมีหนอง ยับยั้งการเจริญเติบโตของเชื้อสิว"
-      ],
-      "dosage": [
-        "แต้มเฉพาะบริเวณหัวสิวอักเสบ วันละ 2 ครั้ง เช้า-เย็น หลังล้างหน้า"
-      ],
-      "precautions": [
-        "ไม่ควรทาทั่วหน้าเพื่อป้องกันเชื้อดื้อยา ควรใช้ควบคู่กับ Benzoyl Peroxide เพื่อลดโอกาสการดื้อยา"
-      ],
-      "missed_dose": [
-        "แต้มเมื่อนึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาปฏิชีวนะชนิดทาภายนอกสำหรับแต้มหัวสิวอักเสบ สิวมีหนอง ยับยั้งการเจริญเติบโตของเชื้อสิว",
+      "dosage": "แต้มเฉพาะบริเวณหัวสิวอักเสบ วันละ 2 ครั้ง เช้า-เย็น หลังล้างหน้า",
+      "precautions": "ไม่ควรทาทั่วหน้าเพื่อป้องกันเชื้อดื้อยา ควรใช้ควบคู่กับ Benzoyl Peroxide เพื่อลดโอกาสการดื้อยา",
+      "missed_dose": "แต้มเมื่อนึกได้"
     },
     {
       "id": "tretinoin-retinoic-acid",
-      "code": "109",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Topical Retinoid",
       "thai_name": "เตรทติโนอิน / กรดวิตามินเอ",
       "generic_name": "Tretinoin / Retinoic Acid",
       "route": "topical",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
         "Tretinoin",
         "Retinoic Acid",
@@ -4656,253 +1779,104 @@
         "แอคเนติน-เอ",
         "Acnetin-A"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ผลัดเซลล์ผิว ลดการอุดตันของสิวเสี้ยนและสิวอุดตัน ชะลอริ้วรอย"
-      ],
-      "dosage": [
-        "ทาบางๆ ทั่วใบหน้า เฉพาะเวลาก่อนนอนเท่านั้น (ขนาดเท่าเม็ดถั่วเขียว)"
-      ],
-      "precautions": [
-        "ห้ามใช้ในสตรีมีครรภ์เด็ดขาด (ทำให้ทารกพิการ) ผิวจะไวต่อแดดมาก ต้องทาครีมกันแดดทุกเช้า ในช่วงแรกอาจมีสิวเห่อลอกแดง"
-      ],
-      "missed_dose": [
-        "ทาในคืนถัดไป ห้ามทาตอนเช้า"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ผลัดเซลล์ผิว ลดการอุดตันของสิวเสี้ยนและสิวอุดตัน ชะลอริ้วรอย",
+      "dosage": "ทาบางๆ ทั่วใบหน้า เฉพาะเวลาก่อนนอนเท่านั้น (ขนาดเท่าเม็ดถั่วเขียว)",
+      "precautions": "ห้ามใช้ในสตรีมีครรภ์เด็ดขาด (ทำให้ทารกพิการ) ผิวจะไวต่อแดดมาก ต้องทาครีมกันแดดทุกเช้า ในช่วงแรกอาจมีสิวเห่อลอกแดง",
+      "missed_dose": "ทาในคืนถัดไป ห้ามทาตอนเช้า"
     },
     {
       "id": "hydrocortisone-1-cream",
-      "code": "110",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Low-Potency Topical Corticosteroid",
       "thai_name": "ไฮโดรคอร์ติโซน ครีม",
       "generic_name": "Hydrocortisone 1% Cream",
       "route": "topical",
       "safety_tag": "household",
-      "household_remedy": true,
       "keywords": [
-        "Hydrocortisone 1% Cream",
-        "ไฮโดรคอร์ติโซน ครีม",
         "ครีมสเตียรอยด์ชนิดอ่อน",
         "ยาทาแก้แพ้ ผื่นคัน"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาสามัญประจำบ้าน บรรเทาอาการคัน อักเสบ แดง จากผื่นแพ้สัมผัส แมลงสัตว์กัดต่อย ผิวหนังอักเสบ"
-      ],
-      "dosage": [
-        "ทาบางๆ บริเวณที่มีอาการ วันละ 1–2 ครั้ง ไม่ควรใช้ติดต่อกันเกิน 7 วัน"
-      ],
-      "precautions": [
-        "ปลอดภัยสำหรับผิวหน้าและรอยพับ แต่ห้ามทาบนแผลติดเชื้อ แผลสด หรือแผลอีสุกอีใส"
-      ],
-      "missed_dose": [
-        "ทาเมื่อนึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาสามัญประจำบ้าน บรรเทาอาการคัน อักเสบ แดง จากผื่นแพ้สัมผัส แมลงสัตว์กัดต่อย ผิวหนังอักเสบ",
+      "dosage": "ทาบางๆ บริเวณที่มีอาการ วันละ 1–2 ครั้ง ไม่ควรใช้ติดต่อกันเกิน 7 วัน",
+      "precautions": "ปลอดภัยสำหรับผิวหน้าและรอยพับ แต่ห้ามทาบนแผลติดเชื้อ แผลสด หรือแผลอีสุกอีใส",
+      "missed_dose": "ทาเมื่อนึกได้"
     },
     {
       "id": "triamcinolone-acetonide-oral-paste",
-      "code": "111",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Topical Corticosteroid for Oral Cavity",
       "thai_name": "ไตรแอมซิโนโลน ยาป้ายปาก",
       "generic_name": "Triamcinolone Acetonide Oral Paste",
       "route": "topical",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Triamcinolone Acetonide Oral Paste",
-        "ไตรแอมซิโนโลน ยาป้ายปาก",
         "คานาโลน",
         "Kanalone",
         "ไตรโนโลน",
         "Trinolone Oral Paste",
         "ยาป้ายแผลร้อนใน"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการอักเสบและปวดของแผลร้อนในในช่องปาก (Aphthous Ulcer)"
-      ],
-      "dosage": [
-        "ป้ายยาบางๆ บริเวณแผลร้อนใน วันละ 2–3 ครั้ง หลังอาหารและก่อนนอน (แตะยาแล้วป้าย ไม่ต้องถูวน)"
-      ],
-      "precautions": [
-        "ห้ามใช้กับแผลที่เกิดจากเชื้อไวรัสเริมในปาก หรือเชื้อราในปาก"
-      ],
-      "missed_dose": [
-        "ป้ายยาหลังมื้ออาหารถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการอักเสบและปวดของแผลร้อนในในช่องปาก (Aphthous Ulcer)",
+      "dosage": "ป้ายยาบางๆ บริเวณแผลร้อนใน วันละ 2–3 ครั้ง หลังอาหารและก่อนนอน (แตะยาแล้วป้าย ไม่ต้องถูวน)",
+      "precautions": "ห้ามใช้กับแผลที่เกิดจากเชื้อไวรัสเริมในปาก หรือเชื้อราในปาก",
+      "missed_dose": "ป้ายยาหลังมื้ออาหารถัดไป"
     },
     {
       "id": "betamethasone-valerate",
-      "code": "112",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Medium-to-High Potency Topical Corticosteroid",
       "thai_name": "บีทาเมทาโซน วาเลอเรต",
       "generic_name": "Betamethasone Valerate",
       "route": "topical",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Betamethasone Valerate",
-        "บีทาเมทาโซน วาเลอเรต",
         "เบทโนเวท",
         "Betnovate"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการอักเสบและคันของโรคสะเก็ดเงิน ผื่นผิวหนังอักเสบเรื้อรังที่ดื้อต่อยาทาชนิดอ่อน"
-      ],
-      "dosage": [
-        "ทาบางๆ บริเวณรอยโรค วันละ 1–2 ครั้ง"
-      ],
-      "precautions": [
-        "ห้ามทาบริเวณใบหน้า รอยพับ หรือผิวเด็กทารก การใช้ต่อเนื่องนานเกิน 2 สัปดาห์จะทำให้ผิวบาง แตก ลาย และเส้นเลือดฝอยพอง"
-      ],
-      "missed_dose": [
-        "ทาในรอบถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการอักเสบและคันของโรคสะเก็ดเงิน ผื่นผิวหนังอักเสบเรื้อรังที่ดื้อต่อยาทาชนิดอ่อน",
+      "dosage": "ทาบางๆ บริเวณรอยโรค วันละ 1–2 ครั้ง",
+      "precautions": "ห้ามทาบริเวณใบหน้า รอยพับ หรือผิวเด็กทารก การใช้ต่อเนื่องนานเกิน 2 สัปดาห์จะทำให้ผิวบาง แตก ลาย และเส้นเลือดฝอยพอง",
+      "missed_dose": "ทาในรอบถัดไป"
     },
     {
       "id": "silver-sulfadiazine",
-      "code": "113",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Topical Antibacterial",
       "thai_name": "ซิลเวอร์ ซัลฟาไดอะซีน",
       "generic_name": "Silver Sulfadiazine",
       "route": "topical",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Silver Sulfadiazine",
-        "ซิลเวอร์ ซัลฟาไดอะซีน",
         "ซิลเวอร์เดิร์ม",
         "Silverderm",
         "ครีมทาแผลไฟไหม้"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันและรักษาการติดเชื้อแบคทีเรียที่บาดแผลไฟไหม้ น้ำร้อนลวก แผลกดทับ แผลถลอกขนาดใหญ่"
-      ],
-      "dosage": [
-        "ทาหนาประมาณ 1–2 มม. วันละ 1–2 ครั้ง โดยทำความสะอาดแผลเก่าก่อนทาใหม่"
-      ],
-      "precautions": [
-        "ห้ามใช้ในผู้ที่แพ้ยากลุ่มซัลฟา ทารกแรกเกิด และหญิงใกล้คลอด"
-      ],
-      "missed_dose": [
-        "ทำความสะอาดแผลและทาใหม่ทันที"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันและรักษาการติดเชื้อแบคทีเรียที่บาดแผลไฟไหม้ น้ำร้อนลวก แผลกดทับ แผลถลอกขนาดใหญ่",
+      "dosage": "ทาหนาประมาณ 1–2 มม. วันละ 1–2 ครั้ง โดยทำความสะอาดแผลเก่าก่อนทาใหม่",
+      "precautions": "ห้ามใช้ในผู้ที่แพ้ยากลุ่มซัลฟา ทารกแรกเกิด และหญิงใกล้คลอด",
+      "missed_dose": "ทำความสะอาดแผลและทาใหม่ทันที"
     },
     {
       "id": "fusidic-acid",
-      "code": "114",
-      "type": "drug",
       "category_id": "group-09",
-      "drug_class": "Topical Antibiotic",
       "thai_name": "กรดฟูซิดิก",
       "generic_name": "Fusidic Acid",
       "route": "topical",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Fusidic Acid",
-        "กรดฟูซิดิก",
         "ฟูซิดิน",
         "Fucidin"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ยาปฏิชีวนะชนิดครีม/ขี้ผึ้ง รักษาการติดเชื้อแบคทีเรียที่ผิวหนัง เช่น แผลพุพอง ฝี ตุ่มหนอง รูขุมขนอักเสบ"
-      ],
-      "dosage": [
-        "ทาบริเวณแผลวันละ 2–3 ครั้ง ติดต่อกัน 7 วัน"
-      ],
-      "precautions": [
-        "ไม่ควรใช้ต่อเนื่องนานเกินกำหนดเพื่อป้องกันเชื้อดื้อยา"
-      ],
-      "missed_dose": [
-        "ทาเมื่อนึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ยาปฏิชีวนะชนิดครีม/ขี้ผึ้ง รักษาการติดเชื้อแบคทีเรียที่ผิวหนัง เช่น แผลพุพอง ฝี ตุ่มหนอง รูขุมขนอักเสบ",
+      "dosage": "ทาบริเวณแผลวันละ 2–3 ครั้ง ติดต่อกัน 7 วัน",
+      "precautions": "ไม่ควรใช้ต่อเนื่องนานเกินกำหนดเพื่อป้องกันเชื้อดื้อยา",
+      "missed_dose": "ทาเมื่อนึกได้"
     },
     {
       "id": "artificial-tears-cmc",
-      "code": "115",
-      "type": "drug",
       "category_id": "group-10",
-      "drug_class": "Ophthalmic Lubricant (สารหล่อลื่นดวงตา)",
       "thai_name": "น้ำตาเทียมคาร์บอกซีเมทิลเซลลูโลส",
       "generic_name": "Artificial Tears / CMC",
       "route": "ophthalmic",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
         "Artificial Tears",
-        "น้ำตาเทียมคาร์บอกซีเมทิลเซลลูโลส",
         "เซลลูเฟรช",
         "Cellufresh",
         "ออฟเทียร์",
@@ -4913,424 +1887,163 @@
       "exact_keywords": [
         "CMC"
       ],
-      "indications": [
-        "บรรเทาอาการระคายเคืองตา ตาแห้ง แสบตา จากการใช้สายตาจ้องจอนาน โดนลม หรือใส่คอนแทกต์เลนส์"
-      ],
-      "dosage": [
-        "หยอดข้างละ 1–2 หยด เมื่อรู้สึกตาแห้งหรือวันละ 3–4 ครั้ง"
-      ],
-      "precautions": [
-        "ชนิดขวดเปิดแล้วใช้ได้ 1 เดือน / ชนิดหลอดรายวันไม่มีสารกันเสีย ต้องทิ้งภายใน 12–24 ชั่วโมงหลังเปิดใช้ ห้ามให้ปลายหลอดสัมผัสโดนดวงตา"
-      ],
-      "missed_dose": [
-        "หยอดเมื่อรู้สึกเคืองตา"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการระคายเคืองตา ตาแห้ง แสบตา จากการใช้สายตาจ้องจอนาน โดนลม หรือใส่คอนแทกต์เลนส์",
+      "dosage": "หยอดข้างละ 1–2 หยด เมื่อรู้สึกตาแห้งหรือวันละ 3–4 ครั้ง",
+      "precautions": "ชนิดขวดเปิดแล้วใช้ได้ 1 เดือน / ชนิดหลอดรายวันไม่มีสารกันเสีย ต้องทิ้งภายใน 12–24 ชั่วโมงหลังเปิดใช้ ห้ามให้ปลายหลอดสัมผัสโดนดวงตา",
+      "missed_dose": "หยอดเมื่อรู้สึกเคืองตา"
     },
     {
       "id": "sodium-hyaluronate-eye-drops",
-      "code": "116",
-      "type": "drug",
       "category_id": "group-10",
-      "drug_class": "Advanced Ophthalmic Lubricant",
       "thai_name": "โซเดียมไฮยาลูโรเนต หยอดตา",
       "generic_name": "Sodium Hyaluronate Eye Drops",
       "route": "ophthalmic",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Sodium Hyaluronate Eye Drops",
-        "โซเดียมไฮยาลูโรเนต หยอดตา",
         "ไฮอะลิด",
         "Hialid",
         "วิสเมด",
         "Vismed"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "น้ำตาเทียมสูตรกักเก็บความชุ่มชื้นสูง สมานแผลที่ผิวกระจกตาจากตาแห้งรุนแรง หรือหลังทำเลสิก"
-      ],
-      "dosage": [
-        "หยอดตาข้างละ 1 หยด วันละ 4–6 ครั้ง"
-      ],
-      "precautions": [
-        "หากต้องใช้ร่วมกับยาหยอดตาชนิดอื่น ให้เว้นระยะห่างอย่างน้อย 5–10 นาที"
-      ],
-      "missed_dose": [
-        "หยอดทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "น้ำตาเทียมสูตรกักเก็บความชุ่มชื้นสูง สมานแผลที่ผิวกระจกตาจากตาแห้งรุนแรง หรือหลังทำเลสิก",
+      "dosage": "หยอดตาข้างละ 1 หยด วันละ 4–6 ครั้ง",
+      "precautions": "หากต้องใช้ร่วมกับยาหยอดตาชนิดอื่น ให้เว้นระยะห่างอย่างน้อย 5–10 นาที",
+      "missed_dose": "หยอดทันทีที่นึกได้"
     },
     {
       "id": "tobramycin-eye-drops",
-      "code": "117",
-      "type": "drug",
       "category_id": "group-10",
-      "drug_class": "Ophthalmic Antibiotic",
       "thai_name": "โทบรามัยซิน ยาหยอดตา",
       "generic_name": "Tobramycin Eye Drops",
       "route": "ophthalmic",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Tobramycin Eye Drops",
-        "โทบรามัยซิน ยาหยอดตา",
         "โทเบรกซ์",
         "Tobrex"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาโรคตาแดง ตาอักเสบจากการติดเชื้อแบคทีเรีย มีขี้ตาข้นเหนียว เปลือกตาบวมอักเสบ"
-      ],
-      "dosage": [
-        "หยอดข้างที่เป็น 1–2 หยด ทุก 4 ชั่วโมง ติดต่อกัน 5–7 วัน"
-      ],
-      "precautions": [
-        "ถอดคอนแทกต์เลนส์ออกก่อนหยอดตา และไม่ควรใส่เลนส์ขณะตามีการติดเชื้อ ยาเปิดใช้แล้วเก็บได้ไม่เกิน 30 วัน"
-      ],
-      "missed_dose": [
-        "หยอดทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาโรคตาแดง ตาอักเสบจากการติดเชื้อแบคทีเรีย มีขี้ตาข้นเหนียว เปลือกตาบวมอักเสบ",
+      "dosage": "หยอดข้างที่เป็น 1–2 หยด ทุก 4 ชั่วโมง ติดต่อกัน 5–7 วัน",
+      "precautions": "ถอดคอนแทกต์เลนส์ออกก่อนหยอดตา และไม่ควรใส่เลนส์ขณะตามีการติดเชื้อ ยาเปิดใช้แล้วเก็บได้ไม่เกิน 30 วัน",
+      "missed_dose": "หยอดทันทีที่นึกได้"
     },
     {
       "id": "ofloxacin-otic-solution",
-      "code": "118",
-      "type": "drug",
       "category_id": "group-10",
-      "drug_class": "Otic Antibacterial",
       "thai_name": "ออฟล็อกซาซิน ยาหยอดหู",
       "generic_name": "Ofloxacin Otic Solution",
       "route": "otic",
       "safety_tag": "external",
-      "household_remedy": false,
       "keywords": [
-        "Ofloxacin Otic Solution",
-        "ออฟล็อกซาซิน ยาหยอดหู",
         "ทาริฟลอก",
         "Tarivid Otic"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "รักษาการติดเชื้อแบคทีเรียในช่องหูชั้นนอก (หูน้ำหนวก หูอักเสบ) และหูชั้นกลางที่มีแก้วหูทะลุ"
-      ],
-      "dosage": [
-        "หยอดครั้งละ 6–10 หยด วันละ 2 ครั้ง เอียงศีรษะค้างไว้ 5 นาที"
-      ],
-      "precautions": [
-        "กำขวดไว้ในฝ่ามือสักครู่ให้อุณหภูมิใกล้อุณหภูมิร่างกายก่อนหยอด (การหยอดยาเย็นจัดจะทำให้เวียนศีรษะบ้านหมุนรุนแรง)"
-      ],
-      "missed_dose": [
-        "หยอดมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "รักษาการติดเชื้อแบคทีเรียในช่องหูชั้นนอก (หูน้ำหนวก หูอักเสบ) และหูชั้นกลางที่มีแก้วหูทะลุ",
+      "dosage": "หยอดครั้งละ 6–10 หยด วันละ 2 ครั้ง เอียงศีรษะค้างไว้ 5 นาที",
+      "precautions": "กำขวดไว้ในฝ่ามือสักครู่ให้อุณหภูมิใกล้อุณหภูมิร่างกายก่อนหยอด (การหยอดยาเย็นจัดจะทำให้เวียนศีรษะบ้านหมุนรุนแรง)",
+      "missed_dose": "หยอดมื้อถัดไป"
     },
     {
       "id": "tamsulosin",
-      "code": "119",
-      "type": "drug",
       "category_id": "group-11",
-      "drug_class": "Alpha-1 Blocker (Uroselective)",
       "thai_name": "แทมซูโลซิน",
       "generic_name": "Tamsulosin",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Tamsulosin",
-        "แทมซูโลซิน",
         "ฮาร์นัล",
         "Harnal Ocas"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "คลายกล้ามเนื้อเรียบที่คอกระเพาะปัสสาวะและต่อมลูกหมาก ช่วยให้ปัสสาวะไหลสะดวกในผู้ป่วยต่อมลูกหมากโต (BPH)"
-      ],
-      "dosage": [
-        "ครั้งละ 0.4 มก. (1 เม็ด) วันละ 1 ครั้ง หลังอาหารมื้อแรกของวันหรือหลังอาหารเย็น"
-      ],
-      "precautions": [
-        "อาจมีอาการหน้ามืด ความดันตกชั่วคราวขณะเปลี่ยนท่า กลืนทั้งเม็ดห้ามเคี้ยว แจ้งจักษุแพทย์ก่อนผ่าตัดต้อกระจก"
-      ],
-      "missed_dose": [
-        "รับประทานหลังอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "คลายกล้ามเนื้อเรียบที่คอกระเพาะปัสสาวะและต่อมลูกหมาก ช่วยให้ปัสสาวะไหลสะดวกในผู้ป่วยต่อมลูกหมากโต (BPH)",
+      "dosage": "ครั้งละ 0.4 มก. (1 เม็ด) วันละ 1 ครั้ง หลังอาหารมื้อแรกของวันหรือหลังอาหารเย็น",
+      "precautions": "อาจมีอาการหน้ามืด ความดันตกชั่วคราวขณะเปลี่ยนท่า กลืนทั้งเม็ดห้ามเคี้ยว แจ้งจักษุแพทย์ก่อนผ่าตัดต้อกระจก",
+      "missed_dose": "รับประทานหลังอาหารมื้อถัดไป"
     },
     {
       "id": "finasteride",
-      "code": "120",
-      "type": "drug",
       "category_id": "group-11",
-      "drug_class": "5-alpha Reductase Inhibitor",
       "thai_name": "ฟิแนสเทอไรด์",
       "generic_name": "Finasteride",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Finasteride",
-        "ฟิแนสเทอไรด์",
         "โพรสการ์",
         "Proscar - 5 มก.",
         "โพรพีเชีย",
         "Propecia - 1 มก.",
         "ฟิแนส"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ลดขนาดต่อมลูกหมากโต (ขนาด 5 มก.) และรักษาอาการผมร่วง ผมบางจากพันธุกรรมในเพศชาย (ขนาด 1 มก.)"
-      ],
-      "dosage": [
-        "วันละ 1 เม็ด เวลาเดิมทุกวัน"
-      ],
-      "precautions": [
-        "ห้ามสตรีมีครรภ์สัมผัสเม็ดยาที่แตกหักเด็ดขาด (ทำให้ทารกเพศชายอวัยวะเพศผิดปกติ) อาจลดความต้องการทางเพศในระยะแรก"
-      ],
-      "missed_dose": [
-        "รับประทานในวันถัดไป ห้ามกินสองเม็ด"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ลดขนาดต่อมลูกหมากโต (ขนาด 5 มก.) และรักษาอาการผมร่วง ผมบางจากพันธุกรรมในเพศชาย (ขนาด 1 มก.)",
+      "dosage": "วันละ 1 เม็ด เวลาเดิมทุกวัน",
+      "precautions": "ห้ามสตรีมีครรภ์สัมผัสเม็ดยาที่แตกหักเด็ดขาด (ทำให้ทารกเพศชายอวัยวะเพศผิดปกติ) อาจลดความต้องการทางเพศในระยะแรก",
+      "missed_dose": "รับประทานในวันถัดไป ห้ามกินสองเม็ด"
     },
     {
       "id": "tolterodine",
-      "code": "121",
-      "type": "drug",
       "category_id": "group-11",
-      "drug_class": "Antimuscarinic / Antispasmodic for Bladder",
       "thai_name": "ทอลเทอโรดีน",
       "generic_name": "Tolterodine",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Tolterodine",
-        "ทอลเทอโรดีน",
         "ดีทรูซิทอล",
         "Detrusitol"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บรรเทาอาการกลั้นปัสสาวะไม่อยู่ ปวดปัสสาวะกะทันหัน หรือปัสสาวะบ่อยผิดปกติจากภาวะกระเพาะปัสสาวะบีบตัวไวเกิน (OAB)"
-      ],
-      "dosage": [
-        "ครั้งละ 2–4 มก. วันละ 1 ครั้ง กลืนทั้งเม็ดพร้อมน้ำ"
-      ],
-      "precautions": [
-        "ทำให้ปากแห้ง ตาพร่า ท้องผูก ห้ามใช้ในผู้ป่วยต้อหินมุมปิดและปัสสาวะไม่ออก"
-      ],
-      "missed_dose": [
-        "รับประทานในวันถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บรรเทาอาการกลั้นปัสสาวะไม่อยู่ ปวดปัสสาวะกะทันหัน หรือปัสสาวะบ่อยผิดปกติจากภาวะกระเพาะปัสสาวะบีบตัวไวเกิน (OAB)",
+      "dosage": "ครั้งละ 2–4 มก. วันละ 1 ครั้ง กลืนทั้งเม็ดพร้อมน้ำ",
+      "precautions": "ทำให้ปากแห้ง ตาพร่า ท้องผูก ห้ามใช้ในผู้ป่วยต้อหินมุมปิดและปัสสาวะไม่ออก",
+      "missed_dose": "รับประทานในวันถัดไป"
     },
     {
       "id": "folic-acid",
-      "code": "122",
-      "type": "drug",
       "category_id": "group-12",
-      "drug_class": "Vitamin B9 Supplement",
       "thai_name": "กรดโฟลิก / วิตามินบี 9",
       "generic_name": "Folic Acid",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Folic Acid",
         "กรดโฟลิก",
         "วิตามินบี 9",
         "โฟเลท",
         "Folate",
         "วิตามินบำรุงเลือดสำหรับคนท้อง"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันความพิการแต่กำเนิดของทารก (หลอดประสาทไม่ปิด) สำหรับหญิงเตรียมตั้งครรภ์ และรักษาโรคโลหิตจางชนิดเม็ดเลือดแดงโต"
-      ],
-      "dosage": [
-        "หญิงเตรียมตั้งครรภ์: 0.4–5 มก. วันละ 1 ครั้ง ก่อนตั้งครรภ์อย่างน้อย 1–3 เดือน"
-      ],
-      "precautions": [
-        "มีความปลอดภัยสูงมาก ยาส่วนเกินจะถูกขับออกทางปัสสาวะ"
-      ],
-      "missed_dose": [
-        "รับประทานทันทีที่นึกได้"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันความพิการแต่กำเนิดของทารก (หลอดประสาทไม่ปิด) สำหรับหญิงเตรียมตั้งครรภ์ และรักษาโรคโลหิตจางชนิดเม็ดเลือดแดงโต",
+      "dosage": "หญิงเตรียมตั้งครรภ์: 0.4–5 มก. วันละ 1 ครั้ง ก่อนตั้งครรภ์อย่างน้อย 1–3 เดือน",
+      "precautions": "มีความปลอดภัยสูงมาก ยาส่วนเกินจะถูกขับออกทางปัสสาวะ",
+      "missed_dose": "รับประทานทันทีที่นึกได้"
     },
     {
       "id": "ferrous-fumarate",
-      "code": "123",
-      "type": "drug",
       "category_id": "group-12",
-      "drug_class": "Iron Supplement",
       "thai_name": "เฟอร์รัส ฟูมาเรต / ธาตุเหล็ก",
       "generic_name": "Ferrous Fumarate",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Ferrous Fumarate",
         "เฟอร์รัส ฟูมาเรต",
         "ธาตุเหล็ก",
         "ยาเม็ดบำรุงเลือดสีแดง",
         "เฟอร์โร-บี",
         "Ferro-B"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "ป้องกันและรักษาภาวะโลหิตจางจากการขาดธาตุเหล็ก สร้างฮีโมโกลบินในเม็ดเลือดแดง"
-      ],
-      "dosage": [
-        "ครั้งละ 200 มก. วันละ 1–3 ครั้ง ขณะท้องว่าง หรือหลังอาหารหากมีอาการคลื่นไส้"
-      ],
-      "precautions": [
-        "ทำให้อุจจาระมีสีดำเข้ม ถือเป็นเรื่องปกติ ห้ามรับประทานร่วมกับนม ชา กาแฟ หรือยาลดกรด (ทำให้ยาไม่ดูดซึม)"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันและรักษาภาวะโลหิตจางจากการขาดธาตุเหล็ก สร้างฮีโมโกลบินในเม็ดเลือดแดง",
+      "dosage": "ครั้งละ 200 มก. วันละ 1–3 ครั้ง ขณะท้องว่าง หรือหลังอาหารหากมีอาการคลื่นไส้",
+      "precautions": "ทำให้อุจจาระมีสีดำเข้ม ถือเป็นเรื่องปกติ ห้ามรับประทานร่วมกับนม ชา กาแฟ หรือยาลดกรด (ทำให้ยาไม่ดูดซึม)",
+      "missed_dose": "รับประทานในมื้อถัดไป"
     },
     {
       "id": "vitamin-b-complex",
-      "code": "124",
-      "type": "drug",
       "category_id": "group-12",
-      "drug_class": "Neurotropic Vitamin Supplement",
       "thai_name": "วิตามินบี 1-6-12",
       "generic_name": "Vitamin B Complex",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Vitamin B Complex",
-        "วิตามินบี 1-6-12",
         "นิวโรเบียน",
         "Neurobion",
         "นิวโรวิท",
         "Neurovit",
         "บีรวมแก้ชา"
       ],
-      "exact_keywords": [],
-      "indications": [
-        "บำรุงระบบประสาท บรรเทาอาการปลายประสาทอักเสบ อาการชาตามปลายมือปลายเท้า และบรรเทาอาการเหน็บชา"
-      ],
-      "dosage": [
-        "ครั้งละ 1 เม็ด วันละ 1–3 ครั้ง พร้อมหรือหลังอาหารทันที"
-      ],
-      "precautions": [
-        "ปัสสาวะจะมีสีเหลืองสว่างสดใส (จากวิตามินบี 2) ไม่เป็นอันตราย"
-      ],
-      "missed_dose": [
-        "รับประทานในมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "บำรุงระบบประสาท บรรเทาอาการปลายประสาทอักเสบ อาการชาตามปลายมือปลายเท้า และบรรเทาอาการเหน็บชา",
+      "dosage": "ครั้งละ 1 เม็ด วันละ 1–3 ครั้ง พร้อมหรือหลังอาหารทันที",
+      "precautions": "ปัสสาวะจะมีสีเหลืองสว่างสดใส (จากวิตามินบี 2) ไม่เป็นอันตราย",
+      "missed_dose": "รับประทานในมื้อถัดไป"
     },
     {
       "id": "calcium-carbonate-vitamin-d",
-      "code": "125",
-      "type": "drug",
       "category_id": "group-12",
-      "drug_class": "Mineral & Vitamin Supplement",
       "thai_name": "แคลเซียมคาร์บอเนต ผสม วิตามินดี",
       "generic_name": "Calcium Carbonate + Vitamin D",
-      "route": "oral",
-      "safety_tag": null,
-      "household_remedy": false,
       "keywords": [
-        "Calcium Carbonate + Vitamin D",
-        "แคลเซียมคาร์บอเนต ผสม วิตามินดี",
         "แคลเทรต",
         "Caltrate",
         "แคล-ดี",
@@ -5339,28 +2052,10 @@
       "exact_keywords": [
         "Cal-D"
       ],
-      "indications": [
-        "ป้องกันและรักษาโรคกระดูกพรุน เสริมสร้างความหนาแน่นของมวลกระดูกในผู้สูงอายุและสตรีวัยหมดประจำเดือน"
-      ],
-      "dosage": [
-        "ครั้งละ 600–1,200 มก. วันละ 1–2 ครั้ง พร้อมอาหารหรือหลังอาหารทันที (ต้องการกรดในกระเพาะช่วยดูดซึม)"
-      ],
-      "precautions": [
-        "อาจทำให้เกิดอาการท้องผูก ท้องอืด ดื่มน้ำมากๆ ห้ามกินพร้อมยาฆ่าเชื้อหรือฮอร์โมนไทรอยด์"
-      ],
-      "missed_dose": [
-        "รับประทานพร้อมอาหารมื้อถัดไป"
-      ],
-      "references": [
-        "mahidol_dic",
-        "fda_th",
-        "rdu_moph"
-      ],
-      "review": {
-        "reviewed": false,
-        "reviewed_by": null,
-        "reviewed_at": null
-      }
+      "indications": "ป้องกันและรักษาโรคกระดูกพรุน เสริมสร้างความหนาแน่นของมวลกระดูกในผู้สูงอายุและสตรีวัยหมดประจำเดือน",
+      "dosage": "ครั้งละ 600–1,200 มก. วันละ 1–2 ครั้ง พร้อมอาหารหรือหลังอาหารทันที (ต้องการกรดในกระเพาะช่วยดูดซึม)",
+      "precautions": "อาจทำให้เกิดอาการท้องผูก ท้องอืด ดื่มน้ำมากๆ ห้ามกินพร้อมยาฆ่าเชื้อหรือฮอร์โมนไทรอยด์",
+      "missed_dose": "รับประทานพร้อมอาหารมื้อถัดไป"
     }
   ]
 }

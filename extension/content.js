@@ -44,18 +44,13 @@
     for (const fam of families) {
       for (const weight of fam.weights) {
         for (const [sub, unicodeRange] of Object.entries(ranges)) {
-          try {
-            const url = `${base}${fam.slug}-${sub}-${weight}-normal.woff2`;
-            const face = new FontFace(fam.name, `url("${url}") format("woff2")`, {
-              weight,
-              style: 'normal',
-              unicodeRange,
-            });
-            document.fonts.add(face);
-            face.load().catch(() => {});
-          } catch {
-            /* fall back to system Thai font */
-          }
+          const face = new FontFace(fam.name, `url("${base}${fam.slug}-${sub}-${weight}-normal.woff2") format("woff2")`, {
+            weight,
+            style: 'normal',
+            unicodeRange,
+          });
+          document.fonts.add(face);
+          face.load().catch(() => {});
         }
       }
     }
@@ -297,10 +292,9 @@
         const voice = chunk.lang.startsWith('en') ? enVoice : thVoice;
         if (voice) utterance.voice = voice;
         utterance.onstart = () => { if (id === tts.runId) markReading(chunk.target); };
-        const finish = () => {
-          if (id === tts.runId && i === chunks.length - 1) tts.finish();
+        utterance.onend = () => {
+          if (id === tts.runId && i === chunks.length - 1) tts.resetState();
         };
-        utterance.onend = finish;
         utterance.onerror = (event) => {
           if (id === tts.runId && event.error !== 'interrupted' && event.error !== 'canceled') tts.stop();
         };
@@ -309,38 +303,34 @@
       });
     },
 
-    stop() {
-      tts.runId += 1;
-      if (!tts.supported) return;
-      const wasSpeaking = tts.speaking;
+    resetState() {
       tts.speaking = false;
       tts.queue = [];
-      if (wasSpeaking || window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-        window.speechSynthesis.cancel();
-      }
       markReading(null);
       updateSpeakButton();
     },
 
-    finish() {
-      tts.speaking = false;
-      tts.queue = [];
-      markReading(null);
-      updateSpeakButton();
+    stop() {
+      tts.runId += 1;
+      if (!tts.supported) return;
+      const wasSpeaking = tts.speaking;
+      if (wasSpeaking || window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
+      tts.resetState();
     },
   };
 
   function markReading(target) {
     state.card?.querySelectorAll('.yc-reading').forEach((node) => node.classList.remove('yc-reading'));
-    if (target) {
-      const sec = target.closest?.('.yc-section[data-sec-index]');
-      if (sec) {
-        const idx = Number(sec.dataset.secIndex);
-        if (!Number.isNaN(idx) && idx !== state.activeSec) selectSection(idx, { focus: false });
-      }
-      target.classList.add('yc-reading');
-      target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (!target) return;
+    const sec = target.closest?.('.yc-section[data-sec-index]');
+    if (sec) {
+      const idx = Number(sec.dataset.secIndex);
+      if (!Number.isNaN(idx) && idx !== state.activeSec) selectSection(idx, { focus: false });
     }
+    target.classList.add('yc-reading');
+    target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function updateSpeakButton() {
@@ -462,20 +452,21 @@
     prefStore.set(ui().prefKey, data);
   }
 
+  function formatResultText(result) {
+    const lines = [result.title, result.subtitle].filter(Boolean);
+    for (const sec of result.sections || []) {
+      lines.push('', `[${sec.label}]`, ...(sec.items || []).map((item) => `• ${item}`));
+      for (const sub of sec.subSections || []) {
+        lines.push(`${sub.label}:`, ...(sub.items || []).map((item) => `• ${item}`));
+      }
+    }
+    return lines.join('\n');
+  }
+
   async function copyActiveResult() {
     const result = state.payload?.results?.[state.active];
     if (!result) return;
-    const lines = [result.title];
-    if (result.subtitle) lines.push(result.subtitle);
-    for (const sec of result.sections || []) {
-      lines.push('', `[${sec.label}]`);
-      for (const item of sec.items || []) lines.push(`• ${item}`);
-      for (const sub of sec.subSections || []) {
-        lines.push(`${sub.label}:`);
-        for (const item of sub.items || []) lines.push(`• ${item}`);
-      }
-    }
-    const text = lines.join('\n');
+    const text = formatResultText(result);
     let copied = false;
     if (navigator.clipboard?.writeText) {
       try {
@@ -524,67 +515,39 @@
   // ---------------------------------------------------------------------------
   // Building the card
   // ---------------------------------------------------------------------------
-  /**
-   * Toolbar button with an icon (or text glyph) and a short visible label.
-   * The visible label is the accessible name (WCAG 2.5.3); the longer
-   * description goes in the tooltip.
-   */
-  function toolButton(action, { iconName, glyph, labelKey, descKey, attrs = {} }) {
-    return h(
-      'button',
-      { type: 'button', class: 'yc-tool', 'data-action': action, title: t(descKey), ...attrs },
-      iconName
-        ? h('span', { class: 'yc-tool-glyph', markup: icon(iconName) })
-        : h('span', { class: 'yc-tool-glyph yc-tool-text', 'aria-hidden': 'true', text: glyph }),
-      h('span', { class: 'yc-tool-label', text: t(labelKey) }),
-    );
-  }
+  const THEME_SWATCHES = [
+    { id: 'default', key: 'themeDefault' },
+    { id: 'sepia', key: 'themeSepia' },
+    { id: 'mint', key: 'themeMint' },
+    { id: 'dark', key: 'themeDark' },
+    { id: 'contrast', key: 'themeContrast' },
+  ];
 
-  function buildCard() {
-    const header = h(
-      'header',
-      { class: 'yc-header', title: state.options.mode === 'page' ? null : t('dragHint') },
-      h('div', { class: 'yc-brand', markup: LOGO }, h('span', { class: 'yc-brand-name', text: t('brandName') })),
+  const SAFETY_TAG_KEYS = {
+    household: 'tagHousehold',
+    dangerous: 'tagDangerous',
+    controlled: 'tagControlled',
+    external: 'tagExternal',
+  };
+
+  function buildToolsPopover() {
+    state.fontBadge = h('span', { class: 'yc-font-badge', 'aria-hidden': 'true', text: '100%' });
+    const fontBtn = (action, glyph, key, labelKey) =>
       h(
         'button',
-        { type: 'button', class: 'yc-close', 'data-action': 'close', 'aria-label': t('btnClose'), title: t('btnClose') },
-        h('span', { class: 'yc-tool-glyph', markup: icon('close') }),
-        h('span', { class: 'yc-close-label', text: t('lblClose') }),
-      ),
-    );
+        { type: 'button', class: 'yc-pop-btn', 'data-action': action, title: t(key), 'aria-label': t(key) },
+        h('span', { class: 'yc-pop-glyph', 'aria-hidden': 'true', text: glyph }),
+        h('span', { class: 'yc-pop-label', text: t(labelKey) }),
+      );
 
-    // Merged circular display-settings button + upward glass popover (bottom-left)
-    state.fontBadge = h('span', { class: 'yc-font-badge', 'aria-hidden': 'true', text: '100%' });
     state.popover = h(
       'div',
       { class: 'yc-popover', id: 'yc-tools-popover', role: 'toolbar', 'aria-label': t('toolbarLabel'), hidden: true },
-      h(
-        'div',
-        { class: 'yc-pop-row' },
-        h(
-          'button',
-          { type: 'button', class: 'yc-pop-btn', 'data-action': 'font-dec', title: t('btnFontDecrease'), 'aria-label': t('btnFontDecrease') },
-          h('span', { class: 'yc-pop-glyph', 'aria-hidden': 'true', text: 'A−' }),
-          h('span', { class: 'yc-pop-label', text: t('lblFontDecrease') }),
-        ),
-        state.fontBadge,
-        h(
-          'button',
-          { type: 'button', class: 'yc-pop-btn', 'data-action': 'font-inc', title: t('btnFontIncrease'), 'aria-label': t('btnFontIncrease') },
-          h('span', { class: 'yc-pop-glyph', 'aria-hidden': 'true', text: 'A+' }),
-          h('span', { class: 'yc-pop-label', text: t('lblFontIncrease') }),
-        ),
-      ),
+      h('div', { class: 'yc-pop-row' }, fontBtn('font-dec', 'A−', 'btnFontDecrease', 'lblFontDecrease'), state.fontBadge, fontBtn('font-inc', 'A+', 'btnFontIncrease', 'lblFontIncrease')),
       h(
         'div',
         { class: 'yc-swatch-row', role: 'group', 'aria-label': t('lblTheme') },
-        ...[
-          { id: 'default', key: 'themeDefault' },
-          { id: 'sepia', key: 'themeSepia' },
-          { id: 'mint', key: 'themeMint' },
-          { id: 'dark', key: 'themeDark' },
-          { id: 'contrast', key: 'themeContrast' },
-        ].map((th) =>
+        ...THEME_SWATCHES.map((th) =>
           h('button', {
             type: 'button',
             class: 'yc-swatch',
@@ -603,11 +566,27 @@
         h('span', { text: t('lblContrast') }),
       ),
     );
+    return state.popover;
+  }
+
+  function buildCard() {
+    const pageMode = state.options.mode === 'page';
+    const header = h(
+      'header',
+      { class: 'yc-header', title: pageMode ? null : t('dragHint') },
+      h('div', { class: 'yc-brand', markup: LOGO }, h('span', { class: 'yc-brand-name', text: t('brandName') })),
+      h(
+        'button',
+        { type: 'button', class: 'yc-close', 'data-action': 'close', 'aria-label': t('btnClose'), title: t('btnClose') },
+        h('span', { class: 'yc-tool-glyph', markup: icon('close') }),
+        h('span', { class: 'yc-close-label', text: t('lblClose') }),
+      ),
+    );
 
     const toolsWrap = h(
       'div',
       { class: 'yc-tools-wrap' },
-      state.popover,
+      buildToolsPopover(),
       h(
         'button',
         {
@@ -623,36 +602,23 @@
       ),
     );
 
-    // Separate voice button positioned right next to the circle button at bottom-left
     const voiceBtn = h(
       'button',
-      {
-        type: 'button',
-        class: 'yc-fab yc-fab-voice',
-        'data-action': 'speak',
-        'aria-pressed': 'false',
-        title: t('btnSpeak'),
-      },
+      { type: 'button', class: 'yc-fab yc-fab-voice', 'data-action': 'speak', 'aria-pressed': 'false', title: t('btnSpeak') },
       h('span', { class: 'yc-fab-icon', markup: icon('speaker') }),
       h('span', { class: 'yc-fab-label', text: t('lblSpeak') }),
     );
-
-    const dock = h('div', { class: 'yc-dock' }, toolsWrap, voiceBtn);
 
     state.panel = h('div', { class: 'yc-panel', id: 'yc-panel' });
     state.body = h('div', { class: 'yc-body' });
     state.live = h('div', { class: 'yc-sr-only', 'aria-live': 'polite', role: 'status' });
     state.toast = h('div', { class: 'yc-toast', role: 'status', hidden: true });
-
-    const resizeHandle =
-      state.options.mode === 'page'
-        ? null
-        : h('div', { class: 'yc-resize-handle', title: t('resizeHint'), 'aria-hidden': 'true' });
+    const resizeHandle = pageMode ? null : h('div', { class: 'yc-resize-handle', title: t('resizeHint'), 'aria-hidden': 'true' });
 
     const card = h(
       'section',
       {
-        class: `yc-card${state.options.mode === 'page' ? ' yc-card--page' : ''}`,
+        class: `yc-card${pageMode ? ' yc-card--page' : ''}`,
         role: 'dialog',
         'aria-modal': 'false',
         'aria-labelledby': 'yc-title',
@@ -661,7 +627,7 @@
       },
       header,
       state.body,
-      dock,
+      h('div', { class: 'yc-dock' }, toolsWrap, voiceBtn),
       resizeHandle,
       state.toast,
       state.live,
@@ -672,7 +638,7 @@
 
     card.addEventListener('click', onCardClick);
     card.addEventListener('keydown', onCardKeydown);
-    if (state.options.mode !== 'page') {
+    if (!pageMode) {
       enableDrag(header);
       if (resizeHandle) enableResize(resizeHandle);
     }
@@ -753,6 +719,40 @@
     if (focus && state.secTabs[state.activeSec]) state.secTabs[state.activeSec].focus();
   }
 
+  function renderItemList(items) {
+    return h('ul', { class: 'yc-list' }, items.map((item) => h('li', { 'data-tts': '', text: item })));
+  }
+
+  function buildSectionPanel(section, index, isTabbed) {
+    return h(
+      'section',
+      {
+        class: `yc-section yc-tone-${section.tone || 'neutral'}`,
+        id: `yc-sec-panel-${section.key}`,
+        role: isTabbed ? 'tabpanel' : null,
+        'aria-labelledby': isTabbed ? `yc-sec-tab-${section.key}` : `yc-sec-${section.key}`,
+        'data-sec-index': String(index),
+        'data-tts-group': '',
+        hidden: isTabbed && index !== 0,
+      },
+      h(
+        'h3',
+        { class: isTabbed ? 'yc-section-title yc-sr-only' : 'yc-section-title', id: `yc-sec-${section.key}` },
+        isTabbed ? null : h('span', { class: 'yc-section-icon', markup: icon(section.icon) }),
+        h('span', { 'data-tts': '', text: section.label }),
+      ),
+      renderItemList(section.items),
+      ...(section.subSections || []).map((sub) =>
+        h(
+          'div',
+          { class: 'yc-subsection' },
+          h('h4', { class: 'yc-subsection-title' }, h('span', { class: 'yc-section-icon', markup: icon(sub.icon) }), h('span', { 'data-tts': '', text: sub.label })),
+          renderItemList(sub.items),
+        ),
+      ),
+    );
+  }
+
   function renderPanelContent(result) {
     state.secTabs = [];
     state.secPanels = [];
@@ -769,45 +769,30 @@
     if (!result) {
       return [
         h('div', { class: 'yc-empty', icon: 'search' }),
-        h('h2', {
-          class: 'yc-title',
-          id: 'yc-title',
-          tabindex: '-1',
-          'data-tts': '',
-          text: t('notFoundTitle', { query: shorten(state.payload.query, 60) }),
-        }),
+        h('h2', { class: 'yc-title', id: 'yc-title', tabindex: '-1', 'data-tts': '', text: t('notFoundTitle', { query: shorten(state.payload.query, 60) }) }),
         h('p', { class: 'yc-hint', 'data-tts': '', text: t('notFoundHint') }),
       ];
     }
 
     const queryText = shorten(state.payload.query, 28);
     const saved = Boolean(result.id && state.bookmarks.has(result.id));
-    const tagMap = {
-      household: 'tagHousehold',
-      dangerous: 'tagDangerous',
-      controlled: 'tagControlled',
-      external: 'tagExternal',
-    };
-    const tagKey = result.safetyTag ? tagMap[result.safetyTag] : null;
+    const tagKey = result.safetyTag ? SAFETY_TAG_KEYS[result.safetyTag] : null;
+    const metaRow = queryText || tagKey
+      ? h(
+          'div',
+          { class: 'yc-meta-row' },
+          queryText
+            ? h('span', { class: 'yc-query-pill', title: `${t('highlightedLabel')}: ${state.payload.query}` }, h('span', { class: 'yc-query-icon', markup: icon('search') }), h('span', { text: `“${queryText}”` }))
+            : null,
+          tagKey ? h('span', { class: `yc-safety-tag yc-tag-${result.safetyTag}`, text: t(tagKey) }) : null,
+        )
+      : null;
+
     const nodes = [
       h(
         'div',
         { class: 'yc-heading', 'data-tts-group': '' },
-        queryText || tagKey
-          ? h(
-              'div',
-              { class: 'yc-meta-row' },
-              queryText
-                ? h(
-                    'span',
-                    { class: 'yc-query-pill', title: `${t('highlightedLabel')}: ${state.payload.query}` },
-                    h('span', { class: 'yc-query-icon', markup: icon('search') }),
-                    h('span', { text: `“${queryText}”` }),
-                  )
-                : null,
-              tagKey ? h('span', { class: `yc-safety-tag yc-tag-${result.safetyTag}`, text: t(tagKey) }) : null,
-            )
-          : null,
+        metaRow,
         h(
           'div',
           { class: 'yc-title-row' },
@@ -815,17 +800,7 @@
           h(
             'div',
             { class: 'yc-title-actions' },
-            h(
-              'button',
-              {
-                type: 'button',
-                class: 'yc-copy-btn',
-                'data-action': 'copy',
-                'aria-label': t('btnCopy'),
-                title: t('btnCopy'),
-              },
-              h('span', { class: 'yc-bookmark-icon', markup: icon('copy') }),
-            ),
+            h('button', { type: 'button', class: 'yc-copy-btn', 'data-action': 'copy', 'aria-label': t('btnCopy'), title: t('btnCopy') }, h('span', { class: 'yc-bookmark-icon', markup: icon('copy') })),
             h(
               'button',
               {
@@ -846,7 +821,8 @@
     ];
 
     const sections = result.sections || [];
-    if (sections.length > 1) {
+    const isTabbed = sections.length > 1;
+    if (isTabbed) {
       const secTablist = h('div', { class: 'yc-sec-tabs', role: 'tablist', 'aria-label': result.title });
       sections.forEach((section, index) => {
         const secTab = h(
@@ -871,38 +847,7 @@
     }
 
     sections.forEach((section, index) => {
-      const panel = h(
-        'section',
-        {
-          class: `yc-section yc-tone-${section.tone || 'neutral'}`,
-          id: `yc-sec-panel-${section.key}`,
-          role: sections.length > 1 ? 'tabpanel' : null,
-          'aria-labelledby': sections.length > 1 ? `yc-sec-tab-${section.key}` : `yc-sec-${section.key}`,
-          'data-sec-index': String(index),
-          'data-tts-group': '',
-          hidden: sections.length > 1 && index !== 0,
-        },
-        h(
-          'h3',
-          { class: sections.length > 1 ? 'yc-section-title yc-sr-only' : 'yc-section-title', id: `yc-sec-${section.key}` },
-          sections.length > 1 ? null : h('span', { class: 'yc-section-icon', markup: icon(section.icon) }),
-          h('span', { 'data-tts': '', text: section.label }),
-        ),
-        h('ul', { class: 'yc-list' }, section.items.map((item) => h('li', { 'data-tts': '', text: item }))),
-        ...(section.subSections || []).map((sub) =>
-          h(
-            'div',
-            { class: 'yc-subsection' },
-            h(
-              'h4',
-              { class: 'yc-subsection-title' },
-              h('span', { class: 'yc-section-icon', markup: icon(sub.icon) }),
-              h('span', { 'data-tts': '', text: sub.label }),
-            ),
-            h('ul', { class: 'yc-list' }, sub.items.map((item) => h('li', { 'data-tts': '', text: item }))),
-          ),
-        ),
-      );
+      const panel = buildSectionPanel(section, index, isTabbed);
       state.secPanels.push(panel);
       nodes.push(panel);
     });
@@ -942,6 +887,15 @@
     }
   }
 
+  function handleTablistKey(event, tabs, activeIndex, onSelect) {
+    const count = tabs.length;
+    if (count < 2) return;
+    const moves = { ArrowRight: activeIndex + 1, ArrowLeft: activeIndex - 1, Home: 0, End: count - 1 };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    onSelect((moves[event.key] + count) % count);
+  }
+
   function onCardKeydown(event) {
     if (event.key === 'Escape') {
       event.stopPropagation();
@@ -958,96 +912,76 @@
         (el) => el.tabIndex >= 0 && el.offsetParent !== null,
       );
       if (focusable.length === 0) return;
-      const root = state.card.getRootNode();
-      const active = root.activeElement;
-      const idx = focusable.indexOf(active);
-      if (idx === -1) {
+      const last = focusable.length - 1;
+      const idx = focusable.indexOf(state.card.getRootNode().activeElement);
+      let wrapTo = -1;
+      if (idx === -1) wrapTo = event.shiftKey ? last : 0;
+      else if (!event.shiftKey && idx === last) wrapTo = 0;
+      else if (event.shiftKey && idx === 0) wrapTo = last;
+      if (wrapTo !== -1) {
         event.preventDefault();
-        (event.shiftKey ? focusable[focusable.length - 1] : focusable[0]).focus();
-      } else if (!event.shiftKey && idx === focusable.length - 1) {
-        event.preventDefault();
-        focusable[0].focus();
-      } else if (event.shiftKey && idx === 0) {
-        event.preventDefault();
-        focusable[focusable.length - 1].focus();
+        focusable[wrapTo].focus();
       }
       return;
     }
-    const secTab = event.target.closest?.('.yc-sec-tab');
-    if (secTab && state.secTabs.length >= 2) {
-      const last = state.secTabs.length - 1;
-      const moves = { ArrowRight: state.activeSec + 1, ArrowLeft: state.activeSec - 1, Home: 0, End: last };
-      if (event.key in moves) {
-        event.preventDefault();
-        let next = moves[event.key];
-        if (next > last) next = 0;
-        if (next < 0) next = last;
-        selectSection(next, { focus: true });
-      }
+    if (event.target.closest?.('.yc-sec-tab')) {
+      handleTablistKey(event, state.secTabs, state.activeSec, (next) => selectSection(next, { focus: true }));
       return;
     }
-    const tab = event.target.closest?.('.yc-tab');
-    if (!tab || state.tabs.length < 2) return;
-    const last = state.tabs.length - 1;
-    const moves = { ArrowRight: state.active + 1, ArrowLeft: state.active - 1, Home: 0, End: last };
-    if (event.key in moves) {
-      event.preventDefault();
-      let next = moves[event.key];
-      if (next > last) next = 0;
-      if (next < 0) next = last;
-      selectResult(next);
+    if (event.target.closest?.('.yc-tab')) {
+      handleTablistKey(event, state.tabs, state.active, selectResult);
     }
+  }
+
+  function attachPointerDrag(handle, activeClass, onStart, onMove, onEnd) {
+    let start = null;
+    handle.addEventListener('pointerdown', (event) => {
+      const initial = onStart(event);
+      if (!initial) return;
+      start = initial;
+      try { handle.setPointerCapture(event.pointerId); } catch { /* synthetic events */ }
+      handle.classList.add(activeClass);
+    });
+    handle.addEventListener('pointermove', (event) => {
+      if (start) onMove(event, start);
+    });
+    const end = (event) => {
+      if (!start) return;
+      start = null;
+      handle.classList.remove(activeClass);
+      if (handle.hasPointerCapture?.(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+      onEnd?.();
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
   }
 
   function enableDrag(handle) {
-    let start = null;
-    handle.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 || event.target.closest('button')) return;
-      const rect = state.card.getBoundingClientRect();
-      start = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
-      try { handle.setPointerCapture(event.pointerId); } catch { /* synthetic events */ }
-      handle.classList.add('yc-dragging');
-    });
-    handle.addEventListener('pointermove', (event) => {
-      if (!start) return;
-      placeCard(start.left + event.clientX - start.x, start.top + event.clientY - start.y);
-    });
-    const end = (event) => {
-      if (!start) return;
-      start = null;
-      handle.classList.remove('yc-dragging');
-      if (handle.hasPointerCapture?.(event.pointerId)) handle.releasePointerCapture(event.pointerId);
-    };
-    handle.addEventListener('pointerup', end);
-    handle.addEventListener('pointercancel', end);
+    attachPointerDrag(
+      handle,
+      'yc-dragging',
+      (event) => {
+        if (event.button !== 0 || event.target.closest('button')) return null;
+        const rect = state.card.getBoundingClientRect();
+        return { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
+      },
+      (event, s) => placeCard(s.left + event.clientX - s.x, s.top + event.clientY - s.y),
+    );
   }
 
   function enableResize(handle) {
-    let start = null;
-    handle.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0) return;
-      event.preventDefault();
-      const rect = state.card.getBoundingClientRect();
-      start = { x: event.clientX, y: event.clientY, width: rect.width, height: rect.height };
-      try { handle.setPointerCapture(event.pointerId); } catch { /* synthetic events */ }
-      handle.classList.add('yc-resizing');
-    });
-    handle.addEventListener('pointermove', (event) => {
-      if (!start) return;
-      applyWindowSize(
-        { width: start.width + (event.clientX - start.x), height: start.height + (event.clientY - start.y) },
-        { save: false },
-      );
-    });
-    const end = (event) => {
-      if (!start) return;
-      start = null;
-      handle.classList.remove('yc-resizing');
-      if (handle.hasPointerCapture?.(event.pointerId)) handle.releasePointerCapture(event.pointerId);
-      savePrefs();
-    };
-    handle.addEventListener('pointerup', end);
-    handle.addEventListener('pointercancel', end);
+    attachPointerDrag(
+      handle,
+      'yc-resizing',
+      (event) => {
+        if (event.button !== 0) return null;
+        event.preventDefault();
+        const rect = state.card.getBoundingClientRect();
+        return { x: event.clientX, y: event.clientY, width: rect.width, height: rect.height };
+      },
+      (event, s) => applyWindowSize({ width: s.width + (event.clientX - s.x), height: s.height + (event.clientY - s.y) }, { save: false }),
+      () => savePrefs(),
+    );
     handle.addEventListener('dblclick', () => applyWindowSize(null, { save: true }));
   }
 

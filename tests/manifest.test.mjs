@@ -62,7 +62,8 @@ test('every __MSG_*__ placeholder and UI/section key exists in both th and en lo
     ...Object.values(s.labelByRoute ?? {}),
     ...(s.subSections ?? []).map((sub) => sub.labelKey),
   ]);
-  const requiredKeys = new Set(['contextMenuTitle', ...msgRefs, ...CONFIG.UI_STRING_KEYS, ...sectionKeys]);
+  const fontKeys = CONFIG.UI.FONTS.map((f) => f.labelKey);
+  const requiredKeys = new Set(['contextMenuTitle', ...msgRefs, ...CONFIG.UI_STRING_KEYS, ...sectionKeys, ...fontKeys]);
 
   for (const [lang, dict] of Object.entries(locales)) {
     for (const key of requiredKeys) {

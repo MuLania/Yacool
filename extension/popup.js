@@ -1,9 +1,10 @@
 /**
- * Yacool — Redesigned Extension Main Popup (Bookmarks, Recent History,
+ * Yacool — Extension Main Popup (Bookmarks, Recent History,
  * Category Search across 125 drugs, 5 Themes, 4 Fonts, Read-Aloud & Copy).
  */
 import { CONFIG } from './src/config.js';
 import { loadDatabase } from './src/db.js';
+import { buildSections, formatResultText } from './src/payload.js';
 import { buildIndex, search } from './src/search.js';
 
 const ext = typeof chrome !== 'undefined' && chrome.runtime?.id ? chrome : null;
@@ -11,6 +12,11 @@ const THAI_FALLBACK = {
   themeDefault: 'บลูกลาส', themeSepia: 'ถนอมสายตา', themeMint: 'มินต์คลินิก', themeDark: 'โหมดมืด', themeContrast: 'คมชัดสูง',
   fontPlex: 'IBM Plex', fontSarabun: 'สารบัญ', fontNoto: 'Noto Sans', fontPrompt: 'Prompt',
   tagHousehold: 'ยาสามัญประจำบ้าน', tagDangerous: 'ยาอันตราย', tagControlled: 'ยาควบคุมพิเศษ', tagExternal: 'ยาใช้ภายนอก',
+  popupNavLabel: 'เมนูหลัก Yacool', popupSearchLabel: 'ค้นหายา', popupClearSearch: 'ล้างคำค้นหา',
+  popupCategoriesLabel: 'หมวดหมู่ยา', popupBookmarkCount: 'ยาที่บันทึกไว้ {count} รายการ',
+  popupSectionTabsLabel: 'หัวข้อข้อมูลยา', popupToggleOn: 'เปิด', popupToggleOff: 'ปิด',
+  btnFontDecrease: 'ลดขนาดตัวอักษร', btnFontIncrease: 'เพิ่มขนาดตัวอักษร',
+  btnBookmark: 'บันทึกยานี้ไว้ดูภายหลัง', btnBookmarked: 'บันทึกแล้ว (กดเพื่อนำออก)',
 };
 const msg = (key, fallback = key) => ext?.i18n?.getMessage(key) || THAI_FALLBACK[key] || fallback;
 
@@ -25,7 +31,7 @@ const store = {
     try {
       if (ext?.storage?.sync) await ext.storage.sync.set({ [key]: value });
       else localStorage.setItem(key, JSON.stringify(value));
-    } catch { /* ignore */ }
+    } catch { /* preferences are optional */ }
   },
 };
 
@@ -36,13 +42,6 @@ const THEME_META = [
   { id: 'dark', labelKey: 'themeDark', swatch: 'linear-gradient(135deg, #1e293b 50%, #7dd3fc 50%)' },
   { id: 'contrast', labelKey: 'themeContrast', swatch: 'linear-gradient(135deg, #090b10 50%, #ffd166 50%)' },
 ];
-
-const TAG_KEY = {
-  household: 'tagHousehold',
-  dangerous: 'tagDangerous',
-  controlled: 'tagControlled',
-  external: 'tagExternal',
-};
 
 const state = {
   entries: [],
@@ -63,19 +62,56 @@ const state = {
   },
   activeTab: 'bookmarks',
   detailId: null,
+  lastFocusedTrigger: null,
   speaking: false,
 };
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
+const clampFontStep = (step) => Math.min(Math.max(Number(step) || 0, 0), CONFIG.UI.FONT_SCALES.length - 1);
+
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value == null || value === false) continue;
+    if (key === 'class') node.className = value;
+    else if (key === 'text') node.textContent = value;
+    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? '' : String(value));
+  }
+  for (const child of children.flat()) {
+    if (child != null && child !== false) node.append(child instanceof Node ? child : String(child));
+  }
+  return node;
+}
+
+function createSafetyTag(safetyTag) {
+  const key = safetyTag && CONFIG.UI.TAG_KEYS[safetyTag];
+  return key ? el('span', { class: `pp-tag pp-tag-${safetyTag}`, text: msg(key, safetyTag) }) : null;
+}
+
+function setStarState(btn, saved) {
+  btn.setAttribute('aria-pressed', String(saved));
+  btn.setAttribute('aria-label', msg(saved ? 'btnBookmarked' : 'btnBookmark'));
+  btn.textContent = saved ? '★' : '☆';
+}
+
+function handleTablistKey(event, tabs, activeIndex, onSelect) {
+  const count = tabs.length;
+  if (count < 2) return;
+  const moves = { ArrowRight: activeIndex + 1, ArrowLeft: activeIndex - 1, Home: 0, End: count - 1 };
+  if (!(event.key in moves)) return;
+  event.preventDefault();
+  onSelect((moves[event.key] + count) % count, { focus: true });
+}
 
 let toastTimer = null;
 function showToast(text) {
-  const el = $('#pp-toast');
-  el.textContent = text;
-  el.hidden = false;
+  const toast = $('#pp-toast');
+  toast.textContent = text;
+  toast.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
 }
 
 function stopSpeech() {
@@ -92,16 +128,11 @@ function speakEntry(entry) {
   if (typeof speechSynthesis === 'undefined' || !entry) return;
   if (state.speaking) { stopSpeech(); return; }
   stopSpeech();
+
   const parts = [entry.thai_name];
-  for (const sec of CONFIG.SECTIONS) {
-    const items = entry[sec.key];
-    if (!Array.isArray(items) || items.length === 0) continue;
-    const labelKey = sec.labelByRoute?.[entry.route] ?? sec.labelKey;
-    parts.push(msg(labelKey, sec.key), ...items);
-    for (const sub of sec.subSections ?? []) {
-      const subItems = entry[sub.key];
-      if (Array.isArray(subItems) && subItems.length) parts.push(msg(sub.labelKey, sub.key), ...subItems);
-    }
+  for (const sec of buildSections(entry, (k) => msg(k))) {
+    parts.push(sec.label, ...sec.items);
+    for (const sub of sec.subSections) parts.push(sub.label, ...sub.items);
   }
   state.speaking = true;
   const btn = $('#detail-speak');
@@ -119,174 +150,173 @@ function speakEntry(entry) {
 }
 
 function applyLabels() {
-  $('#tab-bookmarks').textContent = msg('popupTabBookmarks', 'ที่บันทึกไว้');
-  $('#tab-search').textContent = msg('popupTabSearch', 'ค้นหายา');
-  $('#tab-settings').textContent = msg('popupTabSettings', 'ตั้งค่า');
-  $('#lbl-recent-title').textContent = msg('popupRecentTitle', 'ดูล่าสุด');
-  $('#btn-clear-history').textContent = msg('popupClearHistory', 'ล้างประวัติ');
+  const textMap = {
+    '#tab-bookmarks': msg('popupTabBookmarks', 'ที่บันทึกไว้'),
+    '#tab-search': msg('popupTabSearch', 'ค้นหายา'),
+    '#tab-settings': msg('popupTabSettings', 'ตั้งค่า'),
+    '#lbl-recent-title': msg('popupRecentTitle', 'ดูล่าสุด'),
+    '#btn-clear-history': msg('popupClearHistory', 'ล้างประวัติ'),
+    '#lbl-theme-setting': msg('lblTheme', 'ธีมสี'),
+    '#lbl-font-family': msg('lblFontFamily', 'รูปแบบตัวอักษร'),
+    '#lbl-size-setting': msg('lblWindowSize', 'ขนาดหน้าต่าง'),
+    '#lbl-rate-setting': msg('popupRateLabel', 'ความเร็วเสียงอ่าน'),
+    '#lbl-outside-close': msg('popupCloseOutside', 'คลิกนอกหน้าต่างเพื่อปิดการ์ด'),
+    '#settings-hint': msg('popupSettingsHint', ''),
+    '#settings-preview-text': msg('popupPreviewText', 'ตัวอย่าง: ยาพาราเซตามอล 500 มก.'),
+    '#detail-back': `← ${msg('popupBack', 'กลับ')}`,
+    '#detail-copy': msg('btnCopy', 'คัดลอก').replace('ข้อมูลยา', ''),
+    '#detail-speak': `🔊 ${msg('lblSpeak', 'ฟังเสียง')}`,
+    '#set-size-reset': msg('resetWindowSize', 'รีเซ็ตขนาดเริ่มต้น'),
+    '#lbl-search-input': msg('popupSearchLabel', 'ค้นหายา'),
+    '#lbl-cat-select': msg('popupCategoriesLabel', 'หมวดหมู่ยา'),
+  };
+  for (const [sel, text] of Object.entries(textMap)) $(sel).textContent = text;
+  const ariaMap = {
+    '#pp-nav': msg('popupNavLabel', 'เมนูหลัก Yacool'),
+    '#search-clear': msg('popupClearSearch', 'ล้างคำค้นหา'),
+    '#set-font-dec': msg('btnFontDecrease', 'ลดขนาดตัวอักษร'),
+    '#set-font-inc': msg('btnFontIncrease', 'เพิ่มขนาดตัวอักษร'),
+  };
+  for (const [sel, label] of Object.entries(ariaMap)) $(sel).setAttribute('aria-label', label);
   $('#search-input').placeholder = msg('popupSearchPlaceholder', 'พิมพ์ชื่อยา...');
-  $('#lbl-theme-setting').textContent = msg('lblTheme', 'ธีมสี');
-  $('#lbl-font-family').textContent = msg('lblFontFamily', 'รูปแบบตัวอักษร');
-  $('#lbl-size-setting').textContent = msg('lblWindowSize', 'ขนาดหน้าต่าง');
-  $('#lbl-rate-setting').textContent = msg('popupRateLabel', 'ความเร็วเสียงอ่าน');
-  $('#lbl-outside-close').textContent = msg('popupCloseOutside', 'คลิกนอกหน้าต่างเพื่อปิดการ์ด');
-  $('#settings-hint').textContent = msg('popupSettingsHint', '');
-  $('#settings-preview-text').textContent = msg('popupPreviewText', 'ตัวอย่าง: ยาพาราเซตามอล 500 มก.');
-  $('#detail-back').textContent = `← ${msg('popupBack', 'กลับ')}`;
-  $('#detail-copy').textContent = msg('btnCopy', 'คัดลอก').replace('ข้อมูลยา', '');
-  $('#detail-speak').textContent = `🔊 ${msg('lblSpeak', 'ฟังเสียง')}`;
-  $('#set-size-reset').textContent = msg('resetWindowSize', 'รีเซ็ตขนาดเริ่มต้น');
 }
 
 function buildSettingPickers() {
-  const themeGrid = $('#theme-grid');
-  themeGrid.replaceChildren();
-  THEME_META.forEach((th) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'pp-theme-btn';
-    btn.dataset.themeId = th.id;
-    const dot = document.createElement('span');
-    dot.className = 'pp-theme-dot';
-    dot.style.background = th.swatch;
-    const label = document.createElement('span');
-    label.textContent = msg(th.labelKey, th.id);
-    btn.append(dot, label);
-    btn.addEventListener('click', () => {
-      state.prefs.theme = th.id;
-      state.prefs.highContrast = th.id === 'contrast';
-      savePrefs();
-    });
-    themeGrid.append(btn);
-  });
+  $('#theme-grid').replaceChildren(
+    ...THEME_META.map((th) => {
+      const dot = el('span', { class: 'pp-theme-dot' });
+      dot.style.background = th.swatch;
+      return el(
+        'button',
+        {
+          type: 'button',
+          class: 'pp-theme-btn',
+          'data-theme-id': th.id,
+          onclick: () => {
+            state.prefs.theme = th.id;
+            state.prefs.highContrast = th.id === 'contrast';
+            savePrefs();
+          },
+        },
+        dot,
+        el('span', { text: msg(th.labelKey, th.id) }),
+      );
+    }),
+  );
 
-  const fontGrid = $('#font-grid');
-  fontGrid.replaceChildren();
-  CONFIG.UI.FONTS.forEach((f) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'pp-font-btn';
-    btn.dataset.fontId = f.id;
-    btn.style.fontFamily = f.stack;
-    const name = document.createElement('strong');
-    const rawLabel = msg(f.labelKey, f.id);
-    name.textContent = rawLabel.replace(/\s*\(.*\)$/, '');
-    const sample = document.createElement('small');
-    sample.textContent = f.sample;
-    btn.append(name, sample);
-    btn.addEventListener('click', () => {
-      state.prefs.fontFamily = f.id;
-      savePrefs();
-    });
-    fontGrid.append(btn);
-  });
+  $('#font-grid').replaceChildren(
+    ...CONFIG.UI.FONTS.map((f) => {
+      const btn = el(
+        'button',
+        {
+          type: 'button',
+          class: 'pp-font-btn',
+          'data-font-id': f.id,
+          onclick: () => { state.prefs.fontFamily = f.id; savePrefs(); },
+        },
+        el('strong', { text: msg(f.labelKey, f.id).replace(/\s*\(.*\)$/, '') }),
+        el('small', { text: f.sample }),
+      );
+      btn.style.fontFamily = f.stack;
+      return btn;
+    }),
+  );
 }
 
 function renderCategories() {
-  const bar = $('#cat-bar');
-  bar.replaceChildren();
-  const allBtn = document.createElement('button');
-  allBtn.type = 'button';
-  allBtn.className = 'pp-cat-pill';
-  allBtn.textContent = msg('popupAllCategories', 'ทั้งหมด');
-  allBtn.setAttribute('aria-pressed', String(state.activeCat === 'all'));
-  allBtn.addEventListener('click', () => { state.activeCat = 'all'; renderCategories(); renderSearch($('#search-input').value); });
-  bar.append(allBtn);
-
-  state.categories.forEach((cat) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'pp-cat-pill';
-    btn.textContent = cat.thai_name.replace(/^ยา/, '').slice(0, 22);
-    btn.title = cat.thai_name;
-    btn.setAttribute('aria-pressed', String(state.activeCat === cat.id));
-    btn.addEventListener('click', () => { state.activeCat = cat.id; renderCategories(); renderSearch($('#search-input').value); });
-    bar.append(btn);
-  });
+  const select = $('#cat-select');
+  const options = [
+    { id: 'all', label: `${msg('popupAllCategories', 'ทั้งหมด')} (${state.entries.length})` },
+    ...state.categories.map((cat) => ({ id: cat.id, label: cat.thai_name })),
+  ];
+  select.replaceChildren(
+    ...options.map((cat) => el('option', { value: cat.id, text: cat.label })),
+  );
+  select.value = state.activeCat;
 }
 
 function renderHeaderCount() {
-  $('#pp-bookmark-count').textContent = `★ ${state.bookmarks.size}`;
+  const count = state.bookmarks.size;
+  const badge = $('#pp-bookmark-count');
+  badge.textContent = `★ ${count}`;
+  badge.setAttribute('aria-label', msg('popupBookmarkCount', 'ยาที่บันทึกไว้ {count} รายการ').replace('{count}', String(count)));
   $('#pp-db-count').textContent = `${state.entries.length} รายการ`;
 }
 
-function setTab(name) {
+function setTab(name, { focus = false, restoreFocus = false } = {}) {
   stopSpeech();
   state.activeTab = name;
   state.detailId = null;
   $('#view-detail').hidden = true;
-  $$('.pp-nav-btn').forEach((btn) => btn.setAttribute('aria-selected', String(btn.dataset.tab === name)));
+  $$('.pp-nav-btn').forEach((btn) => {
+    const selected = btn.dataset.tab === name;
+    btn.setAttribute('aria-selected', String(selected));
+    btn.tabIndex = selected ? 0 : -1;
+    if (focus && selected) btn.focus();
+  });
   for (const id of ['bookmarks', 'search', 'settings']) $(`#view-${id}`).hidden = id !== name;
   if (name === 'bookmarks') renderBookmarks();
-  if (name === 'search') renderSearch($('#search-input').value);
-  if (name === 'settings') renderSettings();
+  else if (name === 'search') renderSearch($('#search-input').value);
+  else if (name === 'settings') renderSettings();
+  if (restoreFocus && state.lastFocusedTrigger?.isConnected) {
+    state.lastFocusedTrigger.focus();
+    state.lastFocusedTrigger = null;
+  }
 }
 
 function makeDrugRow(entry) {
-  const saved = state.bookmarks.has(entry.id);
-  const row = document.createElement('div');
-  row.className = 'pp-item';
+  const star = el('button', {
+    type: 'button',
+    class: 'pp-btn pp-star',
+    onclick: () => toggleBookmark(entry.id),
+  });
+  setStarState(star, state.bookmarks.has(entry.id));
 
-  const bodyBtn = document.createElement('button');
-  bodyBtn.type = 'button';
-  bodyBtn.className = 'pp-item-body';
-  bodyBtn.addEventListener('click', () => openDetail(entry.id));
-
-  const top = document.createElement('div');
-  top.className = 'pp-item-top';
-  const title = document.createElement('span');
-  title.className = 'pp-item-title';
-  title.textContent = entry.thai_name;
-  top.append(title);
-
-  if (entry.safety_tag && TAG_KEY[entry.safety_tag]) {
-    const tag = document.createElement('span');
-    tag.className = `pp-tag pp-tag-${entry.safety_tag}`;
-    tag.textContent = msg(TAG_KEY[entry.safety_tag], entry.safety_tag);
-    top.append(tag);
-  }
-
-  const sub = document.createElement('div');
-  sub.className = 'pp-item-sub';
-  sub.textContent = entry.generic_name || '';
-  bodyBtn.append(top, sub);
-
-  const star = document.createElement('button');
-  star.type = 'button';
-  star.className = 'pp-btn pp-star';
-  star.setAttribute('aria-pressed', String(saved));
-  star.setAttribute('aria-label', msg(saved ? 'btnBookmarked' : 'btnBookmark'));
-  star.textContent = saved ? '★' : '☆';
-  star.addEventListener('click', () => toggleBookmark(entry.id));
-
-  row.append(bodyBtn, star);
-  return row;
+  return el(
+    'div',
+    { class: 'pp-item' },
+    el(
+      'button',
+      { type: 'button', class: 'pp-item-body', onclick: (e) => openDetail(entry.id, e.currentTarget) },
+      el('div', { class: 'pp-item-top' }, el('span', { class: 'pp-item-title', text: entry.thai_name }), createSafetyTag(entry.safety_tag)),
+      el('div', { class: 'pp-item-sub', text: entry.generic_name || '' }),
+    ),
+    star,
+  );
 }
 
 function renderBookmarks() {
-  const box = $('#bookmarks-list');
-  box.replaceChildren();
   const items = [...state.bookmarks].map((id) => state.byId.get(id)).filter(Boolean);
-  if (items.length === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'pp-empty';
-    empty.textContent = msg('popupBookmarksEmpty', 'ยังไม่มีรายการยาที่บันทึกไว้');
-    box.append(empty);
-  } else {
-    items.forEach((entry) => box.append(makeDrugRow(entry)));
-  }
+  $('#bookmarks-list').replaceChildren(
+    ...(items.length
+      ? items.map(makeDrugRow)
+      : [
+          el(
+            'div',
+            { class: 'pp-empty' },
+            el('p', {
+              class: 'pp-empty-text',
+              text: msg('popupBookmarksEmpty', 'ยังไม่มีรายการยาที่บันทึกไว้ กดรูปดาว (☆) บนการ์ดยาเพื่อเก็บไว้ดูภายหลัง'),
+            }),
+            el('button', {
+              type: 'button',
+              class: 'pp-btn pp-empty-cta',
+              text: `${msg('popupTabSearch', 'ค้นหายา')} →`,
+              onclick: () => {
+                setTab('search');
+                $('#search-input').focus();
+              },
+            }),
+          ),
+        ]),
+  );
 
   const recentItems = state.history.map((id) => state.byId.get(id)).filter(Boolean);
-  const recentBlock = $('#recent-block');
-  const recentList = $('#recent-list');
-  recentList.replaceChildren();
-  recentBlock.hidden = recentItems.length === 0;
-  recentItems.forEach((entry) => recentList.append(makeDrugRow(entry)));
+  $('#recent-block').hidden = recentItems.length === 0;
+  $('#recent-list').replaceChildren(...recentItems.map(makeDrugRow));
 }
 
 function renderSearch(query) {
-  const box = $('#search-list');
-  box.replaceChildren();
   const q = String(query ?? '').trim();
   $('#search-clear').hidden = q.length === 0;
 
@@ -294,14 +324,11 @@ function renderSearch(query) {
   if (state.activeCat !== 'all') items = items.filter((e) => e.category_id === state.activeCat);
 
   $('#search-meta').textContent = `${items.length} รายการ`;
-  if (items.length === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'pp-empty';
-    empty.textContent = msg('notFoundTitle', 'ไม่พบข้อมูล').replace('{query}', q || state.activeCat);
-    box.append(empty);
-    return;
-  }
-  items.forEach((entry) => box.append(makeDrugRow(entry)));
+  $('#search-list').replaceChildren(
+    ...(items.length
+      ? items.map(makeDrugRow)
+      : [el('div', { class: 'pp-empty', text: msg('notFoundTitle', 'ไม่พบข้อมูล').replace('{query}', q || state.activeCat) })]),
+  );
 }
 
 async function recordHistory(id) {
@@ -309,114 +336,96 @@ async function recordHistory(id) {
   await store.set(CONFIG.UI.HISTORY_KEY, state.history);
 }
 
-function openDetail(id) {
+function openDetail(id, triggerEl = null) {
   const entry = state.byId.get(id);
   if (!entry) return;
   stopSpeech();
   recordHistory(id);
   state.detailId = id;
+  if (triggerEl) state.lastFocusedTrigger = triggerEl;
   for (const name of ['bookmarks', 'search', 'settings']) $(`#view-${name}`).hidden = true;
   $('#view-detail').hidden = false;
+  setStarState($('#detail-star'), state.bookmarks.has(id));
 
-  const saved = state.bookmarks.has(id);
-  const star = $('#detail-star');
-  star.setAttribute('aria-pressed', String(saved));
-  star.textContent = saved ? '★' : '☆';
+  const sections = buildSections(entry, (k) => msg(k));
+  const panels = [];
+  const tabs = [];
+  let activeSec = 0;
+  const tabBar = el('div', {
+    class: 'pp-sec-tabs',
+    role: 'tablist',
+    'aria-label': msg('popupSectionTabsLabel', 'หัวข้อข้อมูลยา'),
+  });
 
-  const host = $('#detail-content');
-  host.replaceChildren();
-  const card = document.createElement('div');
-  card.className = 'pp-detail-card';
-
-  if (entry.safety_tag && TAG_KEY[entry.safety_tag]) {
-    const tag = document.createElement('span');
-    tag.className = `pp-tag pp-tag-${entry.safety_tag}`;
-    tag.textContent = msg(TAG_KEY[entry.safety_tag], entry.safety_tag);
-    card.append(tag);
+  function selectSection(idx, { focus = false } = {}) {
+    activeSec = idx;
+    tabs.forEach((b, j) => {
+      const selected = j === idx;
+      b.setAttribute('aria-selected', String(selected));
+      b.tabIndex = selected ? 0 : -1;
+      if (focus && selected) b.focus();
+    });
+    panels.forEach((p, j) => { p.hidden = j !== idx; });
   }
 
-  const title = document.createElement('h2');
-  title.className = 'pp-detail-title';
-  title.textContent = entry.thai_name;
-  const sub = document.createElement('p');
-  sub.className = 'pp-detail-sub';
-  sub.textContent = entry.generic_name || '';
-  card.append(title, sub);
-
-  const secs = CONFIG.SECTIONS
-    .map((sec) => {
-      const items = entry[sec.key];
-      if (!Array.isArray(items) || items.length === 0) return null;
-      const labelKey = sec.labelByRoute?.[entry.route] ?? sec.labelKey;
-      return { sec, label: msg(labelKey, sec.key), items };
-    })
-    .filter(Boolean);
-
-  const tabBar = document.createElement('div');
-  tabBar.className = 'pp-sec-tabs';
-  tabBar.setAttribute('role', 'tablist');
-  const panels = [];
-
-  secs.forEach((item, idx) => {
-    const tBtn = document.createElement('button');
-    tBtn.type = 'button';
-    tBtn.className = 'pp-sec-tab';
-    tBtn.setAttribute('role', 'tab');
-    tBtn.setAttribute('aria-selected', String(idx === 0));
-    tBtn.textContent = item.label;
-    tBtn.addEventListener('click', () => {
-      tabBar.querySelectorAll('.pp-sec-tab').forEach((b, j) => b.setAttribute('aria-selected', String(j === idx)));
-      panels.forEach((p, j) => { p.hidden = j !== idx; });
+  sections.forEach((sec, idx) => {
+    const tabId = `pp-sec-tab-${idx}`;
+    const panelId = `pp-sec-panel-${idx}`;
+    const tabBtn = el('button', {
+      type: 'button',
+      class: 'pp-sec-tab',
+      id: tabId,
+      role: 'tab',
+      'aria-selected': String(idx === 0),
+      'aria-controls': panelId,
+      tabindex: idx === 0 ? '0' : '-1',
+      text: sec.label,
+      onclick: () => selectSection(idx),
     });
-    tabBar.append(tBtn);
+    tabs.push(tabBtn);
+    tabBar.append(tabBtn);
 
-    const panel = document.createElement('div');
-    panel.className = 'pp-detail-sec';
-    panel.dataset.tone = item.sec.tone;
-    panel.hidden = idx !== 0;
-    const ul = document.createElement('ul');
-    item.items.forEach((txt) => {
-      const li = document.createElement('li');
-      li.textContent = txt;
-      ul.append(li);
-    });
-    panel.append(ul);
-
-    for (const subSec of item.sec.subSections ?? []) {
-      const subItems = entry[subSec.key];
-      if (!Array.isArray(subItems) || subItems.length === 0) continue;
-      const sh = document.createElement('h4');
-      sh.className = 'pp-subhead';
-      sh.textContent = `↺ ${msg(subSec.labelKey, subSec.key)}`;
-      const sul = document.createElement('ul');
-      subItems.forEach((txt) => {
-        const li = document.createElement('li');
-        li.textContent = txt;
-        sul.append(li);
-      });
-      panel.append(sh, sul);
-    }
+    const panel = el(
+      'div',
+      {
+        class: 'pp-detail-sec',
+        id: panelId,
+        role: 'tabpanel',
+        'aria-labelledby': tabId,
+        'data-tone': sec.tone,
+        hidden: idx !== 0,
+      },
+      el('ul', null, sec.items.map((txt) => el('li', { text: txt }))),
+      ...sec.subSections.flatMap((sub) => [
+        el('h3', { class: 'pp-subhead', text: `↺ ${sub.label}` }),
+        el('ul', null, sub.items.map((txt) => el('li', { text: txt }))),
+      ]),
+    );
     panels.push(panel);
   });
 
-  card.append(tabBar, ...panels);
-  host.append(card);
+  tabBar.addEventListener('keydown', (e) => handleTablistKey(e, tabs, activeSec, selectSection));
+
+  const titleEl = el('h2', { class: 'pp-detail-title', id: 'detail-title', tabindex: '-1', text: entry.thai_name });
+  $('#detail-content').replaceChildren(
+    el(
+      'div',
+      { class: 'pp-detail-card' },
+      createSafetyTag(entry.safety_tag),
+      titleEl,
+      el('p', { class: 'pp-detail-sub', text: entry.generic_name || '' }),
+      tabBar,
+      ...panels,
+    ),
+  );
+  titleEl.focus();
 }
 
 async function copyDetail() {
   const entry = state.byId.get(state.detailId);
   if (!entry) return;
-  const lines = [entry.thai_name, entry.generic_name].filter(Boolean);
-  for (const sec of CONFIG.SECTIONS) {
-    const items = entry[sec.key];
-    if (!Array.isArray(items) || items.length === 0) continue;
-    lines.push('', `[${msg(sec.labelByRoute?.[entry.route] ?? sec.labelKey)}]`, ...items.map((x) => `• ${x}`));
-    for (const sub of sec.subSections ?? []) {
-      const subItems = entry[sub.key];
-      if (Array.isArray(subItems) && subItems.length) lines.push(`${msg(sub.labelKey)}:`, ...subItems.map((x) => `• ${x}`));
-    }
-  }
-  await navigator.clipboard?.writeText(lines.join('\n')).catch(() => {});
+  const text = formatResultText(entry.thai_name, entry.generic_name, buildSections(entry, (k) => msg(k)));
+  await navigator.clipboard?.writeText(text).catch(() => {});
   showToast(msg('copiedNotice', 'คัดลอกข้อมูลยาแล้ว'));
 }
 
@@ -427,19 +436,14 @@ async function toggleBookmark(id) {
   await store.set(CONFIG.UI.BOOKMARKS_KEY, [...state.bookmarks]);
   renderHeaderCount();
   showToast(msg(added ? 'bookmarkAdded' : 'bookmarkRemoved'));
-  if (state.detailId === id) {
-    $('#detail-star').setAttribute('aria-pressed', String(added));
-    $('#detail-star').textContent = added ? '★' : '☆';
-  } else if (state.activeTab === 'bookmarks') {
-    renderBookmarks();
-  } else if (state.activeTab === 'search') {
-    renderSearch($('#search-input').value);
-  }
+  if (state.detailId === id) setStarState($('#detail-star'), added);
+  else if (state.activeTab === 'bookmarks') renderBookmarks();
+  else if (state.activeTab === 'search') renderSearch($('#search-input').value);
 }
 
 function renderSettings() {
   const scales = CONFIG.UI.FONT_SCALES;
-  const step = Math.min(Math.max(Number(state.prefs.fontStep) || 0, 0), scales.length - 1);
+  const step = clampFontStep(state.prefs.fontStep);
   const pct = `${Math.round(scales[step] * 100)}%`;
   $('#set-font-val').textContent = pct;
   $('#preview-meta').textContent = pct;
@@ -462,7 +466,7 @@ function renderSettings() {
 
   const outsideOn = Boolean(state.prefs.closeOnOutsideClick);
   $('#set-outside-close').setAttribute('aria-pressed', String(outsideOn));
-  $('#set-outside-close').textContent = outsideOn ? 'ON' : 'OFF';
+  $('#set-outside-close').textContent = outsideOn ? msg('popupToggleOn', 'เปิด') : msg('popupToggleOff', 'ปิด');
 }
 
 async function savePrefs() {
@@ -473,15 +477,14 @@ async function savePrefs() {
 async function init() {
   applyLabels();
   buildSettingPickers();
-  const [db, rawCatDb, savedBookmarks, savedHistory, savedPrefs] = await Promise.all([
+  const [db, savedBookmarks, savedHistory, savedPrefs] = await Promise.all([
     loadDatabase(),
-    fetch(ext?.runtime?.getURL ? ext.runtime.getURL(CONFIG.DATABASE.PATH) : 'data/drugs_database.json').then((r) => r.json()).catch(() => ({})),
     store.get(CONFIG.UI.BOOKMARKS_KEY),
     store.get(CONFIG.UI.HISTORY_KEY),
     store.get(CONFIG.UI.PREF_KEY),
   ]);
   state.entries = db.entries;
-  state.categories = Array.isArray(rawCatDb.categories) ? rawCatDb.categories : [];
+  state.categories = db.categories;
   state.byId = new Map(db.entries.map((e) => [e.id, e]));
   state.index = buildIndex(db.entries);
   state.bookmarks = new Set(Array.isArray(savedBookmarks) ? savedBookmarks : []);
@@ -497,18 +500,30 @@ async function init() {
   const hashTab = new URLSearchParams(location.hash.slice(1)).get('tab');
   setTab(['bookmarks', 'search', 'settings'].includes(hashTab) ? hashTab : 'bookmarks');
 
-  $$('.pp-nav-btn').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+  const navBtns = $$('.pp-nav-btn');
+  navBtns.forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+  $('#pp-nav').addEventListener('keydown', (e) => {
+    const activeIdx = Math.max(0, navBtns.findIndex((b) => b.dataset.tab === state.activeTab));
+    handleTablistKey(e, navBtns, activeIdx, (idx, opts) => setTab(navBtns[idx].dataset.tab, opts));
+  });
   $('#search-input').addEventListener('input', (e) => renderSearch(e.target.value));
   $('#search-clear').addEventListener('click', () => { $('#search-input').value = ''; renderSearch(''); $('#search-input').focus(); });
+  $('#cat-select').addEventListener('change', (e) => { state.activeCat = e.target.value; renderSearch($('#search-input').value); });
   $('#btn-clear-history').addEventListener('click', async () => { state.history = []; await store.set(CONFIG.UI.HISTORY_KEY, []); renderBookmarks(); });
 
-  $('#detail-back').addEventListener('click', () => setTab(state.activeTab));
+  $('#detail-back').addEventListener('click', () => setTab(state.activeTab, { restoreFocus: true }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.detailId) {
+      e.preventDefault();
+      setTab(state.activeTab, { restoreFocus: true });
+    }
+  });
   $('#detail-star').addEventListener('click', () => state.detailId && toggleBookmark(state.detailId));
   $('#detail-copy').addEventListener('click', copyDetail);
   $('#detail-speak').addEventListener('click', () => state.detailId && speakEntry(state.byId.get(state.detailId)));
 
-  $('#set-font-dec').addEventListener('click', () => { state.prefs.fontStep = Math.max(0, state.prefs.fontStep - 1); savePrefs(); });
-  $('#set-font-inc').addEventListener('click', () => { state.prefs.fontStep = Math.min(CONFIG.UI.FONT_SCALES.length - 1, state.prefs.fontStep + 1); savePrefs(); });
+  $('#set-font-dec').addEventListener('click', () => { state.prefs.fontStep = clampFontStep(state.prefs.fontStep - 1); savePrefs(); });
+  $('#set-font-inc').addEventListener('click', () => { state.prefs.fontStep = clampFontStep(state.prefs.fontStep + 1); savePrefs(); });
   $('#set-size-reset').addEventListener('click', () => { state.prefs.windowSize = null; savePrefs(); });
   $$('[data-rate]').forEach((b) => b.addEventListener('click', () => { state.prefs.ttsRate = Number(b.dataset.rate); savePrefs(); }));
   $('#set-outside-close').addEventListener('click', () => { state.prefs.closeOnOutsideClick = !state.prefs.closeOnOutsideClick; savePrefs(); });

@@ -99,9 +99,7 @@ async function recordHistory(drugId) {
 
 async function lookup(selectionText, tab) {
   const payload = await createPayload(selectionText);
-  if (payload?.results?.[0]?.id) {
-    recordHistory(payload.results[0].id);
-  }
+  if (payload.results[0]?.id) recordHistory(payload.results[0].id);
   if (tab?.id != null && tab.id !== chrome.tabs.TAB_ID_NONE) {
     try {
       await showInTab(tab.id, payload);
@@ -125,7 +123,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 // Keyboard shortcut (see "commands" in manifest.json) — no mouse needed.
 chrome.commands.onCommand.addListener(async (command, tab) => {
   if (command !== 'lookup-selection' || tab?.id == null) return;
-  let selectionText = '';
   try {
     const injections = await chrome.scripting.executeScript({
       target: { tabId: tab.id, allFrames: true },
@@ -139,9 +136,9 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
         return '';
       },
     });
-    selectionText = injections.map((item) => item?.result ?? '').find((text) => text.trim()) ?? '';
+    const selectionText = injections.map((item) => item?.result ?? '').find((text) => text.trim());
+    if (selectionText) lookup(selectionText, tab);
   } catch (error) {
     console.warn('[Yacool] Cannot read the selection on this page:', error?.message);
   }
-  if (selectionText.trim()) lookup(selectionText, tab);
 });

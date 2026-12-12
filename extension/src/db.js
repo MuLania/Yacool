@@ -28,17 +28,14 @@ export function normalizeDatabase(raw) {
     throw new Error(`Unsupported database schema_version "${raw.schema_version}"`);
   }
 
-  const categories = new Map((raw.categories ?? []).map((c) => [c.id, c]));
   // Schema 1.0 uses "entries"; accept the older working name "drugs" too.
   const rawEntries = Array.isArray(raw.entries) ? raw.entries : Array.isArray(raw.drugs) ? raw.drugs : [];
 
   const entries = rawEntries
     .filter((e) => e && typeof e.id === 'string' && typeof e.thai_name === 'string')
     .map((e) => {
-      const entry = { ...e, type: e.type ?? 'drug', route: e.route ?? 'other' };
+      const entry = { ...e, type: e.type ?? 'drug', route: e.route ?? (e.type === 'term' ? 'other' : 'oral') };
       for (const field of LIST_FIELDS) entry[field] = toList(e[field]);
-      const category = categories.get(e.category_id);
-      entry.category_name = category ? category.thai_name : '';
       return entry;
     });
 
@@ -49,6 +46,7 @@ export function normalizeDatabase(raw) {
       lastUpdated: raw.last_updated ?? '',
       status: raw.status ?? 'published',
     },
+    categories: Array.isArray(raw.categories) ? raw.categories : [],
     entries,
   };
 }

@@ -1,5 +1,5 @@
-// WCAG 2.2 contrast check across all 5 themes in extension/styles.css.
-// Usage: node scripts/check_contrast.mjs   (exit code 1 if any text pair < 7:1)
+// WCAG 2.2 contrast check across all 5 themes in extension/styles.css and extension/popup.css.
+// Usage: node scripts/check_contrast.mjs   (exit code 1 if any card text pair < 7:1 or popup text pair < 4.5:1)
 
 const PAIRS = [
   // Default (Ocean Glass)
@@ -55,6 +55,22 @@ const PAIRS = [
   ['contrast', 'วิธีใช้ heading', '#7dd3fc', '#111520', 'text'],
   ['contrast', 'ข้อควรระวัง heading', '#fda4af', '#111520', 'text'],
   ['contrast', 'เมื่อลืมยา heading', '#fde68a', '#111520', 'text'],
+
+  // Popup-specific pairs (WCAG AA >= 4.5:1)
+  ['default', 'Popup muted on bg', '#475569', '#f1f5f9', 'aa'],
+  ['default', 'Popup chip', '#0c4a6e', '#e0f2fe', 'aa'],
+  ['default', 'Popup dangerous tag', '#713f12', '#fef3c7', 'aa'],
+  ['default', 'Popup star active', '#92400e', '#fef3c7', 'aa'],
+  ['default', 'Popup link button', '#0f3d6e', '#ffffff', 'aa'],
+  ['sepia', 'Popup muted on bg', '#524133', '#f4eee1', 'aa'],
+  ['sepia', 'Popup star active', '#92400e', '#fef3c7', 'aa'],
+  ['mint', 'Popup muted on bg', '#2c5245', '#eaf7f1', 'aa'],
+  ['mint', 'Popup star active', '#92400e', '#fef3c7', 'aa'],
+  ['dark', 'Popup muted on bg', '#cbd5e1', '#0f172a', 'aa'],
+  ['dark', 'Popup dangerous tag', '#fde68a', '#2a1d08', 'aa'],
+  ['dark', 'Popup link button', '#7dd3fc', '#1e293b', 'aa'],
+  ['contrast', 'Popup muted on surface', '#e2e8f0', '#111520', 'aa'],
+  ['contrast', 'Popup toast', '#090b10', '#ffd166', 'aa'],
 ];
 
 function luminance(hex) {
@@ -71,10 +87,10 @@ function ratio(fg, bg) {
 let failed = 0;
 const rows = PAIRS.map(([theme, usage, fg, bg, kind]) => {
   const r = ratio(fg, bg);
-  const need = kind === 'text' ? 7 : 3;
+  const need = kind === 'text' ? 7 : kind === 'aa' ? 4.5 : 3;
   const pass = r >= need;
   if (!pass) failed += 1;
-  const level = kind === 'text' ? (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'FAIL') : r >= 3 ? 'Pass (≥3:1)' : 'FAIL';
+  const level = kind === 'ui' ? (r >= 3 ? 'Pass (≥3:1)' : 'FAIL') : (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'FAIL');
   return `| ${theme} | ${usage} | \`${fg}\` | \`${bg}\` | ${r.toFixed(2)}:1 | ${level} |`;
 });
 

@@ -26,37 +26,42 @@ const categoryIds = new Set((raw.categories ?? []).map((c) => c.id));
 const sourceIds = new Set((raw.sources ?? []).map((s) => s.id));
 const ids = new Set();
 const sectionKeys = CONFIG.SECTIONS.flatMap((s) => [s.key, ...(s.subSections ?? []).map((sub) => sub.key)]);
+const knownFields = new Set([
+  'id', 'code', 'type', 'category_id', 'drug_class', 'thai_name', 'generic_name', 'active_ingredients',
+  'dosage_form', 'route', 'safety_tag', 'household_remedy', 'keywords', 'exact_keywords', 'summary',
+  'references', 'review', ...sectionKeys,
+]);
+let unreviewedCount = 0;
 
 for (const [i, entry] of (raw.entries ?? []).entries()) {
   const where = `entries[${i}] (${entry.id ?? 'no id'})`;
-  for (const field of ['id', 'type', 'thai_name', 'keywords']) {
+  for (const field of ['id', 'thai_name']) {
     if (entry[field] == null || entry[field] === '') errors.push(`${where}: missing "${field}"`);
   }
+  const type = entry.type ?? 'drug';
   if (entry.id && !/^[a-z0-9][a-z0-9-]*$/.test(entry.id)) errors.push(`${where}: id must be lowercase a-z, 0-9, "-"`);
   if (ids.has(entry.id)) errors.push(`${where}: duplicate id`);
   ids.add(entry.id);
-  if (!['drug', 'term'].includes(entry.type)) errors.push(`${where}: type must be "drug" or "term"`);
+  if (!['drug', 'term'].includes(type)) errors.push(`${where}: type must be "drug" or "term"`);
   if (entry.category_id && !categoryIds.has(entry.category_id)) errors.push(`${where}: unknown category_id "${entry.category_id}"`);
   for (const ref of entry.references ?? []) if (!sourceIds.has(ref)) errors.push(`${where}: unknown reference "${ref}"`);
   if (entry.route && !['oral', 'topical', 'rectal', 'inhaled', 'ophthalmic', 'otic', 'injection', 'other'].includes(entry.route)) {
     errors.push(`${where}: unknown route "${entry.route}"`);
   }
 
-  const required = entry.type === 'term' ? ['definition'] : ['indications', 'dosage', 'precautions'];
+  const required = type === 'term' ? ['definition'] : ['indications', 'dosage', 'precautions'];
   for (const key of required) {
     const value = entry[key];
     const empty = value == null || (Array.isArray(value) ? value.length === 0 : String(value).trim() === '');
     if (empty) errors.push(`${where}: "${key}" is empty`);
   }
   for (const key of Object.keys(entry)) {
-    const known = ['id', 'code', 'type', 'category_id', 'drug_class', 'thai_name', 'generic_name', 'active_ingredients', 'dosage_form', 'route',
-      'safety_tag', 'household_remedy', 'keywords', 'exact_keywords', 'summary', 'references', 'review', ...sectionKeys];
-    if (!known.includes(key)) warnings.push(`${where}: field "${key}" is not shown by the current UI (ok if intentional)`);
+    if (!knownFields.has(key)) warnings.push(`${where}: field "${key}" is not shown by the current UI (ok if intentional)`);
   }
   for (const k of [...(entry.keywords ?? []), ...(entry.exact_keywords ?? [])]) {
     if (!compact(k)) errors.push(`${where}: empty keyword after normalisation ("${k}")`);
   }
-  if (entry.review?.reviewed !== true) warnings.push(`${where}: not yet reviewed by a pharmacist`);
+  if (entry.review?.reviewed !== true) unreviewedCount += 1;
 }
 
 // Every entry must be findable by its own Thai and generic name.
@@ -74,9 +79,8 @@ try {
   errors.push(error.message);
 }
 
-const reviewWarnings = warnings.filter((w) => w.includes('not yet reviewed')).length;
-for (const w of warnings.filter((w) => !w.includes('not yet reviewed'))) console.warn(`⚠ ${w}`);
-if (reviewWarnings) console.warn(`⚠ ${reviewWarnings} entr${reviewWarnings === 1 ? 'y has' : 'ies have'} not been reviewed by a pharmacist yet`);
+for (const w of warnings) console.warn(`⚠ ${w}`);
+if (unreviewedCount) console.warn(`⚠ ${unreviewedCount} entr${unreviewedCount === 1 ? 'y has' : 'ies have'} not been reviewed by a pharmacist yet`);
 for (const e of errors) console.error(`✖ ${e}`);
 
 if (errors.length) {

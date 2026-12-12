@@ -16,13 +16,13 @@
           <small class="pp-brand-sub" id="pp-db-count">125 รายการ</small>
         </div>
       </div>
-      <span class="pp-count" id="pp-bookmark-count">★ 0</span>
+      <span class="pp-count" id="pp-bookmark-count" aria-label="ยาที่บันทึกไว้ 0 รายการ">★ 0</span>
     </header>
 
-    <nav class="pp-nav" role="tablist" aria-label="Yacool">
-      <button type="button" class="pp-nav-btn" role="tab" data-tab="bookmarks" aria-selected="true" id="tab-bookmarks">ที่บันทึกไว้</button>
-      <button type="button" class="pp-nav-btn" role="tab" data-tab="search" aria-selected="false" id="tab-search">ค้นหายา</button>
-      <button type="button" class="pp-nav-btn" role="tab" data-tab="settings" aria-selected="false" id="tab-settings">ตั้งค่า</button>
+    <nav class="pp-nav" id="pp-nav" role="tablist" aria-label="เมนูหลัก Yacool">
+      <button type="button" class="pp-nav-btn" role="tab" data-tab="bookmarks" aria-selected="true" aria-controls="view-bookmarks" tabindex="0" id="tab-bookmarks">ที่บันทึกไว้</button>
+      <button type="button" class="pp-nav-btn" role="tab" data-tab="search" aria-selected="false" aria-controls="view-search" tabindex="-1" id="tab-search">ค้นหายา</button>
+      <button type="button" class="pp-nav-btn" role="tab" data-tab="settings" aria-selected="false" aria-controls="view-settings" tabindex="-1" id="tab-settings">ตั้งค่า</button>
     </nav>
 
     <main class="pp-main" id="pp-main">
@@ -41,12 +41,16 @@
       <!-- Tab 2: Search & Category Browser -->
       <section class="pp-view" id="view-search" role="tabpanel" aria-labelledby="tab-search" hidden>
         <div class="pp-search-wrap">
+          <label class="pp-sr-only" for="search-input" id="lbl-search-input">ค้นหายา</label>
           <span class="pp-search-icon" aria-hidden="true">🔍</span>
           <input type="search" id="search-input" class="pp-input" autocomplete="off" />
-          <button type="button" class="pp-clear-btn" id="search-clear" hidden aria-label="Clear">✕</button>
+          <button type="button" class="pp-clear-btn" id="search-clear" hidden aria-label="ล้างคำค้นหา">✕</button>
         </div>
-        <div class="pp-cat-bar" id="cat-bar" role="group" aria-label="Categories"></div>
-        <div class="pp-result-meta" id="search-meta"></div>
+        <div class="pp-cat-wrap">
+          <label class="pp-sr-only" for="cat-select" id="lbl-cat-select">หมวดหมู่ยา</label>
+          <select id="cat-select" class="pp-select"></select>
+        </div>
+        <div class="pp-result-meta" id="search-meta" aria-live="polite"></div>
         <div id="search-list" class="pp-list"></div>
       </section>
 
@@ -63,26 +67,26 @@
 
         <div class="pp-setting-card">
           <div class="pp-setting-label" id="lbl-theme-setting">ธีมสี</div>
-          <div class="pp-theme-grid" id="theme-grid" role="group"></div>
+          <div class="pp-theme-grid" id="theme-grid" role="group" aria-labelledby="lbl-theme-setting"></div>
         </div>
 
         <div class="pp-setting-card">
           <div class="pp-setting-label" id="lbl-font-family">รูปแบบตัวอักษร</div>
-          <div class="pp-font-grid" id="font-grid" role="group"></div>
+          <div class="pp-font-grid" id="font-grid" role="group" aria-labelledby="lbl-font-family"></div>
         </div>
 
         <div class="pp-setting-card">
           <div class="pp-setting-label" id="lbl-font-setting">ขนาดตัวอักษรบนการ์ด</div>
-          <div class="pp-control-row">
-            <button type="button" class="pp-btn" id="set-font-dec">A−</button>
-            <strong class="pp-val" id="set-font-val">100%</strong>
-            <button type="button" class="pp-btn" id="set-font-inc">A+</button>
+          <div class="pp-control-row" role="group" aria-labelledby="lbl-font-setting">
+            <button type="button" class="pp-btn" id="set-font-dec" aria-label="ลดขนาดตัวอักษร">A−</button>
+            <strong class="pp-val" id="set-font-val" aria-live="polite">100%</strong>
+            <button type="button" class="pp-btn" id="set-font-inc" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
           </div>
         </div>
 
         <div class="pp-setting-card">
           <div class="pp-setting-label" id="lbl-rate-setting">ความเร็วเสียงอ่าน</div>
-          <div class="pp-seg-4" role="group">
+          <div class="pp-seg-4" role="group" aria-labelledby="lbl-rate-setting">
             <button type="button" class="pp-btn" data-rate="0.75">0.75x</button>
             <button type="button" class="pp-btn" data-rate="0.9">0.9x</button>
             <button type="button" class="pp-btn" data-rate="1">1.0x</button>
@@ -92,7 +96,7 @@
 
         <div class="pp-setting-card pp-setting-row">
           <span class="pp-setting-label" id="lbl-outside-close">คลิกนอกหน้าต่างเพื่อปิดการ์ด</span>
-          <button type="button" class="pp-btn pp-toggle" id="set-outside-close" aria-pressed="false">OFF</button>
+          <button type="button" class="pp-btn pp-toggle" id="set-outside-close" aria-labelledby="lbl-outside-close" aria-pressed="false">ปิด</button>
         </div>
 
         <div class="pp-setting-card pp-setting-row">
@@ -106,14 +110,14 @@
         <p class="pp-hint" id="settings-hint"></p>
       </section>
 
-      <!-- Drug Detail View (3-tab segmented reader matching on-page card) -->
-      <section class="pp-view" id="view-detail" hidden>
+      <!-- Drug Detail View -->
+      <section class="pp-view" id="view-detail" aria-labelledby="detail-title" hidden>
         <div class="pp-detail-top">
           <button type="button" class="pp-btn pp-back" id="detail-back">← กลับ</button>
           <div class="pp-detail-actions">
             <button type="button" class="pp-btn" id="detail-speak" aria-pressed="false">🔊 ฟังเสียง</button>
             <button type="button" class="pp-btn" id="detail-copy">คัดลอก</button>
-            <button type="button" class="pp-btn pp-star" id="detail-star" aria-pressed="false">☆</button>
+            <button type="button" class="pp-btn pp-star" id="detail-star" aria-pressed="false" aria-label="บันทึกยานี้ไว้ดูภายหลัง">☆</button>
           </div>
         </div>
         <div id="detail-content"></div>

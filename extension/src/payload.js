@@ -17,11 +17,11 @@ function collectStrings(getMessage) {
 
 function uiSettings() {
   return {
-    fontScales: [...CONFIG.UI.FONT_SCALES],
+    fontScales: CONFIG.UI.FONT_SCALES,
     defaultFontStep: CONFIG.UI.DEFAULT_FONT_STEP,
-    fonts: CONFIG.UI.FONTS.map((f) => ({ ...f })),
+    fonts: CONFIG.UI.FONTS,
     defaultFont: CONFIG.UI.DEFAULT_FONT,
-    themes: [...CONFIG.UI.THEMES],
+    themes: CONFIG.UI.THEMES,
     defaultTheme: CONFIG.UI.DEFAULT_THEME,
     minCardWidth: CONFIG.UI.MIN_CARD_WIDTH,
     maxCardWidth: CONFIG.UI.MAX_CARD_WIDTH,
@@ -30,18 +30,17 @@ function uiSettings() {
     ttsRate: CONFIG.UI.TTS_RATE,
     prefKey: CONFIG.UI.PREF_KEY,
     bookmarksKey: CONFIG.UI.BOOKMARKS_KEY,
-    historyKey: CONFIG.UI.HISTORY_KEY,
   };
 }
 
-function buildSections(entry, getMessage) {
+export function buildSections(entry, getMessage) {
   return CONFIG.SECTIONS.map((section) => {
-    const items = Array.isArray(entry[section.key]) ? entry[section.key] : [];
+    const items = entry[section.key] ?? [];
     const subSections = (section.subSections ?? [])
       .map((sub) => {
-        const subItems = Array.isArray(entry[sub.key]) ? entry[sub.key] : [];
+        const subItems = entry[sub.key] ?? [];
         if (subItems.length === 0) return null;
-        return { key: sub.key, label: getMessage(sub.labelKey) || sub.labelKey, icon: sub.icon, items: [...subItems] };
+        return { key: sub.key, label: getMessage(sub.labelKey) || sub.labelKey, icon: sub.icon, items: subItems };
       })
       .filter(Boolean);
     if (items.length === 0 && subSections.length === 0) return null;
@@ -51,23 +50,30 @@ function buildSections(entry, getMessage) {
       label: getMessage(labelKey) || labelKey,
       icon: section.icon,
       tone: section.tone,
-      items: [...items],
+      items,
       subSections,
     };
   }).filter(Boolean);
 }
 
+export function formatResultText(title, subtitle, sections) {
+  const lines = [title, subtitle].filter(Boolean);
+  for (const sec of sections || []) {
+    lines.push('', `[${sec.label}]`, ...(sec.items || []).map((x) => `• ${x}`));
+    for (const sub of sec.subSections || []) {
+      lines.push(`${sub.label}:`, ...(sub.items || []).map((x) => `• ${x}`));
+    }
+  }
+  return lines.join('\n');
+}
+
 function toCardResult({ entry, matchType }, getMessage) {
   return {
     id: entry.id,
-    type: entry.type,
     title: entry.thai_name,
     subtitle: entry.generic_name ?? '',
-    category: entry.category_name ?? '',
     safetyTag: entry.safety_tag ?? null,
-    summary: entry.summary ?? '',
     matchType,
-    reviewed: Boolean(entry.review?.reviewed),
     sections: buildSections(entry, getMessage),
   };
 }
