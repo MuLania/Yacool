@@ -684,7 +684,15 @@
     state.body.replaceChildren();
     state.tabs = [];
 
-    if (!error && results.length > 0 && results.every((r) => r.matchType === 'partial')) {
+    if (!error && results.length > 0 && (state.payload.matchMode === 'symptom' || results.every((r) => r.matchType === 'symptom'))) {
+      state.body.append(
+        h(
+          'p',
+          { class: 'yc-notice yc-notice-symptom', icon: 'warning' },
+          h('span', { 'data-tts': '', text: t('symptomMatchNotice', { query: shorten(state.payload.query, 40) }) }),
+        ),
+      );
+    } else if (!error && results.length > 0 && results.every((r) => r.matchType === 'partial')) {
       state.body.append(h('p', { class: 'yc-notice', icon: 'info' }, h('span', { text: t('partialMatchNotice') })));
     }
 
@@ -767,6 +775,29 @@
       ];
     }
     if (!result) {
+      const prefill = String(state.payload.query || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      const suggestInput = h('input', {
+        type: 'text',
+        id: 'yc-suggest-input',
+        class: 'yc-suggest-input',
+        maxlength: '80',
+        placeholder: t('suggestPlaceholder'),
+        'aria-label': t('suggestPrompt'),
+        onkeydown: (ev) => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            submitSuggestionFromCard();
+            return;
+          }
+          if (ev.key !== 'Escape' && ev.key !== 'Tab') {
+            ev.stopPropagation();
+          }
+        },
+        onkeyup: (ev) => ev.stopPropagation(),
+        onkeypress: (ev) => ev.stopPropagation(),
+      });
+      suggestInput.value = prefill;
       return [
         h('div', { class: 'yc-empty', icon: 'search' }),
         h('h2', {
@@ -777,6 +808,23 @@
           text: t('notFoundTitle', { query: shorten(state.payload.query, 60) }),
         }),
         h('p', { class: 'yc-hint', 'data-tts': '', text: t('notFoundHint') }),
+        h(
+          'div',
+          { class: 'yc-suggest-box' },
+          h('label', { class: 'yc-suggest-label', for: 'yc-suggest-input', text: t('suggestPrompt') }),
+          h(
+            'div',
+            { class: 'yc-suggest-row' },
+            suggestInput,
+            h('button', {
+              type: 'button',
+              class: 'yc-suggest-btn',
+              'data-action': 'suggest-drug',
+              text: t('suggestButton'),
+            }),
+          ),
+          h('p', { class: 'yc-suggest-status', id: 'yc-suggest-status', role: 'status', hidden: true }),
+        ),
       ];
     }
 
@@ -914,6 +962,60 @@
     return value.length > max ? `${value.slice(0, max - 1)}…` : value;
   }
 
+  function validateLocalSuggestion(rawText) {
+    const trimmed = String(rawText || '').replace(/\s+/g, ' ').trim();
+    if (trimmed.length < 2 || trimmed.length > 80) return null;
+    if (/\S+@\S+\.\S+/.test(trimmed)) return null;
+    if (/(?:https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|co\.th|ac\.th|go\.th|io|app|dev|me)\b)/i.test(trimmed)) return null;
+    if (/(?:[0-9\u0E50-\u0E59][\s\-./]*){7,}/.test(trimmed)) return null;
+    if (/^[0-9\u0E50-\u0E59]+$/.test(trimmed.replace(/\s+/g, ''))) return null;
+    return trimmed;
+  }
+
+  async function submitSuggestionFromCard() {
+    const input = state.card?.querySelector('#yc-suggest-input');
+    const btn = state.card?.querySelector('[data-action="suggest-drug"]');
+    const status = state.card?.querySelector('#yc-suggest-status');
+    if (!input || !btn || !status) return;
+
+    const raw = input.value;
+    let res = { ok: false, reason: 'invalid' };
+    if (ext?.runtime?.sendMessage) {
+      try {
+        res = await ext.runtime.sendMessage({ type: 'YACOOL_SUGGEST_DRUG', query: raw, source: 'card' });
+      } catch {
+        res = { ok: false, reason: 'error' };
+      }
+    } else {
+      const term = validateLocalSuggestion(raw);
+      if (term) {
+        try {
+          const prev = JSON.parse(window.localStorage.getItem('yacoolTelemetry') || '{}');
+          const list = Array.isArray(prev.suggestions) ? prev.suggestions : [];
+          list.unshift({ query: term, count: 1, date: new Date().toISOString().slice(0, 10), source: 'card', synced: false });
+          window.localStorage.setItem('yacoolTelemetry', JSON.stringify({ ...prev, suggestions: list.slice(0, 100) }));
+        } catch { /* ignore */ }
+        res = { ok: true, term };
+      }
+    }
+
+    if (res?.ok) {
+      const msgText = t('suggestSent', { query: res.term });
+      status.textContent = msgText;
+      status.dataset.state = 'ok';
+      status.hidden = false;
+      btn.disabled = true;
+      input.disabled = true;
+      showToast(msgText);
+      announce(msgText);
+    } else {
+      status.textContent = t('suggestInvalid');
+      status.dataset.state = 'err';
+      status.hidden = false;
+      input.focus();
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Events
   // ---------------------------------------------------------------------------
@@ -936,6 +1038,7 @@
       case 'contrast': applyContrast(!state.contrast); break;
       case 'bookmark': toggleBookmark(button.dataset.drugId); break;
       case 'copy': copyActiveResult(); break;
+      case 'suggest-drug': submitSuggestionFromCard(); break;
       case 'speak': if (tts.speaking) tts.stop(); else tts.start(); break;
       case 'close': close(); break;
       default: break;
@@ -954,7 +1057,8 @@
       return;
     }
     if (event.key === 'Tab') {
-      const focusable = [...state.card.querySelectorAll('button:not(:disabled)')].filter(
+      event.stopPropagation();
+      const focusable = [...state.card.querySelectorAll('button:not(:disabled), input:not(:disabled)')].filter(
         (el) => el.tabIndex >= 0 && el.offsetParent !== null,
       );
       if (focusable.length === 0) return;

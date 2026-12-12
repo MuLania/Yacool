@@ -5,7 +5,8 @@
   const fallbackStrings = {};
   for (const key of ['brandName', 'notFoundTitle', 'notFoundHint', 'disclaimer', 'btnClose', 'lblClose',
     'btnTools', 'lblTools', 'btnFontDecrease', 'lblFontDecrease', 'btnFontIncrease', 'lblFontIncrease',
-    'btnContrast', 'lblContrast', 'btnSpeak', 'lblSpeak', 'toolbarLabel']) {
+    'btnContrast', 'lblContrast', 'btnSpeak', 'lblSpeak', 'toolbarLabel',
+    'symptomMatchNotice', 'suggestPrompt', 'suggestPlaceholder', 'suggestButton', 'suggestSent', 'suggestInvalid']) {
     fallbackStrings[key] = chrome.i18n.getMessage(key) || key;
   }
   window.__yacoolCard.show(payload ?? { query: '', results: [], strings: fallbackStrings }, {

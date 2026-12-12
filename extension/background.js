@@ -12,8 +12,10 @@ import { CONFIG } from './src/config.js';
 import { loadDatabase } from './src/db.js';
 import { buildIndex } from './src/search.js';
 import { buildPayload, buildErrorPayload } from './src/payload.js';
+import { recordFoundDrug, recordMissedQuery, submitDrugSuggestion } from './src/telemetry.js';
 
 const MESSAGE_SHOW = 'YACOOL_SHOW';
+const MESSAGE_SUGGEST = 'YACOOL_SUGGEST_DRUG';
 const SESSION_PAYLOAD_KEY = 'yacoolLastPayload'; // read by viewer.js
 
 let searchIndex = null;
@@ -99,8 +101,11 @@ async function recordHistory(drugId) {
 
 async function lookup(selectionText, tab) {
   const payload = await createPayload(selectionText);
-  if (payload?.results?.[0]?.id) {
+  if (payload?.results?.[0]?.id && payload.matchMode !== 'symptom') {
     recordHistory(payload.results[0].id);
+    recordFoundDrug(payload.results[0].id);
+  } else if (!payload?.error && (!payload?.results || payload.results.length === 0)) {
+    recordMissedQuery(selectionText);
   }
   if (tab?.id != null && tab.id !== chrome.tabs.TAB_ID_NONE) {
     try {
@@ -112,6 +117,15 @@ async function lookup(selectionText, tab) {
   }
   await showInWindow(payload);
 }
+
+// Handle manual drug suggestions sent from content.js / viewer.js
+chrome.runtime.onMessage?.addListener((message, _sender, sendResponse) => {
+  if (message?.type !== MESSAGE_SUGGEST) return false;
+  submitDrugSuggestion(message.query, { source: message.source || 'card' })
+    .then((res) => sendResponse(res))
+    .catch(() => sendResponse({ ok: false, reason: 'error' }));
+  return true;
+});
 
 // ---------------------------------------------------------------------------
 // Triggers

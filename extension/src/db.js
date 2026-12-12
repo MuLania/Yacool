@@ -11,7 +11,7 @@ import { CONFIG } from './config.js';
 
 let cache = null;
 
-const LIST_FIELDS = ['keywords', 'exact_keywords', 'indications', 'dosage', 'precautions', 'missed_dose', 'definition', 'references'];
+const LIST_FIELDS = ['keywords', 'exact_keywords', 'symptoms', 'indications', 'dosage', 'precautions', 'missed_dose', 'definition', 'references'];
 
 function toList(value) {
   if (value == null) return [];

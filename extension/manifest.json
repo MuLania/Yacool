@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "Yacool",
   "description": "__MSG_extDescription__",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "default_locale": "th",
   "minimum_chrome_version": "102",
   "icons": {
@@ -20,11 +20,20 @@
       "128": "icons/icon128.png"
     }
   },
-  "permissions": ["contextMenus", "activeTab", "scripting", "storage"],
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
   "web_accessible_resources": [
     {
-      "resources": ["fonts/*.woff2"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "background": {

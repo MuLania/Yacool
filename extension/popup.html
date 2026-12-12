@@ -25,6 +25,15 @@
       <button type="button" class="pp-nav-btn" role="tab" data-tab="settings" aria-selected="false" id="tab-settings">ตั้งค่า</button>
     </nav>
 
+    <div class="pp-consent-banner" id="consent-banner" role="region" aria-labelledby="consent-title" hidden>
+      <div class="pp-consent-title" id="consent-title">ช่วยพัฒนาฐานข้อมูลยา Yacool</div>
+      <p class="pp-consent-body" id="consent-body"></p>
+      <div class="pp-consent-actions">
+        <button type="button" class="pp-btn pp-btn-primary" id="consent-allow">อนุญาต</button>
+        <button type="button" class="pp-btn" id="consent-decline">ไม่เป็นไร</button>
+      </div>
+    </div>
+
     <main class="pp-main" id="pp-main">
       <!-- Tab 1: Bookmarks & Recent History -->
       <section class="pp-view" id="view-bookmarks" role="tabpanel" aria-labelledby="tab-bookmarks">
@@ -45,7 +54,12 @@
           <input type="search" id="search-input" class="pp-input" autocomplete="off" />
           <button type="button" class="pp-clear-btn" id="search-clear" hidden aria-label="Clear">✕</button>
         </div>
+        <div class="pp-symptom-wrap">
+          <div class="pp-symptom-head" id="lbl-quick-symptoms">อาการยอดฮิต</div>
+          <div class="pp-symptom-bar" id="symptom-bar" role="group" aria-labelledby="lbl-quick-symptoms"></div>
+        </div>
         <div class="pp-cat-bar" id="cat-bar" role="group" aria-label="Categories"></div>
+        <div class="pp-symptom-notice" id="symptom-notice" role="note" hidden></div>
         <div class="pp-result-meta" id="search-meta"></div>
         <div id="search-list" class="pp-list"></div>
       </section>
@@ -101,6 +115,23 @@
             <div class="pp-item-sub" id="set-size-val">อัตโนมัติ</div>
           </div>
           <button type="button" class="pp-btn" id="set-size-reset">รีเซ็ตขนาดเริ่มต้น</button>
+        </div>
+
+        <div class="pp-setting-card" id="telemetry-card">
+          <div class="pp-setting-row">
+            <div>
+              <div class="pp-setting-label" id="lbl-telemetry-title">ช่วยพัฒนาฐานข้อมูลยา (Opt-in)</div>
+              <div class="pp-telemetry-desc" id="lbl-telemetry-desc"></div>
+            </div>
+            <button type="button" class="pp-btn pp-toggle" id="set-telemetry-optin" aria-pressed="false">OFF</button>
+          </div>
+          <div class="pp-telemetry-summary" id="telemetry-summary"></div>
+          <div class="pp-telemetry-actions">
+            <button type="button" class="pp-btn pp-btn-sm" id="btn-telemetry-view">ดูข้อมูล</button>
+            <button type="button" class="pp-btn pp-btn-sm" id="btn-telemetry-export">ส่งออก JSON</button>
+            <button type="button" class="pp-btn pp-btn-sm" id="btn-telemetry-clear">ล้างข้อมูล</button>
+          </div>
+          <pre class="pp-telemetry-pre" id="telemetry-preview" hidden></pre>
         </div>
 
         <p class="pp-hint" id="settings-hint"></p>

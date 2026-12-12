@@ -90,6 +90,11 @@
           "items": { "type": "string" },
           "description": "คำค้นสั้น/กำกวม ที่จับคู่เฉพาะเมื่อข้อความที่คลุมดำตรงทั้งคำเท่านั้น (เช่น 'พารา' เพื่อไม่ให้ไปจับ 'ยางพารา')"
         },
+        "symptoms": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "คำอาการที่คัดกรองแล้วสำหรับค้นหาตามอาการ (ไม่รวมยาควบคุมพิเศษและเลี่ยงประโยคปฏิเสธ)"
+        },
         "summary": { "type": "string" },
         "definition": { "$ref": "#/$defs/textList", "description": "สำหรับ type = term" },
         "indications": { "$ref": "#/$defs/textList" },

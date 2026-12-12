@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yacool popup.html end-to-end self-test</title>
+  </head>
+  <body>
+    <pre id="result">running…</pre>
+    <iframe id="frame" style="width:420px;height:600px;border:1px solid #ccc"></iframe>
+    <script>
+      (async () => {
+        const results = [];
+        const check = (name, ok, detail) => results.push({ name, ok: Boolean(ok), detail });
+        const wait = (ms = 80) => new Promise((r) => setTimeout(r, ms));
+
+        localStorage.removeItem('yacoolPrefs');
+        localStorage.removeItem('yacoolBookmarks');
+        localStorage.removeItem('yacoolHistory');
+        localStorage.removeItem('yacoolTelemetry');
+        localStorage.removeItem('yacoolTelemetryConsent');
+
+        try {
+          const frame = document.getElementById('frame');
+          frame.src = '../extension/popup.html';
+          await new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
+
+          const doc = frame.contentDocument;
+          const $ = (s) => doc.querySelector(s);
+          const $$ = (s) => [...doc.querySelectorAll(s)];
+
+          // Wait for async init() to load 125 drugs
+          for (let i = 0; i < 40; i++) {
+            if ($('#pp-db-count')?.textContent.includes('125') && $$('.pp-sym-chip').length > 0) break;
+            await wait(100);
+          }
+
+          check('popup loads 125 entries', $('#pp-db-count')?.textContent === '125 รายการ', $('#pp-db-count')?.textContent);
+          check('consent banner visible on first open', $('#consent-banner') && !$('#consent-banner').hidden);
+          const allowBg = frame.contentWindow.getComputedStyle($('#consent-allow')).backgroundImage;
+          check('consent primary button has brand gradient', allowBg.includes('gradient'), allowBg);
+
+          // Click Allow on one-time consent banner
+          $('#consent-allow').click();
+          await wait(100);
+          check('consent banner hides after allowing', $('#consent-banner').hidden === true);
+          check('opt-in toggle in settings becomes ON', $('#set-telemetry-optin').getAttribute('aria-pressed') === 'true' && $('#set-telemetry-optin').textContent === 'ON');
+
+          // Switch to Search tab & tap quick symptom chip "ปวดหัว"
+          $('#tab-search').click();
+          await wait(80);
+          check('9 quick symptom chips rendered', $$('.pp-sym-chip').length === 9, $$('.pp-sym-chip').length);
+          const headacheChip = $('[data-symptom-query="ปวดหัว"]');
+          headacheChip.click();
+          await wait(80);
+          check('tapping symptom chip populates search input', $('#search-input').value === 'ปวดหัว');
+          check('symptom clinical warning banner shown', !$('#symptom-notice').hidden && $('#symptom-notice').textContent.includes('ไม่ใช่การวินิจฉัย'));
+          const firstTitle = $('#search-list .pp-item-title')?.textContent;
+          check('household paracetamol ranked first for headache', firstTitle === 'พาราเซตามอล', firstTitle);
+          check('1-line indication snippet rendered on symptom result rows', !!$('#search-list .pp-item-snippet')?.textContent.includes('บรรเทาอาการปวด'));
+
+          // Open drug detail -> records found drug count when opted in
+          $('#search-list .pp-item-body').click();
+          await wait(100);
+          check('clicking symptom result opens drug detail', !$('#view-detail').hidden);
+          $('#detail-back').click();
+          await wait(80);
+
+          // Select a non-"all" category pill AND search a missing drug ("วิตามินซี") -> suggestion box must still appear!
+          const catPills = $$('.pp-cat-pill');
+          catPills[catPills.length - 1].click(); // group-12 vitamins
+          await wait(60);
+          $('#search-input').value = 'วิตามินซี';
+          $('#search-input').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+          await wait(120);
+          check('missing drug shows suggestion box even when category filter active', !!$('#popup-suggest-input') && !!$('#popup-suggest-btn'));
+          check('Enter commits missed query to opt-in telemetry', JSON.parse(localStorage.getItem('yacoolTelemetry') || '{}').missedQueries?.['วิตามินซี'] === 1);
+
+          // Test PII rejection then valid manual suggestion in Popup
+          $('#popup-suggest-input').value = 'โทร ๐๘๑-๒๓๔-๕๖๗๘';
+          $('#popup-suggest-btn').click();
+          await wait(80);
+          check('popup suggestion rejects Thai-digit phone PII', $('.pp-suggest-status')?.dataset.state === 'err');
+
+          $('#popup-suggest-input').value = 'วิตามินซี 500 มก.';
+          $('#popup-suggest-btn').click();
+          await wait(100);
+          check('popup suggestion saves valid drug name', $('.pp-suggest-status')?.dataset.state === 'ok');
+
+          // Switch to Settings tab -> verify telemetry summary, preview JSON, and clear
+          $('#tab-settings').click();
+          await wait(120);
+          const summaryText = $('#telemetry-summary')?.textContent || '';
+          check('settings summary shows 1 missed, 1 suggestion, 1 found', summaryText.includes('ค้นไม่เจอ 1 คำ') && summaryText.includes('เสนอเพิ่มยา 1 รายการ') && summaryText.includes('สถิติยาที่ดู 1 ครั้ง'), summaryText);
+
+          $('#btn-telemetry-view').click();
+          await wait(100);
+          check('view data opens JSON preview', !$('#telemetry-preview').hidden && $('#telemetry-preview').textContent.includes('yacool-telemetry-v1') && $('#telemetry-preview').textContent.includes('วิตามินซี 500 มก.'));
+
+          $('#btn-telemetry-clear').click();
+          await wait(100);
+          check('clear data resets telemetry counts to 0', $('#telemetry-summary').textContent.includes('ค้นไม่เจอ 0 คำ') && $('#telemetry-summary').textContent.includes('เสนอเพิ่มยา 0 รายการ'));
+        } catch (err) {
+          check('no runtime exceptions', false, String(err && err.stack || err));
+        }
+
+        const failed = results.filter((r) => !r.ok);
+        document.getElementById('result').textContent = JSON.stringify({ passed: results.length - failed.length, failed: failed.length, results }, null, 1);
+        document.body.dataset.status = failed.length ? 'FAIL' : 'PASS';
+      })();
+    </script>
+  </body>
+</html>

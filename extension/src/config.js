@@ -22,7 +22,38 @@ export const CONFIG = Object.freeze({
     MIN_CONTAIN_LENGTH: 3,
     /** A selection must be at least this long to match as the start/part of a keyword. */
     MIN_PARTIAL_LENGTH: 4,
+    /** A symptom tag must be at least this long to match *inside* a longer phrase. */
+    MIN_SYMPTOM_CONTAIN_LENGTH: 4,
     MAX_RESULTS: 5,
+    /** Quick-tap common symptoms shown in the popup for elderly-friendly lookup. */
+    QUICK_SYMPTOMS: Object.freeze([
+      { label: 'ปวดหัว', query: 'ปวดหัว' },
+      { label: 'มีไข้', query: 'มีไข้' },
+      { label: 'น้ำมูก/แพ้', query: 'น้ำมูกไหล' },
+      { label: 'ไอ/เสมหะ', query: 'ไอ' },
+      { label: 'กรดไหลย้อน', query: 'กรดไหลย้อน' },
+      { label: 'ท้องเสีย', query: 'ท้องเสีย' },
+      { label: 'ท้องผูก', query: 'ท้องผูก' },
+      { label: 'ผื่นคัน', query: 'ผื่นคัน' },
+      { label: 'ปวดเมื่อย', query: 'ปวดเมื่อย' },
+    ]),
+  }),
+
+  /**
+   * Optional telemetry & user drug-suggestion delivery.
+   * Leave ENDPOINT_URL empty to keep all queued suggestions and opt-in stats
+   * strictly in local storage (exportable as JSON from Settings). Set it to a
+   * Cloudflare Worker / Supabase / Google Apps Script URL when ready to sync.
+   */
+  TELEMETRY: Object.freeze({
+    ENDPOINT_URL: '',
+    STORAGE_KEY: 'yacoolTelemetry',
+    CONSENT_KEY: 'yacoolTelemetryConsent',
+    MAX_QUERY_LENGTH: 60,
+    MAX_WORDS: 6,
+    MAX_MISSED_TERMS: 200,
+    MAX_SUGGESTIONS: 100,
+    SYNC_BATCH_THRESHOLD: 10,
   }),
 
   /**
@@ -123,8 +154,14 @@ export const CONFIG = Object.freeze({
     'dragHint',
     'resultsTabsLabel',
     'partialMatchNotice',
+    'symptomMatchNotice',
     'notFoundTitle',
     'notFoundHint',
+    'suggestPrompt',
+    'suggestPlaceholder',
+    'suggestButton',
+    'suggestSent',
+    'suggestInvalid',
     'disclaimer',
     'draftNotice',
     'ttsNoThaiVoice',

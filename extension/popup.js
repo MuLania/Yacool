@@ -5,6 +5,16 @@
 import { CONFIG } from './src/config.js';
 import { loadDatabase } from './src/db.js';
 import { buildIndex, search } from './src/search.js';
+import {
+  getTelemetryConsent,
+  setTelemetryConsent,
+  getTelemetryData,
+  clearTelemetryData,
+  recordFoundDrug,
+  recordMissedQuery,
+  submitDrugSuggestion,
+  buildExportPayload,
+} from './src/telemetry.js';
 
 const ext = typeof chrome !== 'undefined' && chrome.runtime?.id ? chrome : null;
 const THAI_FALLBACK = {
@@ -64,7 +74,13 @@ const state = {
   activeTab: 'bookmarks',
   detailId: null,
   speaking: false,
+  telemetryConsent: { enabled: false, prompted: false },
+  telemetryData: null,
+  telemetryPreviewOpen: false,
 };
+
+let missedLogTimer = null;
+let lastLoggedMissed = '';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -124,12 +140,21 @@ function applyLabels() {
   $('#tab-settings').textContent = msg('popupTabSettings', 'ตั้งค่า');
   $('#lbl-recent-title').textContent = msg('popupRecentTitle', 'ดูล่าสุด');
   $('#btn-clear-history').textContent = msg('popupClearHistory', 'ล้างประวัติ');
-  $('#search-input').placeholder = msg('popupSearchPlaceholder', 'พิมพ์ชื่อยา...');
+  $('#search-input').placeholder = msg('popupSearchPlaceholder', 'พิมพ์ชื่อยา หรือ อาการ เช่น พาราเซตามอล, ปวดหัว, ท้องเสีย...');
+  $('#lbl-quick-symptoms').textContent = msg('popupQuickSymptomsLabel', 'อาการยอดฮิต');
+  $('#consent-title').textContent = msg('popupConsentTitle', 'ช่วยพัฒนาฐานข้อมูลยา Yacool');
+  $('#consent-body').textContent = msg('popupConsentBody', 'อนุญาตให้เก็บสถิติคำที่ค้นไม่เจอและรหัสยาที่ดูบ่อย (แบบไม่ระบุตัวตน ไม่เก็บ URL หน้าเว็บ) เพื่อเพิ่มยาใหม่ไหมครับ?');
+  $('#consent-allow').textContent = msg('popupConsentAllow', 'อนุญาต');
+  $('#consent-decline').textContent = msg('popupConsentDecline', 'ไม่เป็นไร');
   $('#lbl-theme-setting').textContent = msg('lblTheme', 'ธีมสี');
   $('#lbl-font-family').textContent = msg('lblFontFamily', 'รูปแบบตัวอักษร');
   $('#lbl-size-setting').textContent = msg('lblWindowSize', 'ขนาดหน้าต่าง');
   $('#lbl-rate-setting').textContent = msg('popupRateLabel', 'ความเร็วเสียงอ่าน');
   $('#lbl-outside-close').textContent = msg('popupCloseOutside', 'คลิกนอกหน้าต่างเพื่อปิดการ์ด');
+  $('#lbl-telemetry-title').textContent = msg('popupTelemetryTitle', 'ช่วยพัฒนาฐานข้อมูลยา (Opt-in)');
+  $('#lbl-telemetry-desc').textContent = msg('popupTelemetryDesc', 'เก็บเฉพาะจำนวนคำที่ค้นไม่เจอ (ผ่านตัวกรองข้อมูลส่วนตัว) และรหัสยาที่ค้นเจอ ไม่เก็บ URL หรือตัวตนผู้ใช้');
+  $('#btn-telemetry-export').textContent = msg('popupTelemetryExport', 'ส่งออก JSON');
+  $('#btn-telemetry-clear').textContent = msg('popupTelemetryClear', 'ล้างข้อมูล');
   $('#settings-hint').textContent = msg('popupSettingsHint', '');
   $('#settings-preview-text').textContent = msg('popupPreviewText', 'ตัวอย่าง: ยาพาราเซตามอล 500 มก.');
   $('#detail-back').textContent = `← ${msg('popupBack', 'กลับ')}`;
@@ -182,6 +207,29 @@ function buildSettingPickers() {
   });
 }
 
+function renderQuickSymptoms(activeQuery = '') {
+  const bar = $('#symptom-bar');
+  if (!bar) return;
+  bar.replaceChildren();
+  const normalizedActive = String(activeQuery).trim();
+  CONFIG.SEARCH.QUICK_SYMPTOMS.forEach((sym) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pp-sym-chip';
+    btn.textContent = sym.label;
+    btn.dataset.symptomQuery = sym.query;
+    btn.setAttribute('aria-pressed', String(normalizedActive === sym.query));
+    btn.addEventListener('click', () => {
+      const next = normalizedActive === sym.query ? '' : sym.query;
+      $('#search-input').value = next;
+      state.activeCat = 'all';
+      renderCategories();
+      renderSearch(next);
+    });
+    bar.append(btn);
+  });
+}
+
 function renderCategories() {
   const bar = $('#cat-bar');
   bar.replaceChildren();
@@ -219,10 +267,13 @@ function setTab(name) {
   for (const id of ['bookmarks', 'search', 'settings']) $(`#view-${id}`).hidden = id !== name;
   if (name === 'bookmarks') renderBookmarks();
   if (name === 'search') renderSearch($('#search-input').value);
-  if (name === 'settings') renderSettings();
+  if (name === 'settings') {
+    renderSettings();
+    refreshTelemetryUI();
+  }
 }
 
-function makeDrugRow(entry) {
+function makeDrugRow(entry, { showSnippet = false } = {}) {
   const saved = state.bookmarks.has(entry.id);
   const row = document.createElement('div');
   row.className = 'pp-item';
@@ -250,6 +301,13 @@ function makeDrugRow(entry) {
   sub.className = 'pp-item-sub';
   sub.textContent = entry.generic_name || '';
   bodyBtn.append(top, sub);
+
+  if (showSnippet && Array.isArray(entry.indications) && entry.indications[0]) {
+    const snip = document.createElement('div');
+    snip.className = 'pp-item-snippet';
+    snip.textContent = entry.indications[0];
+    bodyBtn.append(snip);
+  }
 
   const star = document.createElement('button');
   star.type = 'button';
@@ -284,14 +342,112 @@ function renderBookmarks() {
   recentItems.forEach((entry) => recentList.append(makeDrugRow(entry)));
 }
 
-function renderSearch(query) {
+function scheduleMissedLog(q, immediate = false) {
+  clearTimeout(missedLogTimer);
+  if (!q || q === lastLoggedMissed) return;
+  const run = async () => {
+    const current = $('#search-input')?.value?.trim() || '';
+    if (current !== q || q === lastLoggedMissed) return;
+    lastLoggedMissed = q;
+    const res = await recordMissedQuery(q);
+    if (res?.recorded) refreshTelemetryUI();
+  };
+  if (immediate) run();
+  else missedLogTimer = setTimeout(run, 1500);
+}
+
+function buildPopupSuggestBox(initialQuery) {
+  const wrap = document.createElement('div');
+  wrap.className = 'pp-suggest-box';
+
+  const label = document.createElement('label');
+  label.className = 'pp-suggest-label';
+  label.htmlFor = 'popup-suggest-input';
+  label.textContent = msg('suggestPrompt', 'ไม่พบยานี้ในฐานข้อมูล? เสนอชื่อยาเพื่อให้ทีมเพิ่มในรุ่นถัดไป');
+
+  const row = document.createElement('div');
+  row.className = 'pp-suggest-row';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.id = 'popup-suggest-input';
+  input.className = 'pp-suggest-input';
+  input.maxLength = 80;
+  input.placeholder = msg('suggestPlaceholder', 'แก้ไขหรือพิมพ์ชื่อยา');
+  input.value = String(initialQuery || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'popup-suggest-btn';
+  btn.className = 'pp-btn pp-btn-primary';
+  btn.textContent = msg('suggestButton', 'เสนอเพิ่มยานี้');
+
+  const status = document.createElement('p');
+  status.className = 'pp-suggest-status';
+  status.setAttribute('role', 'status');
+  status.hidden = true;
+
+  const submit = async () => {
+    const res = await submitDrugSuggestion(input.value, { source: 'popup' });
+    if (res.ok) {
+      const text = msg('suggestSent', 'บันทึกคำเสนอเพิ่มยา “{query}” เรียบร้อยแล้ว ขอบคุณครับ').replace('{query}', res.term);
+      status.textContent = text;
+      status.dataset.state = 'ok';
+      status.hidden = false;
+      input.disabled = true;
+      btn.disabled = true;
+      showToast(text);
+      refreshTelemetryUI();
+    } else {
+      status.textContent = msg('suggestInvalid', 'กรุณากรอกเฉพาะชื่อยา (2–80 ตัวอักษร และไม่มีลิงก์ อีเมล หรือเบอร์โทร)');
+      status.dataset.state = 'err';
+      status.hidden = false;
+      input.focus();
+    }
+  };
+
+  btn.addEventListener('click', submit);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submit();
+    }
+  });
+
+  row.append(input, btn);
+  wrap.append(label, row, status);
+  return wrap;
+}
+
+function renderSearch(query, { commitMissed = false } = {}) {
   const box = $('#search-list');
   box.replaceChildren();
   const q = String(query ?? '').trim();
   $('#search-clear').hidden = q.length === 0;
+  renderQuickSymptoms(q);
 
-  let items = q ? search(q, state.index, { maxResults: 30 }).results.map((r) => r.entry) : state.entries;
+  const searchRes = q
+    ? search(q, state.index, {
+        maxResults: 30,
+        minSymptomContainLength: CONFIG.SEARCH.MIN_SYMPTOM_CONTAIN_LENGTH,
+      })
+    : { matchMode: 'none', results: [] };
+  const isSymptomMode = searchRes.matchMode === 'symptom';
+  let items = q ? searchRes.results.map((r) => r.entry) : state.entries;
   if (state.activeCat !== 'all') items = items.filter((e) => e.category_id === state.activeCat);
+
+  const noticeEl = $('#symptom-notice');
+  if (noticeEl) {
+    if (isSymptomMode && items.length > 0) {
+      noticeEl.textContent = msg(
+        'symptomMatchNotice',
+        'ผลการค้นหาตามอาการ “{query}” — ข้อมูลอ้างอิงเบื้องต้น ไม่ใช่การวินิจฉัยหรือสั่งจ่ายยา โปรดปรึกษาแพทย์หรือเภสัชกรก่อนใช้ยา',
+      ).replace('{query}', q.slice(0, 40));
+      noticeEl.hidden = false;
+    } else {
+      noticeEl.hidden = true;
+    }
+  }
 
   $('#search-meta').textContent = `${items.length} รายการ`;
   if (items.length === 0) {
@@ -299,9 +455,14 @@ function renderSearch(query) {
     empty.className = 'pp-empty';
     empty.textContent = msg('notFoundTitle', 'ไม่พบข้อมูล').replace('{query}', q || state.activeCat);
     box.append(empty);
+    if (q && searchRes.results.length === 0) {
+      box.append(buildPopupSuggestBox(q));
+      scheduleMissedLog(q, commitMissed);
+    }
     return;
   }
-  items.forEach((entry) => box.append(makeDrugRow(entry)));
+  clearTimeout(missedLogTimer);
+  items.forEach((entry) => box.append(makeDrugRow(entry, { showSnippet: isSymptomMode })));
 }
 
 async function recordHistory(id) {
@@ -314,6 +475,7 @@ function openDetail(id) {
   if (!entry) return;
   stopSpeech();
   recordHistory(id);
+  recordFoundDrug(id).then((ok) => { if (ok) refreshTelemetryUI(); });
   state.detailId = id;
   for (const name of ['bookmarks', 'search', 'settings']) $(`#view-${name}`).hidden = true;
   $('#view-detail').hidden = false;
@@ -463,6 +625,70 @@ function renderSettings() {
   const outsideOn = Boolean(state.prefs.closeOnOutsideClick);
   $('#set-outside-close').setAttribute('aria-pressed', String(outsideOn));
   $('#set-outside-close').textContent = outsideOn ? 'ON' : 'OFF';
+
+  renderTelemetrySettings();
+}
+
+function renderConsentBanner() {
+  const banner = $('#consent-banner');
+  if (!banner) return;
+  banner.hidden = Boolean(state.telemetryConsent?.prompted);
+}
+
+async function refreshTelemetryUI() {
+  state.telemetryData = await getTelemetryData();
+  renderTelemetrySettings();
+}
+
+function renderTelemetrySettings() {
+  const toggle = $('#set-telemetry-optin');
+  const summary = $('#telemetry-summary');
+  const viewBtn = $('#btn-telemetry-view');
+  const preview = $('#telemetry-preview');
+  if (!toggle || !summary) return;
+
+  const on = Boolean(state.telemetryConsent?.enabled);
+  toggle.setAttribute('aria-pressed', String(on));
+  toggle.textContent = on ? 'ON' : 'OFF';
+
+  const data = state.telemetryData || { missedQueries: {}, foundCounts: {}, suggestions: [] };
+  const missedCount = Object.keys(data.missedQueries || {}).length;
+  const suggestedCount = (data.suggestions || []).length;
+  const foundTotal = Object.values(data.foundCounts || {}).reduce((acc, n) => acc + (Number(n) || 0), 0);
+  summary.textContent = msg(
+    'popupTelemetrySummary',
+    'ค้นไม่เจอ {missed} คำ · เสนอเพิ่มยา {suggested} รายการ · สถิติยาที่ดู {found} ครั้ง',
+  )
+    .replace('{missed}', String(missedCount))
+    .replace('{suggested}', String(suggestedCount))
+    .replace('{found}', String(foundTotal));
+
+  if (viewBtn && preview) {
+    viewBtn.textContent = msg(
+      state.telemetryPreviewOpen ? 'popupTelemetryHide' : 'popupTelemetryView',
+      state.telemetryPreviewOpen ? 'ซ่อนข้อมูล' : 'ดูข้อมูล',
+    );
+    preview.hidden = !state.telemetryPreviewOpen;
+    if (state.telemetryPreviewOpen) {
+      const hasAny = missedCount > 0 || suggestedCount > 0 || foundTotal > 0;
+      preview.textContent = hasAny
+        ? JSON.stringify(buildExportPayload(data, { extensionVersion: ext?.runtime?.getManifest?.().version || '0.1.0' }), null, 2)
+        : msg('popupTelemetryEmpty', 'ยังไม่มีข้อมูลที่เก็บไว้ในเครื่อง');
+    }
+  }
+}
+
+async function exportTelemetryJson() {
+  const data = await getTelemetryData();
+  const payload = buildExportPayload(data, { extensionVersion: ext?.runtime?.getManifest?.().version || '0.1.0' });
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `yacool-telemetry-${payload.exportedDate}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(msg('popupTelemetryExported', 'ดาวน์โหลดไฟล์สถิติ JSON แล้ว'));
 }
 
 async function savePrefs() {
@@ -473,12 +699,14 @@ async function savePrefs() {
 async function init() {
   applyLabels();
   buildSettingPickers();
-  const [db, rawCatDb, savedBookmarks, savedHistory, savedPrefs] = await Promise.all([
+  const [db, rawCatDb, savedBookmarks, savedHistory, savedPrefs, telemetryConsent, telemetryData] = await Promise.all([
     loadDatabase(),
     fetch(ext?.runtime?.getURL ? ext.runtime.getURL(CONFIG.DATABASE.PATH) : 'data/drugs_database.json').then((r) => r.json()).catch(() => ({})),
     store.get(CONFIG.UI.BOOKMARKS_KEY),
     store.get(CONFIG.UI.HISTORY_KEY),
     store.get(CONFIG.UI.PREF_KEY),
+    getTelemetryConsent(),
+    getTelemetryData(),
   ]);
   state.entries = db.entries;
   state.categories = Array.isArray(rawCatDb.categories) ? rawCatDb.categories : [];
@@ -486,12 +714,16 @@ async function init() {
   state.index = buildIndex(db.entries);
   state.bookmarks = new Set(Array.isArray(savedBookmarks) ? savedBookmarks : []);
   state.history = Array.isArray(savedHistory) ? savedHistory : [];
+  state.telemetryConsent = telemetryConsent;
+  state.telemetryData = telemetryData;
   if (savedPrefs && typeof savedPrefs === 'object') {
     state.prefs = { ...state.prefs, ...savedPrefs };
     if (!savedPrefs.theme && savedPrefs.highContrast) state.prefs.theme = 'contrast';
   }
 
   renderHeaderCount();
+  renderConsentBanner();
+  renderQuickSymptoms();
   renderCategories();
   renderSettings();
   const hashTab = new URLSearchParams(location.hash.slice(1)).get('tab');
@@ -499,8 +731,38 @@ async function init() {
 
   $$('.pp-nav-btn').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
   $('#search-input').addEventListener('input', (e) => renderSearch(e.target.value));
+  $('#search-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') renderSearch(e.target.value, { commitMissed: true });
+  });
   $('#search-clear').addEventListener('click', () => { $('#search-input').value = ''; renderSearch(''); $('#search-input').focus(); });
   $('#btn-clear-history').addEventListener('click', async () => { state.history = []; await store.set(CONFIG.UI.HISTORY_KEY, []); renderBookmarks(); });
+
+  $('#consent-allow').addEventListener('click', async () => {
+    state.telemetryConsent = await setTelemetryConsent({ enabled: true, prompted: true });
+    renderConsentBanner();
+    renderTelemetrySettings();
+  });
+  $('#consent-decline').addEventListener('click', async () => {
+    state.telemetryConsent = await setTelemetryConsent({ enabled: false, prompted: true });
+    renderConsentBanner();
+    renderTelemetrySettings();
+  });
+  $('#set-telemetry-optin').addEventListener('click', async () => {
+    state.telemetryConsent = await setTelemetryConsent({ enabled: !state.telemetryConsent.enabled, prompted: true });
+    renderConsentBanner();
+    renderTelemetrySettings();
+  });
+  $('#btn-telemetry-view').addEventListener('click', async () => {
+    state.telemetryPreviewOpen = !state.telemetryPreviewOpen;
+    await refreshTelemetryUI();
+  });
+  $('#btn-telemetry-export').addEventListener('click', exportTelemetryJson);
+  $('#btn-telemetry-clear').addEventListener('click', async () => {
+    state.telemetryData = await clearTelemetryData();
+    lastLoggedMissed = '';
+    renderTelemetrySettings();
+    showToast(msg('popupTelemetryCleared', 'ล้างข้อมูลสถิติและคำเสนอเพิ่มยาในเครื่องแล้ว'));
+  });
 
   $('#detail-back').addEventListener('click', () => setTab(state.activeTab));
   $('#detail-star').addEventListener('click', () => state.detailId && toggleBookmark(state.detailId));

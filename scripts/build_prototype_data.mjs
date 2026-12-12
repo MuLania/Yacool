@@ -20,6 +20,7 @@ const STATES = {
   single: 'มะขามแขก',
   multiple: 'แอสไพริน',
   partial: 'พาราเซต',
+  symptom: 'ปวดหัว',
   notfound: 'วิตามินซี',
   rectal: 'เบนแซค',
 };
