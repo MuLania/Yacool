@@ -213,6 +213,188 @@ body[data-theme='contrast'] .pp-nav-btn[aria-selected='true'] {
   padding: 16px 20px 20px;
 }
 
+/* One-time polite Opt-in Consent Banner */
+.pp-consent-banner {
+  flex: none;
+  padding: 10px 14px;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border-bottom: 1.5px solid var(--border);
+}
+.pp-consent-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.pp-consent-body {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.pp-consent-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Quick Symptom Chips & Symptom Notice */
+.pp-symptom-wrap {
+  margin-bottom: 8px;
+}
+.pp-symptom-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.pp-symptom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pp-sym-chip {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  cursor: pointer;
+}
+.pp-sym-chip:hover { filter: brightness(0.96); }
+.pp-sym-chip[aria-pressed='true'] {
+  background: var(--brand-grad);
+  color: var(--on-brand);
+  border-color: transparent;
+}
+body[data-theme='contrast'] .pp-sym-chip {
+  border-color: #ffd166;
+}
+body[data-theme='contrast'] .pp-sym-chip[aria-pressed='true'] {
+  background: #ffd166;
+  color: #090b10;
+}
+
+.pp-symptom-notice {
+  margin-bottom: 8px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid #b45309;
+  border-left: 4px solid #b45309;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+body[data-theme='dark'] .pp-symptom-notice {
+  background: #2a1d08;
+  border-color: #fbbf24;
+  color: #fde68a;
+}
+body[data-theme='contrast'] .pp-symptom-notice {
+  background: #161c2c;
+  border-color: #ffd166;
+  color: #ffd166;
+}
+
+.pp-item-snippet {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Manual drug suggestion box inside Popup not-found state */
+.pp-suggest-box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+}
+.pp-suggest-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.pp-suggest-row {
+  display: flex;
+  gap: 6px;
+}
+.pp-suggest-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+.pp-suggest-status {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green-title);
+}
+.pp-suggest-status[data-state='err'] {
+  color: var(--red-title);
+}
+
+/* Telemetry settings card */
+.pp-telemetry-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.pp-telemetry-summary {
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pp-telemetry-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.pp-btn-sm {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.pp-telemetry-pre {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  max-height: 160px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* Search & Category Filter */
 .pp-search-wrap {
   position: relative;
@@ -349,6 +531,19 @@ body[data-theme='dark'] .pp-link-btn { color: #7dd3fc; }
 
 .pp-btn:hover { background: var(--hover); }
 .pp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.pp-btn.pp-btn-primary {
+  background: var(--brand-grad);
+  color: var(--on-brand);
+  border-color: transparent;
+}
+.pp-btn.pp-btn-primary:hover {
+  opacity: 0.92;
+  background: var(--brand-grad);
+}
+body[data-theme='contrast'] .pp-btn.pp-btn-primary {
+  background: #ffd166;
+  color: #090b10;
+}
 .pp-btn[aria-pressed='true'] {
   background: var(--brand-grad);
   color: var(--on-brand);

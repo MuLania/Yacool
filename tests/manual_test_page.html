@@ -3,286 +3,752 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yacool — หน้าทดสอบส่วนขยาย (Manual Test Suite)</title>
+    <title>Yacool QA Workbench — พื้นที่ทดสอบส่วนขยายครบวงจร</title>
     <style>
       :root {
-        --bg: #f8fafc;
+        --bg: #f1f5f9;
         --surface: #ffffff;
         --text: #0f172a;
         --muted: #475569;
-        --border: #e2e8f0;
+        --border: #cbd5e1;
         --brand: #0f3d6e;
         --brand-soft: #e0f2fe;
-        --accent: #0ea5a4;
+        --ok-bg: #ecfdf5;
+        --ok-text: #065f46;
+        --warn-bg: #fffbeb;
+        --warn-text: #92400e;
+        --err-bg: #fff1f2;
+        --err-text: #9f1239;
       }
+
       * { box-sizing: border-box; }
       body {
         margin: 0;
         background: var(--bg);
         color: var(--text);
-        font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+        font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', 'Sarabun', system-ui, sans-serif;
+        font-size: 15px;
         line-height: 1.65;
       }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
-      header.hero {
+
+      /* Toggleable Hostile CSS mode: verifies Shadow DOM card stays 100% isolated. */
+      body.hostile-css,
+      body.hostile-css * {
+        font-family: 'Courier New', monospace !important;
+        letter-spacing: 0.08em !important;
+      }
+      body.hostile-css div { color: #b91c1c; line-height: 1.15 !important; }
+      body.hostile-css button { background: hotpink !important; color: #111 !important; }
+      html.hostile-root { font-size: 10px; }
+
+      /* Sticky QA Control Bar */
+      .qa-bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 10px;
+        padding: 10px 20px;
         background: linear-gradient(135deg, #0f3d6e 0%, #115e73 100%);
-        color: #fff;
-        padding: 20px 24px;
-        border-radius: 16px;
-        margin-bottom: 20px;
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
       }
-      header.hero h1 { margin: 0 0 4px; font-size: 1.45rem; }
-      header.hero p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
-      .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-      .btn {
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        background: rgba(255, 255, 255, 0.14);
-        color: #fff;
-        padding: 8px 14px;
-        border-radius: 10px;
-        font: inherit;
-        font-size: 0.88rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .btn:hover { background: rgba(255, 255, 255, 0.24); }
-      .btn[aria-pressed='true'] { background: #fde68a; color: #0f172a; border-color: #fde68a; }
-
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 18px 20px;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      }
-      .card h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--brand); display: flex; align-items: center; gap: 8px; }
-      .card p.desc { margin: 0 0 12px; font-size: 0.88rem; color: var(--muted); }
-
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-      .chip {
+      .qa-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+      .qa-badge {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 5px 11px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .qa-badge.leak-warn { background: #dc2626; color: #fff; }
+      .qa-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .qa-btn {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        cursor: pointer;
+      }
+      .qa-btn:hover { background: rgba(255, 255, 255, 0.25); }
+      .qa-btn[aria-pressed='true'] { background: #ffd166; color: #090b10; border-color: #ffd166; }
+
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 60px; }
+
+      .intro {
+        padding: 16px 18px;
+        margin-bottom: 18px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .intro h1 { margin: 0 0 6px; font-size: 22px; color: var(--brand); }
+      .intro p { margin: 4px 0; color: var(--muted); }
+      .quick-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .quick-nav a {
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 4px 11px;
         border-radius: 999px;
         background: var(--brand-soft);
         color: var(--brand);
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-        border: 1px solid rgba(15, 61, 110, 0.14);
+      }
+      .quick-nav a:hover { filter: brightness(0.95); }
+
+      .suite {
+        margin-bottom: 20px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .suite-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .suite-head h2 { margin: 0; font-size: 18px; color: var(--brand); }
+      .suite-count { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+      .case-list { display: flex; flex-direction: column; gap: 8px; }
+      .case-row {
+        display: grid;
+        grid-template-columns: 24px minmax(190px, 1.15fr) 1.5fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #f8fafc;
+      }
+      .case-row.done { background: var(--ok-bg); border-color: #a7f3d0; }
+      .case-row input[type='checkbox'] { width: 18px; height: 18px; cursor: pointer; accent-color: #047857; }
+      .sample-term {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        font-weight: 700;
+        color: #0f172a;
         user-select: all;
       }
-      .chip:hover { filter: brightness(0.96); }
-      .chip small { font-weight: 500; opacity: 0.78; font-size: 0.78rem; }
-      .chip.warn { background: #fef3c7; color: #78350f; border-color: #fde68a; }
-      .chip.miss { background: #fee2e2; color: #7f1d1d; border-color: #fecaca; }
+      .expected { font-size: 13.5px; color: var(--muted); }
+      .expected strong { color: var(--text); }
+      .tag {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-right: 4px;
+      }
+      .tag-ok { background: var(--ok-bg); color: var(--ok-text); }
+      .tag-warn { background: var(--warn-bg); color: var(--warn-text); }
+      .tag-err { background: var(--err-bg); color: var(--err-text); }
+      .tag-info { background: var(--brand-soft); color: var(--brand); }
 
-      ul.cases { margin: 0; padding-left: 18px; font-size: 0.92rem; }
-      ul.cases li { margin-bottom: 8px; }
-      code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-size: 0.86em; }
-      input[type='text'], textarea {
-        width: 100%;
-        padding: 8px 10px;
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
+      .sel-btn {
         font: inherit;
-        margin-top: 4px;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border: 1px solid #94a3b8;
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--brand);
+        cursor: pointer;
+        white-space: nowrap;
       }
+      .sel-btn:hover { background: var(--brand-soft); }
 
-      /* Permanently hostile CSS box to test Shadow DOM isolation */
-      .hostile-box,
-      body.hostile-all * {
-        font-family: 'Courier New', monospace !important;
-        letter-spacing: 0.06em;
-      }
-      .hostile-box {
-        border: 2px dashed #dc2626;
-        background: #fff1f2;
-        color: #b91c1c;
-        line-height: 1.15 !important;
+      /* Article & Scratchpad */
+      .article-box {
         padding: 14px 16px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        line-height: 1.9;
+        font-size: 16px;
+      }
+      .scratch-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      textarea.scratch-input,
+      input.test-input {
+        width: 100%;
+        font: inherit;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        background: #ffffff;
+        color: var(--text);
+      }
+      .scratch-preview {
+        padding: 12px;
+        border: 1.5px dashed var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+        min-height: 96px;
+        white-space: pre-wrap;
+        font-size: 16px;
+      }
+
+      /* Edge positioning grid */
+      .edge-box {
+        position: relative;
+        height: 220px;
+        border: 1.5px dashed #94a3b8;
         border-radius: 12px;
+        background: #f8fafc;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
       }
-      .hostile-box button,
-      body.hostile-all button {
-        background: hotpink !important;
-        color: #111 !important;
+      .edge-row { display: flex; justify-content: space-between; align-items: center; }
+
+      iframe.test-frame {
+        width: 100%;
+        height: 120px;
+        border: 1.5px dashed #94a3b8;
+        border-radius: 10px;
+        background: #ffffff;
       }
-      body.hostile-all { font-size: 11px; }
 
-      iframe { width: 100%; height: 96px; border: 1px dashed #94a3b8; border-radius: 10px; background: #fff; }
-
-      .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px 16px; font-size: 0.9rem; }
-      .checklist label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
-      .checklist input { margin-top: 4px; accent-color: var(--brand); }
-
-      .edge-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
       .scroll-spacer {
         height: 900px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: var(--muted);
-        font-size: 0.9rem;
-        border: 1px dashed var(--border);
+        border: 1px dashed #cbd5e1;
         border-radius: 12px;
-        margin: 16px 0;
+        margin: 20px 0;
+        background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 14px, #f1f5f9 14px, #f1f5f9 28px);
+      }
+
+      @media (max-width: 760px) {
+        .case-row { grid-template-columns: 24px 1fr; }
+        .scratch-grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
+    <header class="qa-bar">
+      <div class="qa-brand">
+        <span>Yacool QA Workbench</span>
+        <span class="qa-badge" id="qa-progress">ผ่านแล้ว 0 / 0</span>
+      </div>
+      <div class="qa-controls">
+        <span class="qa-badge" id="key-leak-badge" title="นับ Event คีย์บอร์ดที่หลุดออกมาถึงหน้าเว็บหลัก (ใช้ตรวจว่าพิมพ์ในช่องเสนอชื่อยาบนการ์ดไม่หลุดมากดคีย์ลัดหน้าเว็บ)">
+          Key Leak: <strong id="key-leak-count">0</strong> (<span id="key-leak-last">-</span>)
+        </span>
+        <button type="button" class="qa-btn" id="btn-reset-leak">รีเซ็ต Key Leak</button>
+        <button type="button" class="qa-btn" id="btn-hostile" aria-pressed="false">โหมด CSS ป่วน: ปิด</button>
+        <button type="button" class="qa-btn" id="btn-reset-checks">ล้างเช็กลิสต์</button>
+      </div>
+    </header>
+
     <div class="wrap">
-      <header class="hero">
-        <div>
-          <h1>Yacool — หน้าทดสอบส่วนขยาย (Manual Test)</h1>
-          <p>คลุมดำคำยา (หรือคลิกที่ป้ายคำยาเพื่อคลุมดำอัตโนมัติ) แล้วคลิกขวาเลือก <b>“ค้นหาข้อมูลยาด้วย Yacool”</b> หรือกด <code>Alt+Shift+Y</code></p>
+      <section class="intro">
+        <h1>พื้นที่ทดสอบส่วนขยาย Yacool ด้วยตนเอง (ฐานข้อมูล 125 รายการ · Schema 1.2.0)</h1>
+        <p>
+          <b>วิธีเริ่มทดสอบ:</b> โหลดโฟลเดอร์ <code>extension/</code> แบบ Unpacked ใน <code>chrome://extensions</code>
+          (หากเปิดผ่าน <code>file://</code> ต้องเปิด <b>Allow access to file URLs</b> ด้วย ไม่อย่างนั้นจะเปิดหน้าต่างสำรอง <code>viewer.html</code>)
+        </p>
+        <p>
+          <b>ทริกเร็ว:</b> กดปุ่ม <b>“เลือกคำ”</b> ด้านขวาของแต่ละเคสเพื่อคลุมดำอัตโนมัติ แล้วกด <code>Alt+Shift+Y</code> (หรือคลิกขวา → <b>ค้นหาข้อมูลยาด้วย Yacool</b>) จากนั้นติ๊กถูกเมื่อผลตรงตามที่คาดหวัง
+        </p>
+        <nav class="quick-nav" aria-label="หมวดทดสอบ">
+          <a href="#suite-a">A. ชื่อยา &amp; ป้ายความปลอดภัย</a>
+          <a href="#suite-b">B. ค้นด้วยชื่ออาการ &amp; RDU</a>
+          <a href="#suite-c">C. บทความจริง &amp; คำดักจับผิด</a>
+          <a href="#suite-d">D. เสนอเพิ่มยา &amp; กรอง PII</a>
+          <a href="#suite-e">E. Input / iframe / ขอบจอ / A11y</a>
+          <a href="#suite-f">F. Popup &amp; Opt-in Telemetry</a>
+          <a href="#suite-scratch">G. ช่องพิมพ์ทดสอบอิสระ</a>
+        </nav>
+      </section>
+
+      <!-- Suite A -->
+      <section class="suite" id="suite-a">
+        <div class="suite-head">
+          <h2>A. ค้นหาชื่อยา, ป้ายความปลอดภัย และหัวข้อวิธีรับประทาน/วิธีใช้</h2>
+          <span class="suite-count" data-suite-count="suite-a"></span>
         </div>
-        <div class="hero-actions">
-          <button type="button" class="btn" id="toggle-hostile" aria-pressed="false">เปิด Hostile CSS ทั้งหน้า</button>
-          <button type="button" class="btn" id="reset-checks">ล้างรายการตรวจ</button>
-        </div>
-      </header>
-
-      <div class="grid">
-        <section class="card">
-          <h2>1. ประเภทยาและ Route</h2>
-          <p class="desc">ทดสอบป้ายกำกับความปลอดภัยและหัวข้อ “วิธีรับประทาน” vs “วิธีใช้”</p>
-          <div class="chips">
-            <span class="chip">พาราเซตามอล 500 มก. <small>สามัญฯ</small></span>
-            <span class="chip">มะขามแขก <small>สามัญฯ</small></span>
-            <span class="chip">เกลือแร่ ORS <small>สามัญฯ</small></span>
-            <span class="chip">แอสไพริน <small>ยาอันตราย + หลายแท็บ</small></span>
-            <span class="chip">ไอบูโพรเฟน <small>ยาอันตราย</small></span>
-            <span class="chip">อะม็อกซีซิลลิน <small>ยาอันตราย</small></span>
-            <span class="chip">เบนแซค <small>ใช้ภายนอก (วิธีใช้)</small></span>
-            <span class="chip">กลีเซอรีน <small>เหน็บทวาร</small></span>
-            <span class="chip">โซเดียมคลอไรด์ ชนิดสวนทวาร <small>สวนทวาร</small></span>
+        <div class="case-list">
+          <div class="case-row" data-case="a-paracetamol">
+            <input type="checkbox" aria-label="ผ่านเคส พาราเซตามอล" />
+            <div><span class="sample-term">พาราเซตามอล</span></div>
+            <div class="expected"><span class="tag tag-ok">ยาสามัญประจำบ้าน</span> เจอ <strong>พาราเซตามอล</strong> · แท็บ 3 ส่วน: สรรพคุณ / <strong>วิธีรับประทาน</strong> / ข้อควรระวัง (+ เมื่อลืมยา)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
           </div>
-        </section>
-
-        <section class="card">
-          <h2>2. การค้นหาและกรณีพิเศษ</h2>
-          <p class="desc">ทดสอบ normalization, ชื่ออังกฤษ, ตัวเลขไทย, ชื่อบางส่วน และคำที่ไม่พบ</p>
-          <div class="chips">
-            <span class="chip">Paracetamol <small>อังกฤษ</small></span>
-            <span class="chip">Tylenol <small>ชื่อการค้า</small></span>
-            <span class="chip">พาราเซตามอล ๕๐๐ <small>เลขไทย</small></span>
-            <span class="chip">มะขาม แขก <small>เว้นวรรค</small></span>
-            <span class="chip warn">พาราเซต <small>ตรงบางส่วน</small></span>
-            <span class="chip warn">แมกนีเซียม <small>ตรงบางส่วน</small></span>
-            <span class="chip miss">ยางพารา <small>ไม่ควรพบ</small></span>
-            <span class="chip miss">วิตามินซี <small>ไม่ควรพบ</small></span>
-            <span class="chip miss">ข้าวมันไก่ <small>ไม่ควรพบ</small></span>
+          <div class="case-row" data-case="a-ibuprofen">
+            <input type="checkbox" aria-label="ผ่านเคส ไอบูโพรเฟน" />
+            <div><span class="sample-term">ไอบูโพรเฟน</span></div>
+            <div class="expected"><span class="tag tag-warn">ยาอันตราย</span> เจอ <strong>ไอบูโพรเฟน</strong> (Ibuprofen) · แสดงป้ายสีเหลือง “ยาอันตราย”</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
           </div>
-          <ul class="cases" style="margin-top: 12px">
-            <li>คำในประโยค: ควรรับประทานมะขามแขกก่อนนอนเท่านั้น</li>
-            <li>ข้อความขอบจอ (ซ้าย/ขวา):
-              <div class="edge-row">
-                <span class="chip">ยาพารา</span>
-                <span class="chip">ยาสวนทวาร</span>
-              </div>
-            </li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="grid">
-        <section class="card">
-          <h2>3. ช่องกรอกข้อความ &amp; iframe</h2>
-          <p class="desc">ทดสอบกด <code>Alt+Shift+Y</code> ขณะคลุมดำใน input / textarea และใน iframe</p>
-          <label>Input:
-            <input type="text" value="มะขามแขก" />
-          </label>
-          <label style="display:block; margin-top:8px">Textarea:
-            <textarea rows="2">ผู้ป่วยมีไข้ แนะนำรับประทาน พาราเซตามอล 500 มก. ทุก 4-6 ชม.</textarea>
-          </label>
-          <p class="desc" style="margin: 10px 0 6px">ภายใน iframe (การ์ดต้องแสดงบนหน้าหลัก ไม่ถูกขังในกรอบ):</p>
-          <iframe title="iframe test" srcdoc="<p style='font:16px Tahoma,sans-serif;margin:12px'>คลุมดำในกรอบนี้: พาราเซตามอล</p>"></iframe>
-        </section>
-
-        <section class="card">
-          <h2>4. ทดสอบ Shadow DOM (Hostile CSS)</h2>
-          <p class="desc">กล่องนี้บังคับ font Courier New, สีแดง, line-height: 1 และปุ่มสีชมพู — การ์ด Yacool ต้องไม่เพี้ยนตาม</p>
-          <div class="hostile-box">
-            คลุมดำในกล่องนี้: <span class="chip">ปลาสเตอร์บรรเทาปวด</span> หรือ <span class="chip">Milk of Magnesia</span>
-            <div style="margin-top: 8px">
-              <button type="button">ปุ่มทดสอบของหน้าเว็บ (ต้องเป็นสีชมพู)</button>
-            </div>
+          <div class="case-row" data-case="a-tramadol">
+            <input type="checkbox" aria-label="ผ่านเคส ทรามาดอล" />
+            <div><span class="sample-term">ทรามาดอล</span></div>
+            <div class="expected"><span class="tag tag-err">ยาควบคุมพิเศษ</span> เจอ <strong>ทรามาดอล</strong> (Tramadol) · แสดงป้ายสีแดง “ยาควบคุมพิเศษ”</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
           </div>
-        </section>
-      </div>
-
-      <section class="card">
-        <h2>5. รายการตรวจสอบ (Checklist)</h2>
-        <p class="desc">ติ๊กเพื่อบันทึกความคืบหน้าระหว่างทดสอบ (จำค่าไว้ในเบราว์เซอร์)</p>
-        <div class="checklist" id="checklist">
-          <label><input type="checkbox" data-id="c1" /> คลิกขวาเปิดการ์ดได้ + ไม่บังคำที่คลุม</label>
-          <label><input type="checkbox" data-id="c2" /> กด Alt+Shift+Y เปิดการ์ดได้ (รวมถึงใน input)</label>
-          <label><input type="checkbox" data-id="c3" /> iframe แสดงการ์ดบนหน้าหลัก</label>
-          <label><input type="checkbox" data-id="c4" /> เปลี่ยนธีม 5 สี (Default/Sepia/Mint/Dark/Contrast) ได้</label>
-          <label><input type="checkbox" data-id="c5" /> ปรับขนาดตัวอักษร A− / A+ และกรอบไม่ล้นจอ</label>
-          <label><input type="checkbox" data-id="c6" /> กด “ฟังเสียง” อ่านออกเสียงไทย + อังกฤษ และหยุดได้</label>
-          <label><input type="checkbox" data-id="c7" /> กดคัดลอกแล้ววางข้อความได้ครบถ้วน</label>
-          <label><input type="checkbox" data-id="c8" /> กดดาว ★ บันทึกยา และเห็นใน Popup ทันที</label>
-          <label><input type="checkbox" data-id="c9" /> ลากย้ายการ์ด + ขยายมุมขวาล่าง + ดับเบิลคลิกรีเซ็ต</label>
-          <label><input type="checkbox" data-id="c10" /> กด Tab วนในการ์ด และ Escape ปิด popover ก่อนปิดการ์ด</label>
+          <div class="case-row" data-case="a-external">
+            <input type="checkbox" aria-label="ผ่านเคส เบนแซค" />
+            <div><span class="sample-term">เบนแซค</span></div>
+            <div class="expected"><span class="tag tag-info">ยาใช้ภายนอก</span> เจอ <strong>เบนโซอิลเปอร์ออกไซด์</strong> · หัวข้อต้องเป็น <strong>“วิธีใช้”</strong> (ไม่ใช่ “วิธีรับประทาน”)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="a-eyedrop">
+            <input type="checkbox" aria-label="ผ่านเคส น้ำตาเทียม" />
+            <div><span class="sample-term">น้ำตาเทียม</span></div>
+            <div class="expected"><span class="tag tag-info">ยาตา</span> เจอ <strong>น้ำตาเทียมคาร์บอกซีเมทิลเซลลูโลส</strong> · หัวข้อเป็น <strong>“วิธีใช้”</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="a-eardrop">
+            <input type="checkbox" aria-label="ผ่านเคส ออฟล็อกซาซิน" />
+            <div><span class="sample-term">ออฟล็อกซาซิน</span></div>
+            <div class="expected"><span class="tag tag-info">ยาหู</span> เจอ <strong>ออฟล็อกซาซิน ยาหยอดหู</strong> · หัวข้อเป็น <strong>“วิธีใช้”</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="a-multi">
+            <input type="checkbox" aria-label="ผ่านเคส แอสไพริน" />
+            <div><span class="sample-term">แอสไพริน</span></div>
+            <div class="expected">เจอ <strong>2 รายการ</strong> มีแถบแท็บสลับด้านบน (แอสไพริน - ขนาดแก้ปวด / แอสไพรินขนาดต่ำ) · ใช้ลูกศรซ้าย-ขวาเปลี่ยนแท็บได้</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="a-specific">
+            <input type="checkbox" aria-label="ผ่านเคส แอสไพริน 81 มก." />
+            <div><span class="sample-term">แอสไพริน 81 มก.</span></div>
+            <div class="expected">ชื่อเจาะจงชนะตัวทั่วไป: เจอ <strong>เฉพาะแอสไพรินขนาดต่ำ 1 รายการ</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="a-short-exact">
+            <input type="checkbox" aria-label="ผ่านเคส ORS" />
+            <div><span class="sample-term">ORS</span></div>
+            <div class="expected">คำย่อตรงทั้งคำ: เจอ <strong>ผงน้ำตาลเกลือแร่</strong> (<span class="tag tag-ok">ยาสามัญประจำบ้าน</span>)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
         </div>
       </section>
 
-      <div class="scroll-spacer">เลื่อนลงด้านล่างเพื่อทดสอบตำแหน่งการ์ดเมื่อหน้าเว็บถูกเลื่อน ↓</div>
+      <!-- Suite B -->
+      <section class="suite" id="suite-b">
+        <div class="suite-head">
+          <h2>B. ค้นหาด้วยชื่ออาการ (Symptom-to-Drug) &amp; ความปลอดภัยทางคลินิก (RDU)</h2>
+          <span class="suite-count" data-suite-count="suite-b"></span>
+        </div>
+        <div class="case-list">
+          <div class="case-row" data-case="b-headache">
+            <input type="checkbox" aria-label="ผ่านเคส ปวดหัว" />
+            <div><span class="sample-term">ปวดหัว</span></div>
+            <div class="expected"><span class="tag tag-warn">แถบเตือนอาการ</span> ขึ้นคำเตือน “ไม่ใช่การวินิจฉัยหรือสั่งจ่ายยา” + แท็บแรกต้องเป็น <strong>พาราเซตามอล</strong> (ยาสามัญ)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-fever">
+            <input type="checkbox" aria-label="ผ่านเคส ตัวร้อน" />
+            <div><span class="sample-term">ตัวร้อน</span></div>
+            <div class="expected">คำพ้องภาษาพูดของ “มีไข้” · แท็บแรกต้องเป็น <strong>พาราเซตามอล</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-diarrhea">
+            <input type="checkbox" aria-label="ผ่านเคส ท้องร่วง" />
+            <div><span class="sample-term">ท้องร่วง</span></div>
+            <div class="expected"><span class="tag tag-ok">RDU</span> แท็บแรก <strong>ORS</strong> ตามด้วย <strong>โลเพอราไมด์</strong> · <strong>ต้องไม่มียาปฏิชีวนะ</strong> (Ciprofloxacin / Norfloxacin)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-gerd">
+            <input type="checkbox" aria-label="ผ่านเคส แสบท้อง" />
+            <div><span class="sample-term">แสบท้อง</span></div>
+            <div class="expected">คำพ้องกรดไหลย้อน · แท็บแรกต้องเป็น <strong>ยาลดกรดชนิดน้ำแขวนตะกอน/เคี้ยว</strong> (ยาสามัญ)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-drycough">
+            <input type="checkbox" aria-label="ผ่านเคส ไอแห้ง" />
+            <div><span class="sample-term">ไอแห้ง</span></div>
+            <div class="expected">เจอเฉพาะ <strong>เดกซ์โทรเมทอร์แฟน</strong> 1 รายการ · <strong>ต้องไม่มียาละลายเสมหะ</strong> (NAC / Bromhexine / Ambroxol)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-wetcough">
+            <input type="checkbox" aria-label="ผ่านเคส ไอมีเสมหะ" />
+            <div><span class="sample-term">ไอมีเสมหะ</span></div>
+            <div class="expected">เจอกลุ่มละลาย/ขับเสมหะ (<strong>แอซีทิลซิสเทอีน, บรอมเฮกซีน, แอมโบรซอล</strong>)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-backpain">
+            <input type="checkbox" aria-label="ผ่านเคส ปวดหลัง" />
+            <div><span class="sample-term">ปวดหลัง</span></div>
+            <div class="expected">เจอยาคลายกล้ามเนื้อ (<strong>โทลเพอริโซน, ออร์เฟนาดรีน+พาราฯ</strong>) · <strong>ต้องไม่มี</strong> อีโทริค็อกซิบ (ปวดแผลผ่าตัด)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-hives">
+            <input type="checkbox" aria-label="ผ่านเคส ลมพิษ" />
+            <div><span class="sample-term">ลมพิษ</span></div>
+            <div class="expected">เจอยาแก้แพ้ชนิดกิน (<strong>คลอร์เฟนิรามีน</strong> ขึ้นแรก) · <strong>ต้องไม่มี</strong> ยาทาไฮโดรคอร์ติโซน</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-drug-wins">
+            <input type="checkbox" aria-label="ผ่านเคส กินยาพาราแก้ปวดหัว" />
+            <div><span class="sample-term">กินยาพาราแก้ปวดหัว</span></div>
+            <div class="expected"><strong>ชื่อยาต้องชนะคำอาการ</strong>: เปิดการ์ด <strong>พาราเซตามอล</strong> รายการเดียว <strong>ไม่มี</strong> แถบเตือนโหมดอาการ</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-no-controlled-nose">
+            <input type="checkbox" aria-label="ผ่านเคส คัดจมูก" />
+            <div><span class="sample-term">คัดจมูก</span></div>
+            <div class="expected"><span class="tag tag-err">กั้นยาควบคุม</span> เจอเฉพาะสเปรย์พ่นจมูก (Fluticasone, Oxymetazoline) · <strong>ห้ามมี ซูโดเอเฟดรีน</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="b-no-controlled-sleep">
+            <input type="checkbox" aria-label="ผ่านเคส นอนไม่หลับ" />
+            <div><span class="sample-term">นอนไม่หลับ</span></div>
+            <div class="expected"><span class="tag tag-err">กั้นยานอนหลับ</span> ต้องขึ้น <strong>ไม่พบข้อมูล</strong> (ห้ามแนะนำ Diazepam / Lorazepam / Zolpidem)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+        </div>
+      </section>
 
-      <section class="card">
-        <h2>6. ท้ายหน้า (หลังเลื่อนจอ)</h2>
-        <div class="edge-row">
-          <span class="chip">ยาสวนทวาร</span>
-          <span class="chip">เบนแซค</span>
-          <span class="chip">พาราเซตามอล</span>
+      <!-- Suite C -->
+      <section class="suite" id="suite-c">
+        <div class="suite-head">
+          <h2>C. ข้อความจริง, การแปลงอักขระ และคำดักจับผิด (Normalization &amp; False Positives)</h2>
+          <span class="suite-count" data-suite-count="suite-c"></span>
+        </div>
+        <div class="article-box" style="margin-bottom: 12px;">
+          <b>ตัวอย่างบทความสุขภาพ (ลองคลุมดำประโยคหรือคำในย่อหน้านี้ได้เลย):</b><br />
+          ผู้ป่วยสูงอายุที่มีอาการปวดศีรษะและตัวร้อนสามารถใช้ยา <u>พาราเซตามอล ๕๐๐</u> มก. ตามน้ำหนักตัว
+          หากมีอาการท้องผูกชั่วคราว <u>ควรรับประทานมะขามแขกก่อนนอนเท่านั้น</u> และหลีกเลี่ยงการซื้อยาปฏิชีวนะกินเอง
+          หมายเหตุ: ต้น<u>ยางพารา</u>, โทรศัพท์<u>ไอโฟน</u> และงาน<u>ฝีมือ</u> เป็นคำทั่วไปที่ไม่ใช่ชื่อยาหรืออาการ
+        </div>
+        <div class="case-list">
+          <div class="case-row" data-case="c-sentence">
+            <input type="checkbox" aria-label="ผ่านเคส อยู่ในประโยค" />
+            <div><span class="sample-term">ควรรับประทานมะขามแขกก่อนนอนเท่านั้น</span></div>
+            <div class="expected">จับชื่อยาในประโยคยาว: เจอ <strong>มะขามแขก</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="c-spaces">
+            <input type="checkbox" aria-label="ผ่านเคส ช่องว่างและตัวพิมพ์ใหญ่" />
+            <div><span class="sample-term">  มะขาม   แขก  </span></div>
+            <div class="expected">ไม่สนช่องว่าง: เจอ <strong>มะขามแขก</strong> (ลองคลุม <code>“PARACETAMOL”</code> ด้วยเช่นกัน)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="c-zwsp">
+            <input type="checkbox" aria-label="ผ่านเคส อักขระล่องหนและเลขไทย" />
+            <div><span class="sample-term">พารา&#8203;เซตามอล ๕๐๐</span></div>
+            <div class="expected">มีอักขระล่องหน (Zero-Width Space) + เลขไทย ๕๐๐: ยังต้องเจอ <strong>พาราเซตามอล</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="c-partial">
+            <input type="checkbox" aria-label="ผ่านเคส ชื่อใกล้เคียง" />
+            <div><span class="sample-term">พาราเซต</span></div>
+            <div class="expected"><span class="tag tag-warn">ชื่อใกล้เคียง</span> ขึ้นแถบเตือน “ไม่พบชื่อที่ตรงกันพอดี” + แสดง <strong>พาราเซตามอล</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="c-negation-para">
+            <input type="checkbox" aria-label="ผ่านเคส ปวดอักเสบ" />
+            <div><span class="sample-term">ปวดอักเสบ</span></div>
+            <div class="expected">เจอ NSAIDs (Ibuprofen / Naproxen / Aspirin) · <strong>ต้องไม่มี พาราเซตามอล</strong></div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="c-negation-gout">
+            <input type="checkbox" aria-label="ผ่านเคส เกาต์เฉียบพลัน" />
+            <div><span class="sample-term">เกาต์เฉียบพลัน</span></div>
+            <div class="expected">เจอ Naproxen / Arcoxia / Colchicine · <strong>ต้องไม่มี Allopurinol</strong> (ไม่ใช่ยาแก้ปวดเฉียบพลัน)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="c-false-pos">
+            <input type="checkbox" aria-label="ผ่านเคส คำทั่วไปไม่จับผิด" />
+            <div><span class="sample-term">ยางพารา</span> · <span class="sample-term">ไอโฟน</span> · <span class="sample-term">ฝีมือ</span></div>
+            <div class="expected">คลุมทีละคำ ทั้ง 3 คำต้องขึ้น <strong>ไม่พบข้อมูล</strong> (ห้ามจับพาราฯ / ไอ / ฝี)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Suite D -->
+      <section class="suite" id="suite-d">
+        <div class="suite-head">
+          <h2>D. หน้าไม่พบข้อมูล, ฟอร์ม “เสนอเพิ่มยานี้”, ตัวกรอง PII &amp; กั้น Key Leak</h2>
+          <span class="suite-count" data-suite-count="suite-d"></span>
+        </div>
+        <div class="case-list">
+          <div class="case-row" data-case="d-suggest-ok">
+            <input type="checkbox" aria-label="ผ่านเคส เสนอเพิ่มยา" />
+            <div><span class="sample-term">วิตามินซี 500 มก.</span></div>
+            <div class="expected">ขึ้นหน้าไม่พบข้อมูล + ช่องข้อความเติมคำไว้ให้แก้ได้ → กด <strong>“เสนอเพิ่มยานี้”</strong> → ขึ้นยืนยันสีเขียว + โผล่ใน Popup แท็บตั้งค่า</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="d-suggest-edit">
+            <input type="checkbox" aria-label="ผ่านเคส แก้ไขคำก่อนส่ง" />
+            <div><span class="sample-term">หมอให้กิน ฟ้าทะลายโจร หลังอาหาร</span></div>
+            <div class="expected">เปิดการ์ดไม่พบข้อมูล → ลบคำรอบข้างเหลือแค่ <code>ฟ้าทะลายโจร</code> แล้วกดส่ง → บันทึกเฉพาะชื่อยาที่แก้แล้ว</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="d-pii-email">
+            <input type="checkbox" aria-label="ผ่านเคส บล็อกอีเมลและลิงก์" />
+            <div><span class="sample-term">user@example.com</span></div>
+            <div class="expected"><span class="tag tag-err">PII</span> กดส่งต้องขึ้นเตือนสีแดงปฏิเสธ (ลอง <code>https://example.com</code> ด้วย)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="d-pii-thai-phone">
+            <input type="checkbox" aria-label="ผ่านเคส บล็อกเบอร์โทรเลขไทย" />
+            <div><span class="sample-term">โทร ๐๘๑-๒๓๔-๕๖๗๘</span></div>
+            <div class="expected"><span class="tag tag-err">PII เลขไทย</span> กดส่งต้องถูกปฏิเสธทั้งเลขไทย (<code>๐๘๑-๒๓๔-๕๖๗๘</code>) และเลขอารบิก (<code>081-234-5678</code>)</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+          <div class="case-row" data-case="d-key-leak">
+            <input type="checkbox" aria-label="ผ่านเคส กั้น Key Leak" />
+            <div><span class="sample-term">ยาที่ไม่มีในฐานข้อมูล</span></div>
+            <div class="expected">กด <b>รีเซ็ต Key Leak</b> ด้านบนก่อน → คลิกพิมพ์ <code>Space</code>, <code>f</code>, <code>/</code> ในช่องเสนอชื่อยาบนการ์ด → <strong>Key Leak ต้องยังเป็น 0</strong> และหน้านี้ต้องไม่เลื่อนลง</div>
+            <button type="button" class="sel-btn">เลือกคำ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Suite E -->
+      <section class="suite" id="suite-e">
+        <div class="suite-head">
+          <h2>E. Input, iframe, ขอบหน้าจอ, โหมด CSS ป่วน และการเข้าถึง (Accessibility)</h2>
+          <span class="suite-count" data-suite-count="suite-e"></span>
+        </div>
+        <div class="case-list" style="margin-bottom: 14px;">
+          <div class="case-row" data-case="e-input-sel">
+            <input type="checkbox" aria-label="ผ่านเคส คลุมดำใน input" />
+            <div><input class="test-input" value="มะขามแขก" aria-label="ช่อง input ทดสอบ" /></div>
+            <div class="expected">คลุมดำคำในช่อง <code>&lt;input&gt;</code> นี้แล้วกด <code>Alt+Shift+Y</code> → การ์ดต้องเปิดแสดง <strong>มะขามแขก</strong></div>
+            <span class="expected">—</span>
+          </div>
+          <div class="case-row" data-case="e-hostile-css">
+            <input type="checkbox" aria-label="ผ่านเคส CSS ป่วน" />
+            <div><strong>โหมด CSS ป่วน (ปุ่มมุมขวาบน)</strong></div>
+            <div class="expected">เปิด <b>โหมด CSS ป่วน</b> ด้านบน (เว็บจะกลายเป็นฟอนต์ Courier / ปุ่มสีชมพู) → เปิดการ์ดยา → การ์ดต้องยังสวยงาม ฟอนต์ไม่เพี้ยน</div>
+            <span class="expected">—</span>
+          </div>
+          <div class="case-row" data-case="e-a11y">
+            <input type="checkbox" aria-label="ผ่านเคส Accessibility การ์ดลอย" />
+            <div><strong>ปุ่มช่วยการอ่าน &amp; คีย์บอร์ด</strong></div>
+            <div class="expected">ทดสอบ <code>Aa</code> (A−/A+ ถึง 200%, 5 ธีม, คมชัดสูง), 🔊 ฟังเสียง/หยุดเสียง, ★ บันทึก, คัดลอก, ลากหัวการ์ด, ลากมุมขวาล่างย่อ/ขยาย + ดับเบิลคลิกรีเซ็ต, <code>Tab</code> วนอยู่ในการ์ด, <code>Esc</code> ปิด popover ก่อนแล้วค่อยปิดการ์ด</div>
+            <span class="expected">—</span>
+          </div>
+          <div class="case-row" data-case="e-iframe">
+            <input type="checkbox" aria-label="ผ่านเคส iframe" />
+            <div><strong>คลุมดำภายใน iframe ด้านล่าง</strong></div>
+            <div class="expected">การ์ดต้องลอยขึ้นมาบนหน้าหลักเต็มขนาด ไม่ถูกตัดขอบอยู่ในกรอบ iframe</div>
+            <span class="expected">—</span>
+          </div>
+        </div>
+
+        <iframe class="test-frame" title="iframe test" srcdoc="<body style='font:18px sans-serif;padding:14px'>คลุมดำในกรอบ iframe นี้แล้วคลิกขวา หรือกด Alt+Shift+Y: <b>พาราเซตามอล</b> หรือ <b>ปวดหัว</b></body>"></iframe>
+
+        <h3 style="margin: 16px 0 8px; font-size: 15px; color: var(--brand);">ทดสอบตำแหน่งการ์ดใกล้ขอบหน้าจอ 4 มุม (การ์ดต้องไม่ล้นจอและไม่ทับคำที่คลุมดำ)</h3>
+        <div class="edge-box">
+          <div class="edge-row">
+            <span class="sample-term">พาราเซตามอล</span>
+            <span class="sample-term">ไอบูโพรเฟน</span>
+          </div>
+          <div style="text-align: center; color: var(--muted); font-size: 13px;">ลองคลุมดำชื่อยาทั้ง 4 มุมเพื่อเช็กการจัดวางตำแหน่งอัตโนมัติ</div>
+          <div class="edge-row">
+            <span class="sample-term">มะขามแขก</span>
+            <span class="sample-term">เบนแซค</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Suite F -->
+      <section class="suite" id="suite-f">
+        <div class="suite-head">
+          <h2>F. ทดสอบหน้าต่าง Extension Popup (คลิกไอคอน Yacool มุมขวาบนของ Chrome)</h2>
+          <span class="suite-count" data-suite-count="suite-f"></span>
+        </div>
+        <div class="case-list">
+          <div class="case-row" data-case="f-consent">
+            <input type="checkbox" aria-label="ผ่านเคส แถบ Opt-in ครั้งแรก" />
+            <div><strong>แถบขออนุญาต Opt-in ครั้งแรก</strong></div>
+            <div class="expected">เปิด Popup ครั้งแรกต้องเห็นแถบขออนุญาตสีฟ้า (ปุ่ม “อนุญาต” สีน้ำเงินเข้ม / “ไม่เป็นไร” สีขาว) → กดแล้วต้องหายไปไม่กวนอีก</div>
+            <span class="expected">—</span>
+          </div>
+          <div class="case-row" data-case="f-chips">
+            <input type="checkbox" aria-label="ผ่านเคส ชิปอาการยอดฮิต" />
+            <div><strong>แท็บค้นหายา · ชิป “อาการยอดฮิต” 9 ปุ่ม</strong></div>
+            <div class="expected">จิ้ม <code>ปวดหัว</code> / <code>ท้องเสีย</code> / <code>กรดไหลย้อน</code> → ขึ้นแถบคำเตือนสีเหลือง + ยาสามัญขึ้นแรก + สรุปสรรพคุณ 1 บรรทัดใต้ชื่อยา</div>
+            <span class="expected">—</span>
+          </div>
+          <div class="case-row" data-case="f-cat-suggest">
+            <input type="checkbox" aria-label="ผ่านเคส กรองหมวดแล้วยังเสนอเพิ่มยาได้" />
+            <div><strong>เลือกหมวดหมู่ + ค้นยาที่ไม่มีในฐานข้อมูล</strong></div>
+            <div class="expected">กดหมวด <code>วิตามิน...</code> แล้วพิมพ์ <code>วิตามินซี</code> → ต้องยังขึ้นกล่อง “เสนอเพิ่มยานี้” ให้ส่งได้</div>
+            <span class="expected">—</span>
+          </div>
+          <div class="case-row" data-case="f-settings-telemetry">
+            <input type="checkbox" aria-label="ผ่านเคส ตั้งค่าสถิติ ดู/Export/ล้าง" />
+            <div><strong>แท็บตั้งค่า · สถิติ &amp; ส่งออก JSON</strong></div>
+            <div class="expected">สลับสวิตช์ Opt-in ON/OFF, กด <b>ดูข้อมูล</b> เห็น JSON <code>yacool-telemetry-v1</code>, กด <b>ส่งออก JSON</b> โหลดไฟล์ได้, กด <b>ล้างข้อมูล</b> ยอดเป็น 0</div>
+            <span class="expected">—</span>
+          </div>
+          <div class="case-row" data-case="f-sync-theme">
+            <input type="checkbox" aria-label="ผ่านเคส ซิงก์ธีมและฟอนต์กับการ์ดลอย" />
+            <div><strong>ซิงก์ตั้งค่ากับหน้าเว็บแบบเรียลไทม์</strong></div>
+            <div class="expected">เปิดการ์ดลอยบนหน้านี้ค้างไว้ → เปลี่ยนธีม / ฟอนต์ / ขนาดตัวอักษรใน Popup → การ์ดบนหน้าเว็บเปลี่ยนตามทันที</div>
+            <span class="expected">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Suite G: Custom Scratchpad -->
+      <section class="suite" id="suite-scratch">
+        <div class="suite-head">
+          <h2>G. พื้นที่พิมพ์ข้อความทดสอบอิสระ (Custom Scratchpad)</h2>
+          <span class="suite-count">พิมพ์หรือวางข้อความใดก็ได้ แล้วคลุมดำฝั่งขวาเพื่อทดสอบ</span>
+        </div>
+        <div class="scratch-grid">
+          <textarea class="scratch-input" id="scratch-input" rows="4" aria-label="พิมพ์ข้อความทดสอบอิสระ">ผู้ป่วยมีอาการ ปวดฟัน และ ไข้สูง แพทย์แนะนำ พาราเซตามอล หรือ ไอบูโพรเฟน หลังอาหาร (ห้ามใช้ยา ฟ้าทะลายโจร เกินขนาด)</textarea>
+          <div class="scratch-preview" id="scratch-preview"></div>
+        </div>
+      </section>
+
+      <div class="scroll-spacer">เลื่อนลงไปท้ายหน้าเพื่อทดสอบตำแหน่งการ์ดเมื่อหน้าเว็บถูก Scroll</div>
+
+      <section class="suite">
+        <div class="suite-head">
+          <h2>ท้ายหน้า (ทดสอบตำแหน่งการ์ดเมื่อเลื่อนหน้าจอสุดขอบล่าง)</h2>
+          <span class="suite-count">Scroll Bottom Anchor</span>
+        </div>
+        <div class="case-row" data-case="e-scroll-bottom">
+          <input type="checkbox" aria-label="ผ่านเคส ท้ายหน้า" />
+          <div><span class="sample-term">เบนแซค</span></div>
+          <div class="expected">การ์ดต้องเด้งขึ้น <strong>ด้านบน</strong> ของคำที่เลือก (ไม่ตกขอบล่างของหน้าจอ)</div>
+          <button type="button" class="sel-btn">เลือกคำ</button>
         </div>
       </section>
     </div>
 
     <script>
-      // Click a chip to select its drug text immediately (ready for Alt+Shift+Y or right-click).
-      document.addEventListener('click', (e) => {
-        const chip = e.target.closest('.chip');
-        if (!chip) return;
-        const textNode = [...chip.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-        if (!textNode) return;
-        const range = document.createRange();
-        range.selectNodeContents(textNode);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      });
+      (() => {
+        const STORAGE_KEY = 'yacoolManualQaChecks';
+        const rows = [...document.querySelectorAll('.case-row[data-case]')];
+        const saved = (() => {
+          try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+        })();
 
-      const hostileBtn = document.getElementById('toggle-hostile');
-      hostileBtn.addEventListener('click', () => {
-        const on = document.body.classList.toggle('hostile-all');
-        hostileBtn.setAttribute('aria-pressed', String(on));
-        hostileBtn.textContent = on ? 'ปิด Hostile CSS ทั้งหน้า' : 'เปิด Hostile CSS ทั้งหน้า';
-      });
+        function updateProgress() {
+          let done = 0;
+          const bySuite = new Map();
+          for (const row of rows) {
+            const cb = row.querySelector('input[type="checkbox"]');
+            const checked = Boolean(cb?.checked);
+            row.classList.toggle('done', checked);
+            if (checked) done += 1;
+            const suiteId = row.closest('.suite')?.id;
+            if (suiteId) {
+              const cur = bySuite.get(suiteId) || { done: 0, total: 0 };
+              cur.total += 1;
+              if (checked) cur.done += 1;
+              bySuite.set(suiteId, cur);
+            }
+          }
+          document.getElementById('qa-progress').textContent = `ผ่านแล้ว ${done} / ${rows.length}`;
+          for (const [id, st] of bySuite) {
+            const el = document.querySelector(`[data-suite-count="${id}"]`);
+            if (el) el.textContent = `${st.done} / ${st.total} ผ่าน`;
+          }
+        }
 
-      const STORAGE_KEY = 'yacoolManualChecklist';
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
-      boxes.forEach((box) => {
-        box.checked = Boolean(saved[box.dataset.id]);
-        box.addEventListener('change', () => {
-          saved[box.dataset.id] = box.checked;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        function saveChecks() {
+          const out = {};
+          for (const row of rows) {
+            const cb = row.querySelector('input[type="checkbox"]');
+            if (cb?.checked) out[row.dataset.case] = true;
+          }
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(out)); } catch { /* ignore */ }
+          updateProgress();
+        }
+
+        for (const row of rows) {
+          const cb = row.querySelector('input[type="checkbox"]');
+          if (cb) {
+            cb.checked = Boolean(saved[row.dataset.case]);
+            cb.addEventListener('change', saveChecks);
+          }
+          const selBtn = row.querySelector('.sel-btn');
+          const term = row.querySelector('.sample-term');
+          if (selBtn && term) {
+            selBtn.addEventListener('click', () => {
+              const range = document.createRange();
+              range.selectNodeContents(term);
+              const sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+            });
+          }
+        }
+        updateProgress();
+
+        // Reset checklist
+        document.getElementById('btn-reset-checks').addEventListener('click', () => {
+          for (const row of rows) {
+            const cb = row.querySelector('input[type="checkbox"]');
+            if (cb) cb.checked = false;
+          }
+          saveChecks();
         });
-      });
-      document.getElementById('reset-checks').addEventListener('click', () => {
-        boxes.forEach((b) => { b.checked = false; });
-        localStorage.removeItem(STORAGE_KEY);
-      });
+
+        // Toggle hostile CSS mode
+        const hostileBtn = document.getElementById('btn-hostile');
+        hostileBtn.addEventListener('click', () => {
+          const on = !document.body.classList.toggle('hostile-css') ? false : true;
+          document.documentElement.classList.toggle('hostile-root', on);
+          hostileBtn.setAttribute('aria-pressed', String(on));
+          hostileBtn.textContent = on ? 'โหมด CSS ป่วน: เปิด' : 'โหมด CSS ป่วน: ปิด';
+        });
+
+        // Live Host-Page Key Leak Detector (ignores typing in the page's own inputs/textareas)
+        let leakCount = 0;
+        const leakBadge = document.getElementById('key-leak-badge');
+        const leakCountEl = document.getElementById('key-leak-count');
+        const leakLastEl = document.getElementById('key-leak-last');
+        window.addEventListener('keydown', (ev) => {
+          if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
+          if (['Shift', 'Control', 'Alt', 'Meta'].includes(ev.key)) return;
+          leakCount += 1;
+          leakCountEl.textContent = String(leakCount);
+          leakLastEl.textContent = ev.key === ' ' ? 'Space' : ev.key;
+          leakBadge.classList.add('leak-warn');
+        });
+        document.getElementById('btn-reset-leak').addEventListener('click', () => {
+          leakCount = 0;
+          leakCountEl.textContent = '0';
+          leakLastEl.textContent = '-';
+          leakBadge.classList.remove('leak-warn');
+        });
+
+        // Custom scratchpad live mirror
+        const scratchInput = document.getElementById('scratch-input');
+        const scratchPreview = document.getElementById('scratch-preview');
+        const syncScratch = () => { scratchPreview.textContent = scratchInput.value; };
+        scratchInput.addEventListener('input', syncScratch);
+        syncScratch();
+      })();
     </script>
   </body>
 </html>

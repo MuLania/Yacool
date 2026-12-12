@@ -77,6 +77,66 @@ test('loader repairs format drift instead of crashing', () => {
   assert.deepEqual(fixed.entries[0].keywords, ['ยาเอ็กซ์']);
   assert.deepEqual(fixed.entries[0].dosage, ['วันละครั้ง']);
   assert.deepEqual(fixed.entries[0].precautions, []);
+  assert.deepEqual(fixed.entries[0].symptoms, []);
   assert.equal(fixed.entries[0].future_field, 1);
   assert.throws(() => normalizeDatabase({ schema_version: '2.0.0', entries: [] }), /Unsupported/);
+});
+
+test('symptom search matches colloquial Thai and ranks household remedies first', () => {
+  const headache = search('ปวดหัว', index);
+  assert.equal(headache.matchMode, 'symptom');
+  assert.equal(headache.results[0].entry.id, 'paracetamol');
+  assert.ok(headache.results.every((r) => r.matchType === 'symptom'));
+
+  const fever = search('ตัวร้อน', index);
+  assert.equal(fever.matchMode, 'symptom');
+  assert.equal(fever.results[0].entry.id, 'paracetamol');
+
+  const diarrhea = search('ท้องร่วง', index);
+  assert.equal(diarrhea.matchMode, 'symptom');
+  assert.equal(diarrhea.results[0].entry.id, 'ors');
+
+  const constipation = search('ถ่ายยาก', index);
+  assert.equal(constipation.matchMode, 'symptom');
+  assert.equal(constipation.results[0].entry.id, 'senna');
+
+  const allergy = search('น้ำมูกไหล', index);
+  assert.equal(allergy.matchMode, 'symptom');
+  assert.equal(allergy.results[0].entry.id, 'chlorpheniramine-cpm');
+
+  const gerd = search('แสบท้อง', index);
+  assert.equal(gerd.matchMode, 'symptom');
+  assert.equal(gerd.results[0].entry.id, 'antacid-gel-tablets');
+
+  const cough = search('ไอ', index);
+  assert.equal(cough.matchMode, 'symptom');
+  assert.ok(cough.results.some((r) => r.entry.id === 'dextromethorphan'));
+});
+
+test('drug names always beat symptom matches in mixed phrases', () => {
+  const res = search('กินยาพาราแก้ปวดหัว', index);
+  assert.equal(res.matchMode, 'drug');
+  assert.deepEqual(res.results.map((r) => r.entry.id), ['paracetamol']);
+});
+
+test('controlled drugs and psychotropics are never suggested by symptom search', () => {
+  const forbidden = new Set(['tramadol', 'pseudoephedrine', 'diazepam', 'lorazepam', 'clonazepam', 'zolpidem']);
+  for (const q of ['ปวดหัว', 'ปวดข้อ', 'คัดจมูก', 'นอนไม่หลับ', 'วิตกกังวล', 'ปวดรุนแรง']) {
+    const res = search(q, index, { maxResults: 50 });
+    for (const r of res.results) {
+      assert.ok(!forbidden.has(r.entry.id), `symptom query "${q}" must not return controlled/psychotropic drug "${r.entry.id}"`);
+    }
+  }
+});
+
+test('negation statements and short unrelated substrings do not trigger false symptom matches', () => {
+  assert.ok(!ids('ปวดอักเสบ').includes('paracetamol'), 'paracetamol must not match inflammation');
+  assert.ok(!ids('เกาต์เฉียบพลัน').includes('allopurinol'), 'allopurinol must not match acute gout pain');
+  assert.ok(!ids('ไอแห้ง').includes('losartan'), 'losartan must not match dry cough');
+  assert.deepEqual(ids('ไอแห้ง'), ['dextromethorphan'], 'dry cough must not pull in mucolytics');
+  assert.deepEqual(ids('ท้องเสีย'), ['ors', 'loperamide'], 'acute diarrhea must not pull in routine antibiotics');
+  assert.deepEqual(ids('ปวดหลัง'), ['tolperisone', 'orphenadrine-paracetamol'], 'backache must not match post-op pain (ปวดหลังผ่าตัด)');
+  assert.ok(!ids('ลมพิษ').includes('hydrocortisone-1-cream'), 'urticaria (ลมพิษ) should match oral antihistamines, not topical hydrocortisone');
+  assert.deepEqual(ids('ไอโฟน'), [], 'short symptom "ไอ" must not match inside "ไอโฟน"');
+  assert.deepEqual(ids('ฝีมือ'), [], 'short symptom "ฝี" must not match inside "ฝีมือ"');
 });

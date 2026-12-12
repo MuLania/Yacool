@@ -28,7 +28,7 @@ const ids = new Set();
 const sectionKeys = CONFIG.SECTIONS.flatMap((s) => [s.key, ...(s.subSections ?? []).map((sub) => sub.key)]);
 const knownFields = new Set([
   'id', 'code', 'type', 'category_id', 'drug_class', 'thai_name', 'generic_name', 'active_ingredients',
-  'dosage_form', 'route', 'safety_tag', 'household_remedy', 'keywords', 'exact_keywords', 'summary',
+  'dosage_form', 'route', 'safety_tag', 'household_remedy', 'keywords', 'exact_keywords', 'symptoms', 'summary',
   'references', 'review', ...sectionKeys,
 ]);
 let unreviewedCount = 0;
@@ -58,8 +58,11 @@ for (const [i, entry] of (raw.entries ?? []).entries()) {
   for (const key of Object.keys(entry)) {
     if (!knownFields.has(key)) warnings.push(`${where}: field "${key}" is not shown by the current UI (ok if intentional)`);
   }
-  for (const k of [...(entry.keywords ?? []), ...(entry.exact_keywords ?? [])]) {
-    if (!compact(k)) errors.push(`${where}: empty keyword after normalisation ("${k}")`);
+  for (const k of [...(entry.keywords ?? []), ...(entry.exact_keywords ?? []), ...(entry.symptoms ?? [])]) {
+    if (!compact(k)) errors.push(`${where}: empty keyword/symptom after normalisation ("${k}")`);
+  }
+  if (entry.safety_tag === 'controlled' && Array.isArray(entry.symptoms) && entry.symptoms.length > 0) {
+    errors.push(`${where}: controlled drugs must not declare symptom-search keywords`);
   }
   if (entry.review?.reviewed !== true) unreviewedCount += 1;
 }

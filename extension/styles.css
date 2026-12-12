@@ -391,6 +391,7 @@
 .yc-pop-btn,
 .yc-bookmark-btn,
 .yc-copy-btn,
+.yc-suggest-btn,
 .yc-swatch,
 .yc-pop-contrast {
   font: inherit;
@@ -438,6 +439,7 @@
 .yc-pop-btn:focus-visible,
 .yc-bookmark-btn:focus-visible,
 .yc-copy-btn:focus-visible,
+.yc-suggest-btn:focus-visible,
 .yc-swatch:focus-visible,
 .yc-pop-contrast:focus-visible {
   outline: 3px solid var(--yc-focus);
@@ -895,6 +897,11 @@
   font-size: 0.86em;
 }
 
+.yc-notice-symptom {
+  border-left: 5px solid var(--yc-notice-text);
+  font-weight: 600;
+}
+
 .yc-empty {
   color: var(--yc-brand);
   margin-bottom: 0.4em;
@@ -912,6 +919,71 @@
 .yc-hint {
   margin-top: 0.55em !important;
   color: var(--yc-muted);
+}
+
+.yc-suggest-box {
+  margin-top: 1em;
+  padding: 0.85em 0.95em;
+  border: 1.5px solid var(--yc-border);
+  border-radius: 14px;
+  background: var(--yc-surface);
+}
+.yc-suggest-label {
+  display: block;
+  margin-bottom: 0.5em;
+  font-size: 0.86em;
+  font-weight: 700;
+  color: var(--yc-text);
+}
+.yc-suggest-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.yc-suggest-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.9em;
+  padding: 0.48em 0.72em;
+  border: 1.5px solid var(--yc-border);
+  border-radius: 10px;
+  background: var(--yc-bg);
+  color: var(--yc-text);
+}
+.yc-suggest-input:focus-visible {
+  outline: 3px solid var(--yc-focus);
+  outline-offset: 2px;
+}
+.yc-suggest-btn {
+  flex: none;
+  min-height: 38px;
+  padding: 0.45em 0.95em;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: var(--yc-brand-grad);
+  color: var(--yc-on-brand);
+  font: inherit;
+  font-size: 0.88em;
+  font-weight: 700;
+  cursor: pointer;
+}
+.yc-suggest-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.yc-card[data-theme='contrast'] .yc-suggest-btn {
+  background: #ffd166;
+  color: #090b10;
+}
+.yc-suggest-status {
+  margin-top: 0.55em !important;
+  font-size: 0.84em;
+  font-weight: 600;
+  color: var(--yc-green-title);
+}
+.yc-suggest-status[data-state='err'] {
+  color: var(--yc-red-title);
 }
 
 /* ---------------------------------------------------------------- footer */

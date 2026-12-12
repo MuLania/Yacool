@@ -27,6 +27,7 @@
         const payloads = window.YACOOL_PROTOTYPE.payloads;
         localStorage.removeItem('yacoolPrefs');
         localStorage.removeItem('yacoolBookmarks');
+        localStorage.removeItem('yacoolTelemetry');
 
         try {
           const r = document.getElementById('anchor').getBoundingClientRect();
@@ -152,7 +153,7 @@
           card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
           check('Escape closes the card', !document.getElementById('yacool-card-host'));
 
-          // Not found + hostile query text must render as text, not HTML.
+          // Not found + hostile query text must render as text, not HTML, and include editable suggestion box.
           const evil = structuredClone(payloads.notfound);
           evil.query = '<img src=x onerror="window.__pwned=1">';
           await window.__yacoolCard.show(evil, { shadowMode: 'open' });
@@ -160,6 +161,38 @@
           const root2 = document.getElementById('yacool-card-host').shadowRoot;
           check('not-found message shows the query', root2.querySelector('#yc-title').textContent.includes('<img'));
           check('selected text is never parsed as HTML', !root2.querySelector('.yc-body img') && !window.__pwned);
+
+          // Suggestion box isolates keyboard events from host page, validates PII (incl. Thai digits), and saves valid drug suggestion
+          const sugInput = root2.querySelector('#yc-suggest-input');
+          const sugBtn = root2.querySelector('[data-action="suggest-drug"]');
+          check('not-found card renders editable drug suggestion box', !!sugInput && !!sugBtn);
+          let leakedKey = false;
+          const onWindowKey = () => { leakedKey = true; };
+          window.addEventListener('keydown', onWindowKey);
+          window.addEventListener('keyup', onWindowKey);
+          sugInput.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, composed: true }));
+          sugInput.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', bubbles: true, composed: true }));
+          window.removeEventListener('keydown', onWindowKey);
+          window.removeEventListener('keyup', onWindowKey);
+          check('typing inside suggestion input does not leak hotkeys to host page', !leakedKey);
+          sugInput.value = 'user@example.com';
+          sugBtn.click();
+          await frame();
+          check('suggestion box rejects PII email', root2.querySelector('#yc-suggest-status')?.dataset.state === 'err');
+          sugInput.value = 'โทร ๐๘๑-๒๓๔-๕๖๗๘';
+          sugBtn.click();
+          await frame();
+          check('suggestion box rejects Thai-digit phone PII', root2.querySelector('#yc-suggest-status')?.dataset.state === 'err');
+          sugInput.value = 'วิตามินซี 500 มก.';
+          sugBtn.click();
+          await frame();
+          check('suggestion box saves valid drug suggestion', root2.querySelector('#yc-suggest-status')?.dataset.state === 'ok' && JSON.parse(localStorage.getItem('yacoolTelemetry') || '{}').suggestions?.[0]?.query === 'วิตามินซี 500 มก.');
+
+          // Symptom match notice + household drug first
+          await window.__yacoolCard.show(payloads.symptom, { shadowMode: 'open' });
+          const rootSym = document.getElementById('yacool-card-host').shadowRoot;
+          check('symptom match shows warning banner', !!rootSym.querySelector('.yc-notice-symptom') && rootSym.querySelector('.yc-notice-symptom').textContent.includes('ไม่ใช่การวินิจฉัย'));
+          check('symptom match ranks household paracetamol first', rootSym.querySelector('#yc-title').textContent.includes('พาราเซตามอล'));
 
           // Partial match notice
           await window.__yacoolCard.show(payloads.partial, { shadowMode: 'open' });

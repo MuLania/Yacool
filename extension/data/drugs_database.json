@@ -130,7 +130,16 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดศีรษะ",
+        "ปวดหัว",
+        "มีไข้",
+        "ตัวร้อน",
+        "ปวดฟัน",
+        "ปวดกล้ามเนื้อ",
+        "ปวดเมื่อย"
+      ]
     },
     {
       "id": "ibuprofen",
@@ -176,7 +185,17 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดประจำเดือน",
+        "ปวดข้อ",
+        "ปวดฟัน",
+        "ปวดไมเกรน",
+        "ปวดอักเสบ",
+        "ไข้สูง",
+        "มีไข้",
+        "ปวดศีรษะ"
+      ]
     },
     {
       "id": "mefenamic-acid",
@@ -219,7 +238,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดประจำเดือน",
+        "ปวดฟัน",
+        "ปวดแผลผ่าตัด"
+      ]
     },
     {
       "id": "naproxen",
@@ -262,7 +286,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ข้ออักเสบ",
+        "ปวดข้อ",
+        "เกาต์เฉียบพลัน",
+        "ปวดไมเกรน",
+        "ปวดอักเสบ"
+      ]
     },
     {
       "id": "diclofenac",
@@ -305,7 +336,15 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดข้อ",
+        "ปวดกระดูก",
+        "ปวดกล้ามเนื้อ",
+        "ปวดเมื่อย",
+        "ข้ออักเสบ",
+        "รูมาตอยด์"
+      ]
     },
     {
       "id": "celecoxib",
@@ -348,7 +387,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ข้อเข่าเสื่อม",
+        "ข้ออักเสบ",
+        "รูมาตอยด์",
+        "ปวดข้อ"
+      ]
     },
     {
       "id": "arcoxia-etoricoxib",
@@ -389,7 +434,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดข้อ",
+        "เกาต์เฉียบพลัน",
+        "ปวดฟัน",
+        "ปวดแผลผ่าตัด"
+      ]
     },
     {
       "id": "tramadol",
@@ -472,7 +523,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดศีรษะ",
+        "มีไข้",
+        "ปวดอักเสบ",
+        "ปวดข้อ"
+      ]
     },
     {
       "id": "aspirin-81-mg",
@@ -517,7 +574,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ป้องกันลิ่มเลือดอุดตัน",
+        "ป้องกันโรคหัวใจ"
+      ]
     },
     {
       "id": "colchicine",
@@ -558,7 +619,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เกาต์เฉียบพลัน",
+        "ข้ออักเสบจากเกาต์",
+        "ปวดเกาต์"
+      ]
     },
     {
       "id": "allopurinol",
@@ -599,7 +665,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดยูริกสูง",
+        "เกาต์เรื้อรัง",
+        "ป้องกันเกาต์"
+      ]
     },
     {
       "id": "febuxostat",
@@ -642,7 +713,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดยูริกสูง",
+        "เกาต์เรื้อรัง",
+        "ป้องกันเกาต์"
+      ]
     },
     {
       "id": "meloxicam",
@@ -685,7 +761,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ข้อเข่าเสื่อม",
+        "ข้ออักเสบ",
+        "รูมาตอยด์",
+        "ปวดข้อ"
+      ]
     },
     {
       "id": "piroxicam",
@@ -726,7 +808,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ข้ออักเสบเรื้อรัง",
+        "ปวดข้อ",
+        "ปวดกระดูก"
+      ]
     },
     {
       "id": "chlorpheniramine-cpm",
@@ -769,7 +856,16 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แพ้อากาศ",
+        "ภูมิแพ้",
+        "ลมพิษ",
+        "น้ำมูกไหล",
+        "จาม",
+        "ผื่นคัน",
+        "คันผิวหนัง"
+      ]
     },
     {
       "id": "loratadine",
@@ -812,7 +908,16 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ภูมิแพ้",
+        "แพ้อากาศ",
+        "น้ำมูกไหล",
+        "คันตา",
+        "จาม",
+        "ลมพิษ",
+        "ผื่นคัน"
+      ]
     },
     {
       "id": "cetirizine",
@@ -855,7 +960,15 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แพ้อากาศ",
+        "ภูมิแพ้",
+        "ลมพิษ",
+        "ผื่นคัน",
+        "น้ำมูกไหล",
+        "จาม"
+      ]
     },
     {
       "id": "fexofenadine",
@@ -896,7 +1009,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แพ้อากาศ",
+        "ภูมิแพ้",
+        "ลมพิษ",
+        "น้ำมูกไหล",
+        "จาม"
+      ]
     },
     {
       "id": "dextromethorphan",
@@ -938,7 +1058,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไอแห้ง",
+        "ไอกลางคืน",
+        "ไอ"
+      ]
     },
     {
       "id": "acetylcysteine-nac",
@@ -984,7 +1109,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไอมีเสมหะ",
+        "เสมหะข้นเหนียว",
+        "ละลายเสมหะ",
+        "เสมหะ",
+        "ไอ"
+      ]
     },
     {
       "id": "bromhexine",
@@ -1025,7 +1157,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไอมีเสมหะ",
+        "ขับเสมหะ",
+        "เสมหะ",
+        "ไอ"
+      ]
     },
     {
       "id": "ambroxol",
@@ -1067,7 +1205,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไอมีเสมหะ",
+        "ขับเสมหะ",
+        "ละลายเสมหะ",
+        "เสมหะ",
+        "ไอ"
+      ]
     },
     {
       "id": "salbutamol-albuterol",
@@ -1110,7 +1255,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หอบเหนื่อย",
+        "หอบหืด",
+        "หายใจลำบาก",
+        "หลอดลมตีบ"
+      ]
     },
     {
       "id": "budesonide-inhaler",
@@ -1152,7 +1303,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "คุมอาการหอบหืด",
+        "หอบหืดเรื้อรัง"
+      ]
     },
     {
       "id": "fluticasone-nasal-spray",
@@ -1195,7 +1350,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ภูมิแพ้อากาศ",
+        "แพ้อากาศ",
+        "คัดจมูก",
+        "น้ำมูกไหล",
+        "จมูกอักเสบ"
+      ]
     },
     {
       "id": "pseudoephedrine",
@@ -1280,7 +1442,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "คัดจมูก",
+        "แน่นจมูก",
+        "จมูกตัน"
+      ]
     },
     {
       "id": "montelukast",
@@ -1323,7 +1490,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หอบหืดเรื้อรัง",
+        "ภูมิแพ้ทางเดินหายใจ"
+      ]
     },
     {
       "id": "theophylline",
@@ -1366,7 +1537,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หอบหืดเรื้อรัง",
+        "ถุงลมโป่งพอง"
+      ]
     },
     {
       "id": "omeprazole",
@@ -1409,7 +1584,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดไหลย้อน",
+        "แสบร้อนกลางอก",
+        "แผลในกระเพาะอาหาร",
+        "ปวดท้องโรคกระเพาะ",
+        "กรดเกิน"
+      ]
     },
     {
       "id": "esomeprazole",
@@ -1450,7 +1632,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดไหลย้อน",
+        "แสบร้อนกลางอก",
+        "แผลในกระเพาะอาหาร",
+        "กรดเกิน"
+      ]
     },
     {
       "id": "lansoprazole",
@@ -1491,7 +1679,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แผลในกระเพาะอาหาร",
+        "แสบร้อนกลางอก",
+        "กรดไหลย้อน",
+        "ปวดท้องโรคกระเพาะ"
+      ]
     },
     {
       "id": "pantoprazole",
@@ -1532,7 +1726,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดไหลย้อน",
+        "หลอดอาหารอักเสบ",
+        "แผลในกระเพาะอาหาร",
+        "แสบร้อนกลางอก"
+      ]
     },
     {
       "id": "famotidine",
@@ -1573,7 +1773,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดเกิน",
+        "แสบร้อนกลางอก",
+        "แสบร้อนยอดอก",
+        "กรดไหลย้อน",
+        "ปวดท้องโรคกระเพาะ"
+      ]
     },
     {
       "id": "antacid-gel-tablets",
@@ -1619,7 +1826,15 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดไหลย้อน",
+        "กรดเกิน",
+        "จุกเสียดแน่นท้อง",
+        "แสบร้อนกลางอก",
+        "ปวดท้องโรคกระเพาะ",
+        "แสบท้อง"
+      ]
     },
     {
       "id": "simethicone",
@@ -1663,7 +1878,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องอืด",
+        "ท้องเฟ้อ",
+        "แน่นท้อง",
+        "มีลมในท้อง",
+        "จุกเสียด"
+      ]
     },
     {
       "id": "domperidone",
@@ -1706,7 +1928,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "คลื่นไส้",
+        "อาเจียน",
+        "แน่นท้อง",
+        "อาหารไม่ย่อย"
+      ]
     },
     {
       "id": "metoclopramide",
@@ -1747,7 +1975,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "คลื่นไส้",
+        "อาเจียน",
+        "สะอึก",
+        "กรดไหลย้อน"
+      ]
     },
     {
       "id": "hyoscine-butylbromide",
@@ -1788,7 +2022,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดบิดท้อง",
+        "ปวดเกร็งท้อง",
+        "ปวดท้องเกร็ง",
+        "ปวดบิดประจำเดือน"
+      ]
     },
     {
       "id": "ors",
@@ -1830,7 +2070,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องเสีย",
+        "ถ่ายเหลว",
+        "ขาดน้ำ",
+        "ขาดน้ำจากอาเจียน",
+        "อ่อนเพลียจากท้องเสีย"
+      ]
     },
     {
       "id": "loperamide",
@@ -1871,7 +2118,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องเสีย",
+        "ถ่ายเหลว",
+        "ท้องเสียเฉียบพลัน"
+      ]
     },
     {
       "id": "senna",
@@ -1915,7 +2167,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องผูก",
+        "ถ่ายยาก",
+        "ไม่ถ่าย"
+      ]
     },
     {
       "id": "bisacodyl",
@@ -1956,7 +2213,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องผูก",
+        "ถ่ายยาก",
+        "ไม่ถ่าย"
+      ]
     },
     {
       "id": "lactulose",
@@ -1997,7 +2259,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องผูก",
+        "อุจจาระแข็ง",
+        "ถ่ายยาก",
+        "ริดสีดวงทวาร"
+      ]
     },
     {
       "id": "amlodipine",
@@ -2040,7 +2308,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ความดันโลหิตสูง",
+        "ความดันสูง",
+        "เจ็บหน้าอก"
+      ]
     },
     {
       "id": "enalapril",
@@ -2081,7 +2354,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ความดันโลหิตสูง",
+        "ความดันสูง",
+        "หัวใจล้มเหลว"
+      ]
     },
     {
       "id": "losartan",
@@ -2124,7 +2402,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ความดันโลหิตสูง",
+        "ความดันสูง"
+      ]
     },
     {
       "id": "atenolol",
@@ -2165,7 +2447,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ความดันโลหิตสูง",
+        "ความดันสูง",
+        "ใจสั่น",
+        "หัวใจเต้นเร็ว"
+      ]
     },
     {
       "id": "propranolol",
@@ -2206,7 +2494,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ใจสั่น",
+        "มือสั่น",
+        "ไทรอยด์เป็นพิษ",
+        "ป้องกันไมเกรน",
+        "ความดันโลหิตสูง"
+      ]
     },
     {
       "id": "carvedilol",
@@ -2247,7 +2542,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หัวใจล้มเหลว",
+        "ความดันโลหิตสูง"
+      ]
     },
     {
       "id": "hydrochlorothiazide-hctz",
@@ -2289,7 +2588,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ความดันโลหิตสูง",
+        "ความดันสูง",
+        "บวมน้ำ"
+      ]
     },
     {
       "id": "furosemide",
@@ -2330,7 +2634,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "บวมน้ำ",
+        "ขาบวม",
+        "น้ำท่วมปอด",
+        "หัวใจล้มเหลว"
+      ]
     },
     {
       "id": "spironolactone",
@@ -2371,7 +2681,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หัวใจล้มเหลว",
+        "ท้องมาน",
+        "บวมน้ำ"
+      ]
     },
     {
       "id": "isosorbide-dinitrate-isdn",
@@ -2414,7 +2729,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เจ็บแน่นหน้าอก",
+        "เจ็บหน้าอก",
+        "กล้ามเนื้อหัวใจขาดเลือด"
+      ]
     },
     {
       "id": "nitroglycerin-sublingual",
@@ -2456,7 +2776,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เจ็บแน่นหน้าอกเฉียบพลัน",
+        "เจ็บหน้าอก",
+        "กล้ามเนื้อหัวใจขาดเลือด"
+      ]
     },
     {
       "id": "simvastatin",
@@ -2499,7 +2824,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไขมันในเลือดสูง",
+        "คอเลสเตอรอลสูง"
+      ]
     },
     {
       "id": "atorvastatin",
@@ -2540,7 +2869,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไขมันในเลือดสูง",
+        "คอเลสเตอรอลสูง"
+      ]
     },
     {
       "id": "rosuvastatin",
@@ -2581,7 +2914,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไขมันในเลือดสูง",
+        "คอเลสเตอรอลสูง"
+      ]
     },
     {
       "id": "fenofibrate",
@@ -2622,7 +2959,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไตรกลีเซอไรด์สูง",
+        "ไขมันในเลือดสูง"
+      ]
     },
     {
       "id": "clopidogrel",
@@ -2663,7 +3004,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ป้องกันลิ่มเลือดอุดตัน",
+        "หลอดเลือดสมองตีบ"
+      ]
     },
     {
       "id": "warfarin",
@@ -2706,7 +3051,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ป้องกันลิ่มเลือดอุดตัน",
+        "หัวใจเต้นผิดจังหวะ"
+      ]
     },
     {
       "id": "digoxin",
@@ -2747,7 +3096,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หัวใจล้มเหลว",
+        "หัวใจเต้นผิดจังหวะ"
+      ]
     },
     {
       "id": "diltiazem",
@@ -2788,7 +3141,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ความดันโลหิตสูง",
+        "เจ็บหน้าอก",
+        "หัวใจเต้นผิดจังหวะ"
+      ]
     },
     {
       "id": "verapamil",
@@ -2829,7 +3187,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หัวใจเต้นผิดจังหวะ",
+        "ความดันโลหิตสูง",
+        "เจ็บหน้าอก"
+      ]
     },
     {
       "id": "metformin",
@@ -2870,7 +3233,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เบาหวาน",
+        "น้ำตาลในเลือดสูง"
+      ]
     },
     {
       "id": "glipizide",
@@ -2911,7 +3278,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เบาหวาน",
+        "น้ำตาลในเลือดสูง"
+      ]
     },
     {
       "id": "glibenclamide",
@@ -2952,7 +3323,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เบาหวาน",
+        "น้ำตาลในเลือดสูง"
+      ]
     },
     {
       "id": "pioglitazone",
@@ -2993,7 +3368,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เบาหวาน",
+        "น้ำตาลในเลือดสูง"
+      ]
     },
     {
       "id": "sitagliptin",
@@ -3034,7 +3413,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เบาหวาน",
+        "น้ำตาลในเลือดสูง"
+      ]
     },
     {
       "id": "dapagliflozin",
@@ -3075,7 +3458,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เบาหวาน",
+        "น้ำตาลในเลือดสูง",
+        "หัวใจล้มเหลว"
+      ]
     },
     {
       "id": "empagliflozin",
@@ -3116,7 +3504,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เบาหวาน",
+        "น้ำตาลในเลือดสูง"
+      ]
     },
     {
       "id": "levothyroxine",
@@ -3158,7 +3550,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไทรอยด์ต่ำ",
+        "ไฮโปไทรอยด์"
+      ]
     },
     {
       "id": "methimazole-mmi",
@@ -3201,7 +3597,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไทรอยด์เป็นพิษ",
+        "ไฮเปอร์ไทรอยด์"
+      ]
     },
     {
       "id": "propylthiouracil-ptu",
@@ -3244,7 +3644,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไทรอยด์เป็นพิษ",
+        "ไฮเปอร์ไทรอยด์"
+      ]
     },
     {
       "id": "amoxicillin",
@@ -3288,7 +3692,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ติดเชื้อแบคทีเรีย",
+        "ไซนัสอักเสบ",
+        "หูชั้นกลางอักเสบ"
+      ]
     },
     {
       "id": "amoxicillin-clavulanic-acid",
@@ -3331,7 +3740,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไซนัสอักเสบรุนแรง",
+        "แผลติดเชื้อแบคทีเรีย",
+        "ติดเชื้อแบคทีเรีย"
+      ]
     },
     {
       "id": "cephalexin",
@@ -3374,7 +3788,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แผลติดเชื้อแบคทีเรีย",
+        "ฝีหนอง",
+        "ติดเชื้อทางเดินปัสสาวะ"
+      ]
     },
     {
       "id": "ciprofloxacin",
@@ -3417,7 +3836,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ติดเชื้อทางเดินปัสสาวะ",
+        "ท้องเสียติดเชื้อแบคทีเรีย"
+      ]
     },
     {
       "id": "norfloxacin",
@@ -3460,7 +3883,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กระเพาะปัสสาวะอักเสบ",
+        "ปัสสาวะแสบขัด",
+        "ติดเชื้อทางเดินปัสสาวะ",
+        "ท้องเสียติดเชื้อแบคทีเรีย"
+      ]
     },
     {
       "id": "azithromycin",
@@ -3501,7 +3930,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หลอดลมอักเสบติดเชื้อ",
+        "ปอดบวม",
+        "ติดเชื้อแบคทีเรีย"
+      ]
     },
     {
       "id": "clarithromycin",
@@ -3542,7 +3976,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ติดเชื้อทางเดินหายใจจากแบคทีเรีย",
+        "ติดเชื้อเอชไพโลไร"
+      ]
     },
     {
       "id": "doxycycline",
@@ -3583,7 +4021,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "สิวอักเสบรุนแรง",
+        "ไข้ฉี่หนู"
+      ]
     },
     {
       "id": "co-trimoxazole",
@@ -3625,7 +4067,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ติดเชื้อทางเดินปัสสาวะ",
+        "ติดเชื้อแบคทีเรีย"
+      ]
     },
     {
       "id": "metronidazole",
@@ -3666,7 +4112,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ติดเชื้อโปรโตซัว",
+        "พยาธิช่องคลอด",
+        "บิดมีตัว"
+      ]
     },
     {
       "id": "acyclovir",
@@ -3708,7 +4159,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เริม",
+        "งูสวัด",
+        "อีสุกอีใส"
+      ]
     },
     {
       "id": "fluconazole",
@@ -3749,7 +4205,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เชื้อราในช่องคลอด",
+        "ตกขาวจากเชื้อรา",
+        "เชื้อราในช่องปาก"
+      ]
     },
     {
       "id": "clotrimazole-troche-cream",
@@ -3792,7 +4253,15 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กลาก",
+        "เกลื้อน",
+        "เชื้อราผิวหนัง",
+        "เชื้อราในช่องปาก",
+        "เชื้อราในช่องคลอด",
+        "น้ำกัดเท้า"
+      ]
     },
     {
       "id": "oseltamivir",
@@ -3835,7 +4304,10 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไข้หวัดใหญ่"
+      ]
     },
     {
       "id": "albendazole",
@@ -3877,7 +4349,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "พยาธิในลำไส้",
+        "ถ่ายพยาธิ"
+      ]
     },
     {
       "id": "diazepam",
@@ -4082,7 +4558,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "โรคซึมเศร้า",
+        "วิตกกังวล",
+        "แพนิก",
+        "ย้ำคิดย้ำทำ"
+      ]
     },
     {
       "id": "fluoxetine",
@@ -4123,7 +4605,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "โรคซึมเศร้า",
+        "แพนิก"
+      ]
     },
     {
       "id": "amitriptyline",
@@ -4164,7 +4650,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดปลายประสาท",
+        "ป้องกันไมเกรน"
+      ]
     },
     {
       "id": "gabapentin",
@@ -4205,7 +4695,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดปลายประสาท",
+        "ปวดประสาทจากงูสวัด",
+        "ปวดประสาทเบาหวาน"
+      ]
     },
     {
       "id": "tolperisone",
@@ -4246,7 +4741,15 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดกล้ามเนื้อ",
+        "กล้ามเนื้อตึงเกร็ง",
+        "ออฟฟิศซินโดรม",
+        "ปวดคอ",
+        "ปวดหลัง",
+        "ปวดเมื่อย"
+      ]
     },
     {
       "id": "orphenadrine-paracetamol",
@@ -4288,7 +4791,15 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดเมื่อยกล้ามเนื้อ",
+        "ปวดกล้ามเนื้อ",
+        "ปวดเมื่อย",
+        "ปวดคอ",
+        "ปวดหลัง",
+        "เคล็ดขัดยอก"
+      ]
     },
     {
       "id": "levonorgestrel-emergency-contraceptive",
@@ -4332,7 +4843,10 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "คุมกำเนิดฉุกเฉิน"
+      ]
     },
     {
       "id": "ethinylestradiol-drospirenone",
@@ -4378,7 +4892,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "คุมกำเนิดรายเดือน",
+        "สิวฮอร์โมน",
+        "บวมน้ำก่อนมีประจำเดือน"
+      ]
     },
     {
       "id": "cyproterone-acetate-ethinylestradiol",
@@ -4423,7 +4942,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "สิวฮอร์โมนรุนแรง",
+        "หน้ามันมาก",
+        "คุมกำเนิดรายเดือน"
+      ]
     },
     {
       "id": "norethisterone",
@@ -4467,7 +4991,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เลื่อนประจำเดือน",
+        "เลือดออกผิดปกติจากโพรงมดลูก"
+      ]
     },
     {
       "id": "medroxyprogesterone-acetate",
@@ -4511,7 +5039,10 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ยาฉีดคุมกำเนิด"
+      ]
     },
     {
       "id": "tranexamic-acid",
@@ -4552,7 +5083,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ประจำเดือนมามากผิดปกติ",
+        "ห้ามเลือด"
+      ]
     },
     {
       "id": "benzoyl-peroxide",
@@ -4594,7 +5129,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "สิวอุดตัน",
+        "สิวอักเสบ",
+        "สิว"
+      ]
     },
     {
       "id": "clindamycin-topical",
@@ -4637,7 +5177,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "สิวอักเสบ",
+        "สิวมีหนอง",
+        "สิว"
+      ]
     },
     {
       "id": "tretinoin-retinoic-acid",
@@ -4682,7 +5227,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "สิวอุดตัน",
+        "สิวเสี้ยน",
+        "สิว"
+      ]
     },
     {
       "id": "hydrocortisone-1-cream",
@@ -4723,7 +5273,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ผื่นคัน",
+        "คันผิวหนัง",
+        "ผื่นแพ้สัมผัส",
+        "แมลงสัตว์กัดต่อย",
+        "ผิวหนังอักเสบ"
+      ]
     },
     {
       "id": "triamcinolone-acetonide-oral-paste",
@@ -4767,7 +5324,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ร้อนใน",
+        "แผลในปาก",
+        "แผลร้อนใน"
+      ]
     },
     {
       "id": "betamethasone-valerate",
@@ -4808,7 +5370,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "สะเก็ดเงิน",
+        "ผื่นผิวหนังอักเสบเรื้อรัง",
+        "ผื่นคัน"
+      ]
     },
     {
       "id": "silver-sulfadiazine",
@@ -4850,7 +5417,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แผลไฟไหม้",
+        "น้ำร้อนลวก",
+        "แผลกดทับ"
+      ]
     },
     {
       "id": "fusidic-acid",
@@ -4891,7 +5463,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แผลพุพอง",
+        "ฝี",
+        "ตุ่มหนอง",
+        "รูขุมขนอักเสบ",
+        "แผลติดเชื้อที่ผิวหนัง"
+      ]
     },
     {
       "id": "artificial-tears-cmc",
@@ -4938,7 +5517,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ตาแห้ง",
+        "แสบตา",
+        "เคืองตา",
+        "ระคายเคืองตา"
+      ]
     },
     {
       "id": "sodium-hyaluronate-eye-drops",
@@ -4981,7 +5566,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ตาแห้ง",
+        "ตาแห้งรุนแรง",
+        "แสบตา",
+        "เคืองตา"
+      ]
     },
     {
       "id": "tobramycin-eye-drops",
@@ -5022,7 +5613,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ตาแดง",
+        "ตาอักเสบติดเชื้อ",
+        "ขี้ตาเยอะ",
+        "เปลือกตาอักเสบ"
+      ]
     },
     {
       "id": "ofloxacin-otic-solution",
@@ -5063,7 +5660,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "หูอักเสบ",
+        "หูน้ำหนวก",
+        "ปวดหูติดเชื้อ"
+      ]
     },
     {
       "id": "tamsulosin",
@@ -5104,7 +5706,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ต่อมลูกหมากโต",
+        "ปัสสาวะติดขัด"
+      ]
     },
     {
       "id": "finasteride",
@@ -5148,7 +5754,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ต่อมลูกหมากโต",
+        "ผมร่วงพันธุกรรม",
+        "ผมบาง"
+      ]
     },
     {
       "id": "tolterodine",
@@ -5189,7 +5800,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กลั้นปัสสาวะไม่อยู่",
+        "ปัสสาวะบ่อย",
+        "ปวดปัสสาวะกะทันหัน"
+      ]
     },
     {
       "id": "folic-acid",
@@ -5232,7 +5848,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เตรียมตั้งครรภ์",
+        "โลหิตจาง",
+        "ขาดโฟลิก"
+      ]
     },
     {
       "id": "ferrous-fumarate",
@@ -5275,7 +5896,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "โลหิตจาง",
+        "ขาดธาตุเหล็ก",
+        "ซีด"
+      ]
     },
     {
       "id": "vitamin-b-complex",
@@ -5319,7 +5945,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เหน็บชา",
+        "มือเท้าชา",
+        "ปลายประสาทอักเสบ",
+        "ชาปลายมือปลายเท้า"
+      ]
     },
     {
       "id": "calcium-carbonate-vitamin-d",
@@ -5364,7 +5996,12 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กระดูกพรุน",
+        "เสริมแคลเซียม",
+        "บำรุงกระดูก"
+      ]
     },
     {
       "id": "prednisolone",

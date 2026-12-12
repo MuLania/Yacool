@@ -87,15 +87,17 @@ function toCardResult({ entry, matchType }, getMessage) {
  * @param {(key: string) => string} args.getMessage  i18n lookup
  */
 export function buildPayload({ selectionText, index, meta, cssText, getMessage }) {
-  const { results } = search(selectionText, index, {
+  const { results, matchMode } = search(selectionText, index, {
     maxQueryLength: CONFIG.SEARCH.MAX_QUERY_LENGTH,
     minContainLength: CONFIG.SEARCH.MIN_CONTAIN_LENGTH,
     minPartialLength: CONFIG.SEARCH.MIN_PARTIAL_LENGTH,
+    minSymptomContainLength: CONFIG.SEARCH.MIN_SYMPTOM_CONTAIN_LENGTH,
     maxResults: CONFIG.SEARCH.MAX_RESULTS,
   });
   return {
     payloadVersion: PAYLOAD_VERSION,
     query: String(selectionText ?? '').trim().slice(0, CONFIG.SEARCH.MAX_QUERY_LENGTH),
+    matchMode,
     results: results.map((r) => toCardResult(r, getMessage)),
     meta,
     strings: collectStrings(getMessage),

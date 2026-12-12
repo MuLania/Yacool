@@ -18,6 +18,8 @@ function event() {
 const calls = [];
 let failInjection = false;
 let pageSelection = '';
+const localStorageMap = new Map();
+const syncStorageMap = new Map();
 
 const chrome = {
   runtime: {
@@ -25,6 +27,7 @@ const chrome = {
     getURL: (p) => new URL(p, EXT).href,
     onInstalled: event(),
     onStartup: event(),
+    onMessage: event(),
   },
   i18n: { getMessage: (key) => messages[key]?.message ?? '' },
   contextMenus: {
@@ -45,7 +48,17 @@ const chrome = {
     TAB_ID_NONE: -1,
     sendMessage: async (tabId, message, options) => { calls.push(['tabs.sendMessage', tabId, message, options]); },
   },
-  storage: { session: { set: async (data) => calls.push(['storage.session.set', data]) } },
+  storage: {
+    session: { set: async (data) => calls.push(['storage.session.set', data]) },
+    local: {
+      get: async (k) => ({ [k]: localStorageMap.get(k) }),
+      set: async (obj) => { for (const [k, v] of Object.entries(obj)) localStorageMap.set(k, structuredClone(v)); },
+    },
+    sync: {
+      get: async (k) => ({ [k]: syncStorageMap.get(k) }),
+      set: async (obj) => { for (const [k, v] of Object.entries(obj)) syncStorageMap.set(k, structuredClone(v)); },
+    },
+  },
   windows: { create: async (opts) => calls.push(['windows.create', opts]) },
 };
 
@@ -59,7 +72,17 @@ before(async () => {
   await import(pathToFileURL(fileURLToPath(new URL('background.js', EXT))).href);
 });
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 150));
+const settle = async (predicate) => {
+  const deadline = Date.now() + 1500;
+  if (predicate) {
+    while (!predicate() && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    return;
+  }
+  await new Promise((resolve) => setTimeout(resolve, 120));
+};
 const find = (name) => calls.filter((c) => c[0] === name);
 
 test('creates the right-click menu on install', () => {
@@ -72,7 +95,7 @@ test('creates the right-click menu on install', () => {
 test('right-click lookup injects content.js and sends the result to the top frame', async () => {
   calls.length = 0;
   chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: ' มะขามแขก ', frameId: 3 }, { id: 7 });
-  await settle();
+  await settle(() => find('tabs.sendMessage').length > 0);
   const [[, inject]] = find('scripting.executeScript');
   assert.deepEqual(inject, { target: { tabId: 7, frameIds: [0] }, files: ['content.js'] });
   const [[, tabId, message, options]] = find('tabs.sendMessage');
@@ -91,7 +114,7 @@ test('right-click lookup injects content.js and sends the result to the top fram
 test('non-oral drugs use the "วิธีใช้" heading', async () => {
   calls.length = 0;
   chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'เบนแซค' }, { id: 7 });
-  await settle();
+  await settle(() => find('tabs.sendMessage').length > 0);
   const [[, , { payload }]] = find('tabs.sendMessage');
   assert.equal(payload.results[0].id, 'benzoyl-peroxide');
   assert.equal(payload.results[0].sections[1].label, 'วิธีใช้');
@@ -108,7 +131,7 @@ test('restricted pages fall back to the Yacool window', async () => {
   calls.length = 0;
   failInjection = true;
   chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'ยาสมมติไม่มีในระบบ' }, { id: 9 });
-  await settle();
+  await settle(() => find('windows.create').length > 0);
   failInjection = false;
   const [[, saved]] = find('storage.session.set');
   assert.deepEqual(saved.yacoolLastPayload.results, []);
@@ -121,7 +144,7 @@ test('keyboard shortcut reads the selection and shows the card', async () => {
   calls.length = 0;
   pageSelection = 'แอสไพริน';
   chrome.commands.onCommand.fire('lookup-selection', { id: 11 });
-  await settle();
+  await settle(() => find('tabs.sendMessage').length > 0);
   const [[, , { payload }]] = find('tabs.sendMessage');
   assert.equal(payload.results.length, 2);
 });
@@ -130,7 +153,42 @@ test('keyboard shortcut with nothing selected does nothing', async () => {
   calls.length = 0;
   pageSelection = '   ';
   chrome.commands.onCommand.fire('lookup-selection', { id: 11 });
-  await settle();
+  await settle(() => find('tabs.sendMessage').length > 0);
   assert.equal(find('tabs.sendMessage').length, 0);
   assert.equal(find('windows.create').length, 0);
+});
+
+test('symptom lookup sends matchMode=symptom with household drug first and does not pollute history', async () => {
+  calls.length = 0;
+  syncStorageMap.delete('yacoolHistory');
+  chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'ปวดหัว' }, { id: 12 });
+  await settle(() => find('tabs.sendMessage').length > 0);
+  const [[, , { payload }]] = find('tabs.sendMessage');
+  assert.equal(payload.matchMode, 'symptom');
+  assert.equal(payload.results[0].id, 'paracetamol');
+  assert.equal(syncStorageMap.get('yacoolHistory'), undefined);
+});
+
+test('manual drug suggestion message saves suggestion even when opted out', async () => {
+  localStorageMap.clear();
+  syncStorageMap.clear();
+  const reply = await new Promise((resolve) => {
+    chrome.runtime.onMessage.fire({ type: 'YACOOL_SUGGEST_DRUG', query: 'วิตามินซี 500 มก.', source: 'card' }, {}, resolve);
+  });
+  assert.equal(reply.ok, true);
+  assert.equal(reply.term, 'วิตามินซี 500 มก.');
+  const saved = localStorageMap.get('yacoolTelemetry');
+  assert.equal(saved.suggestions[0].query, 'วิตามินซี 500 มก.');
+});
+
+test('opt-in telemetry records missed and found lookups only when enabled', async () => {
+  localStorageMap.clear();
+  syncStorageMap.set('yacoolTelemetryConsent', { enabled: true, prompted: true });
+  chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'ยาสมมติไม่มีในระบบ' }, { id: 13 });
+  await settle(() => Boolean(localStorageMap.get('yacoolTelemetry')?.missedQueries?.['ยาสมมติไม่มีในระบบ']));
+  chrome.contextMenus.onClicked.fire({ menuItemId: 'yacool-lookup', selectionText: 'มะขามแขก' }, { id: 13 });
+  await settle(() => Boolean(localStorageMap.get('yacoolTelemetry')?.foundCounts?.senna));
+  const saved = localStorageMap.get('yacoolTelemetry');
+  assert.equal(saved.missedQueries['ยาสมมติไม่มีในระบบ'], 1);
+  assert.equal(saved.foundCounts.senna, 1);
 });
