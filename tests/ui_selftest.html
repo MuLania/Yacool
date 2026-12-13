@@ -130,10 +130,16 @@
           card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
           check('Escape closes popover first without closing card', $('.yc-popover').hidden === true && !!document.getElementById('yacool-card-host'));
 
-          // Copy button copies formatted drug info & shows toast
-          $('[data-action="copy"]').click();
-          await new Promise((r) => setTimeout(r, 220));
-          check('copy button shows confirmation toast', !$('.yc-toast').hidden && $('.yc-toast').textContent.includes('คัดลอก'));
+          // Copy button copies formatted drug info & shows toast (stub execCommand since headless file:// lacks user activation)
+          const origExecCommand = document.execCommand;
+          document.execCommand = (cmd) => cmd === 'copy';
+          try {
+            $('[data-action="copy"]').click();
+            await new Promise((r) => setTimeout(r, 220));
+            check('copy button shows confirmation toast', !$('.yc-toast').hidden && $('.yc-toast').textContent.includes('คัดลอก'));
+          } finally {
+            document.execCommand = origExecCommand;
+          }
 
           $$('.yc-tab')[1].click();
           check('tab click switches result', $('#yc-title').textContent.includes('ขนาดต่ำ'), $('#yc-title').textContent);

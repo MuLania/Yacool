@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../extension/src/config.js';
-import { normalizeDatabase } from '../extension/src/db.js';
+import { normalizeDatabase } from '../extension/src/catalog.js';
 import { buildIndex, search, compact } from '../extension/src/search.js';
 
 const dbPath = fileURLToPath(new URL('../extension/data/drugs_database.json', import.meta.url));
@@ -42,11 +42,14 @@ for (const [i, entry] of (raw.entries ?? []).entries()) {
   if (entry.id && !/^[a-z0-9][a-z0-9-]*$/.test(entry.id)) errors.push(`${where}: id must be lowercase a-z, 0-9, "-"`);
   if (ids.has(entry.id)) errors.push(`${where}: duplicate id`);
   ids.add(entry.id);
-  if (!['drug', 'term'].includes(type)) errors.push(`${where}: type must be "drug" or "term"`);
+  if (!CONFIG.DATABASE.ENTRY_TYPES.includes(type)) errors.push(`${where}: type must be one of ${CONFIG.DATABASE.ENTRY_TYPES.join(', ')}`);
   if (entry.category_id && !categoryIds.has(entry.category_id)) errors.push(`${where}: unknown category_id "${entry.category_id}"`);
   for (const ref of entry.references ?? []) if (!sourceIds.has(ref)) errors.push(`${where}: unknown reference "${ref}"`);
-  if (entry.route && !['oral', 'topical', 'rectal', 'inhaled', 'ophthalmic', 'otic', 'injection', 'other'].includes(entry.route)) {
+  if (entry.route && !CONFIG.DATABASE.ROUTES.includes(entry.route)) {
     errors.push(`${where}: unknown route "${entry.route}"`);
+  }
+  if (entry.safety_tag != null && !CONFIG.DATABASE.SAFETY_TAGS.includes(entry.safety_tag)) {
+    errors.push(`${where}: unknown safety_tag "${entry.safety_tag}"`);
   }
 
   const required = type === 'term' ? ['definition'] : ['indications', 'dosage', 'precautions'];

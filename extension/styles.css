@@ -1420,7 +1420,7 @@
   --lg-border-outer: rgba(6, 78, 59, 0.15);
   --lg-inner-bg: rgba(6, 78, 59, 0.06);
   --lg-inner-hover: rgba(6, 78, 59, 0.11);
-  --lg-accent-grad: linear-gradient(135deg, #065f46 0%, #0d9488 100%);
+  --lg-accent-grad: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
   --lg-accent-glow: rgba(13, 148, 136, 0.28);
   --lg-orb-1: rgba(52, 211, 153, 0.24);
   --lg-orb-2: rgba(45, 212, 191, 0.20);
@@ -1437,7 +1437,7 @@
   --lg-specular-glow: rgba(125, 211, 252, 0.18);
   --lg-inner-bg: rgba(148, 163, 184, 0.14);
   --lg-inner-hover: rgba(148, 163, 184, 0.22);
-  --lg-accent-grad: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  --lg-accent-grad: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
   --lg-accent-glow: rgba(56, 189, 248, 0.32);
   --lg-orb-1: rgba(56, 189, 248, 0.20);
   --lg-orb-2: rgba(99, 102, 241, 0.18);

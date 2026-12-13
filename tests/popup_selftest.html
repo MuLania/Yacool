@@ -28,13 +28,15 @@
           const $ = (s) => doc.querySelector(s);
           const $$ = (s) => [...doc.querySelectorAll(s)];
 
-          // Wait for async init() to load 125 drugs
+          // Wait for async init() to load drug database
           for (let i = 0; i < 40; i++) {
-            if ($('#pp-db-count')?.textContent.includes('125') && $$('.pp-sym-chip').length > 0) break;
+            const count = parseInt($('#pp-db-count')?.textContent || '0', 10);
+            if (count >= 100 && $$('.pp-sym-chip').length > 0) break;
             await wait(100);
           }
 
-          check('popup loads 125 entries', $('#pp-db-count')?.textContent === '125 รายการ', $('#pp-db-count')?.textContent);
+          const loadedCount = parseInt($('#pp-db-count')?.textContent || '0', 10);
+          check('popup loads drug database entries', loadedCount >= 500 && $('#pp-db-count')?.textContent.endsWith('รายการ'), $('#pp-db-count')?.textContent);
           check('consent banner visible on first open', $('#consent-banner') && !$('#consent-banner').hidden);
           const allowBg = frame.contentWindow.getComputedStyle($('#consent-allow')).backgroundImage;
           check('consent primary button has brand gradient', allowBg.includes('gradient'), allowBg);
@@ -43,7 +45,7 @@
           $('#consent-allow').click();
           await wait(100);
           check('consent banner hides after allowing', $('#consent-banner').hidden === true);
-          check('opt-in toggle in settings becomes ON', $('#set-telemetry-optin').getAttribute('aria-pressed') === 'true' && $('#set-telemetry-optin').textContent === 'ON');
+          check('opt-in toggle in settings becomes เปิด', $('#set-telemetry-optin').getAttribute('aria-pressed') === 'true' && $('#set-telemetry-optin').textContent === 'เปิด', $('#set-telemetry-optin').textContent);
 
           // Switch to Search tab & tap quick symptom chip "ปวดหัว"
           $('#tab-search').click();
@@ -65,15 +67,17 @@
           $('#detail-back').click();
           await wait(80);
 
-          // Select a non-"all" category pill AND search a missing drug ("วิตามินซี") -> suggestion box must still appear!
-          const catPills = $$('.pp-cat-pill');
-          catPills[catPills.length - 1].click(); // group-12 vitamins
+          // Select a non-"all" category AND search a missing drug -> suggestion box must still appear!
+          const catSelect = $('#cat-select');
+          const catOptions = [...catSelect.options];
+          catSelect.value = catOptions[catOptions.length - 1].value;
+          catSelect.dispatchEvent(new frame.contentWindow.Event('change', { bubbles: true }));
           await wait(60);
-          $('#search-input').value = 'วิตามินซี';
+          $('#search-input').value = 'ยาสมมติไม่มีในระบบ';
           $('#search-input').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
           await wait(120);
           check('missing drug shows suggestion box even when category filter active', !!$('#popup-suggest-input') && !!$('#popup-suggest-btn'));
-          check('Enter commits missed query to opt-in telemetry', JSON.parse(localStorage.getItem('yacoolTelemetry') || '{}').missedQueries?.['วิตามินซี'] === 1);
+          check('Enter commits missed query to opt-in telemetry', JSON.parse(localStorage.getItem('yacoolTelemetry') || '{}').missedQueries?.['ยาสมมติไม่มีในระบบ'] === 1);
 
           // Test PII rejection then valid manual suggestion in Popup
           $('#popup-suggest-input').value = 'โทร ๐๘๑-๒๓๔-๕๖๗๘';
@@ -99,6 +103,15 @@
           $('#btn-telemetry-clear').click();
           await wait(100);
           check('clear data resets telemetry counts to 0', $('#telemetry-summary').textContent.includes('ค้นไม่เจอ 0 คำ') && $('#telemetry-summary').textContent.includes('เสนอเพิ่มยา 0 รายการ'));
+
+          // Switch UI language to English and back to Thai (default)
+          check('popup defaults to Thai language', $('#tab-settings').textContent === 'ตั้งค่า' && $('#set-lang-th').getAttribute('aria-pressed') === 'true');
+          $('#set-lang-en').click();
+          await wait(150);
+          check('switching to English updates popup labels live', $('#tab-settings').textContent === 'Settings' && $('#set-lang-en').getAttribute('aria-pressed') === 'true', $('#tab-settings').textContent);
+          $('#set-lang-th').click();
+          await wait(150);
+          check('switching back to Thai restores Thai labels', $('#tab-settings').textContent === 'ตั้งค่า' && $('#set-lang-th').getAttribute('aria-pressed') === 'true', $('#tab-settings').textContent);
         } catch (err) {
           check('no runtime exceptions', false, String(err && err.stack || err));
         }

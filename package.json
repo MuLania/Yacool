@@ -1,6 +1,6 @@
 {
   "name": "yacool",
-  "version": "0.4.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Yacool — Chrome extension (Manifest V3) for looking up household drug information with accessibility features.",
   "type": "module",

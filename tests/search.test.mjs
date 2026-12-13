@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { normalizeDatabase } from '../extension/src/db.js';
+import { normalizeDatabase } from '../extension/src/catalog.js';
 import { buildIndex, search, normalize } from '../extension/src/search.js';
 
 const raw = JSON.parse(await readFile(new URL('../extension/data/drugs_database.json', import.meta.url), 'utf8'));

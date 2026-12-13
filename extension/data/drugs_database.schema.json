@@ -59,11 +59,13 @@
       "required": ["id", "thai_name"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "code": { "type": "string", "description": "รหัสลำดับรายการ (ถ้ามี)" },
         "type": {
           "enum": ["drug", "term"],
           "description": "drug = ยา, term = คำศัพท์ทางการแพทย์ (รองรับไว้สำหรับอนาคต)"
         },
         "category_id": { "type": "string" },
+        "drug_class": { "type": "string", "description": "หมวด/กลุ่มเภสัชวิทยาของยา" },
         "thai_name": { "type": "string" },
         "generic_name": { "type": "string" },
         "active_ingredients": {
@@ -76,8 +78,12 @@
         },
         "dosage_form": { "type": "string" },
         "route": {
-          "enum": ["oral", "topical", "rectal", "other"],
+          "enum": ["oral", "topical", "rectal", "inhaled", "ophthalmic", "otic", "injection", "other"],
           "description": "ใช้เลือกหัวข้อ 'วิธีรับประทาน' (oral) หรือ 'วิธีใช้' (อื่น ๆ)"
+        },
+        "safety_tag": {
+          "enum": ["household", "dangerous", "controlled", "external", null],
+          "description": "ป้ายระดับความปลอดภัยตามกฎหมายยา (controlled ห้ามประกาศ symptoms)"
         },
         "household_remedy": { "type": "boolean" },
         "keywords": {
@@ -100,6 +106,7 @@
         "indications": { "$ref": "#/$defs/textList" },
         "dosage": { "$ref": "#/$defs/textList" },
         "precautions": { "$ref": "#/$defs/textList" },
+        "missed_dose": { "$ref": "#/$defs/textList", "description": "คำแนะนำเมื่อลืมรับประทานหรือลืมใช้ยา" },
         "references": { "type": "array", "items": { "type": "string" } },
         "review": {
           "type": "object",

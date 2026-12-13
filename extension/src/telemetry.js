@@ -26,6 +26,7 @@
  */
 import { CONFIG } from './config.js';
 import { normalize } from './search.js';
+import { createBrowserStorage } from './user_state.js';
 
 const EMAIL_RE = /\S+@\S+\.\S+/;
 const URL_RE = /(?:https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|co\.th|ac\.th|go\.th|io|app|dev|me)\b)/i;
@@ -127,41 +128,7 @@ export function sanitizeManualSuggestion(rawText) {
   return { ok: true, term: trimmed };
 }
 
-function defaultStore() {
-  const ext = typeof chrome !== 'undefined' && chrome.runtime?.id ? chrome : null;
-  const localArea = ext?.storage?.local;
-  const syncArea = ext?.storage?.sync;
-  return {
-    async getLocal(key) {
-      try {
-        if (localArea?.get) return (await localArea.get(key))?.[key] ?? null;
-        if (typeof localStorage !== 'undefined') return JSON.parse(localStorage.getItem(key) || 'null');
-      } catch { /* ignore */ }
-      return null;
-    },
-    async setLocal(key, value) {
-      try {
-        if (localArea?.set) { await localArea.set({ [key]: value }); return; }
-        if (typeof localStorage !== 'undefined') localStorage.setItem(key, JSON.stringify(value));
-      } catch { /* ignore */ }
-    },
-    async getConsent(key) {
-      try {
-        if (syncArea?.get) return (await syncArea.get(key))?.[key] ?? null;
-        if (localArea?.get) return (await localArea.get(key))?.[key] ?? null;
-        if (typeof localStorage !== 'undefined') return JSON.parse(localStorage.getItem(key) || 'null');
-      } catch { /* ignore */ }
-      return null;
-    },
-    async setConsent(key, value) {
-      try {
-        if (syncArea?.set) { await syncArea.set({ [key]: value }); return; }
-        if (localArea?.set) { await localArea.set({ [key]: value }); return; }
-        if (typeof localStorage !== 'undefined') localStorage.setItem(key, JSON.stringify(value));
-      } catch { /* ignore */ }
-    },
-  };
-}
+const defaultStore = () => createBrowserStorage();
 
 export async function getTelemetryConsent(store = defaultStore()) {
   const raw = await store.getConsent(CONFIG.TELEMETRY.CONSENT_KEY);
@@ -298,7 +265,7 @@ export async function submitDrugSuggestion(
  * Build a clean, deterministic JSON export payload for developers/pharmacists
  * showing cumulative local data stored on the device.
  */
-export function buildExportPayload(data, { extensionVersion = '0.2.1' } = {}) {
+export function buildExportPayload(data, { extensionVersion = CONFIG.VERSION } = {}) {
   const safe = normalizeTelemetryState(data);
   const sortCounts = (obj) =>
     Object.fromEntries(Object.entries(obj).sort(([, a], [, b]) => b - a));
@@ -314,6 +281,55 @@ export function buildExportPayload(data, { extensionVersion = '0.2.1' } = {}) {
       date,
       source,
     })),
+  };
+}
+
+/**
+ * Telemetry facade for extension pages that are NOT the service worker (popup).
+ *
+ * Reads stay local; writes go through the service worker so there is exactly
+ * one telemetry write chain for the extension (see createRemoteUserState).
+ * Without `sendMessage` (standalone pages, Node tests) every call runs directly
+ * against `store`.
+ */
+export function createTelemetryClient({ sendMessage, store } = {}) {
+  const s = () => store ?? defaultStore();
+  const direct = {
+    getTelemetryConsent: () => getTelemetryConsent(s()),
+    getTelemetryData: () => getTelemetryData(s()),
+    setTelemetryConsent: (consent) => setTelemetryConsent(consent, s()),
+    clearTelemetryData: () => clearTelemetryData(s()),
+    recordFoundDrug: (drugId) => recordFoundDrug(drugId, { store: s() }),
+    recordMissedQuery: (query) => recordMissedQuery(query, { store: s() }),
+    submitDrugSuggestion: (query, opts = {}) => submitDrugSuggestion(query, { ...opts, store: s() }),
+    buildExportPayload,
+  };
+  if (typeof sendMessage !== 'function') return direct;
+
+  const M = CONFIG.MESSAGES;
+  const send = async (message) => {
+    const res = await sendMessage(message);
+    if (!res || typeof res !== 'object') throw new Error(`[Yacool] ${message.type} failed`);
+    return res;
+  };
+
+  return {
+    ...direct,
+    async setTelemetryConsent(consent) {
+      return (await send({ type: M.TELEMETRY_CONSENT_SET, consent })).consent;
+    },
+    async clearTelemetryData() {
+      return normalizeTelemetryState((await send({ type: M.TELEMETRY_CLEAR })).data);
+    },
+    async recordFoundDrug(drugId) {
+      return Boolean((await send({ type: M.TELEMETRY_RECORD_FOUND, drugId })).recorded);
+    },
+    async recordMissedQuery(query) {
+      return (await send({ type: M.TELEMETRY_RECORD_MISSED, query })).result;
+    },
+    async submitDrugSuggestion(query, { source = 'popup' } = {}) {
+      return send({ type: M.SUGGEST_DRUG, query, source });
+    },
   };
 }
 

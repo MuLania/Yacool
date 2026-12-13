@@ -27,8 +27,9 @@ extension/                    ← โฟลเดอร์ที่โหลด�
   viewer.html / viewer.js     หน้าต่างสำรอง เมื่อหน้าเว็บนั้นห้ามแทรกสคริปต์ (เช่น chrome://)
   src/config.js               ค่าตั้งทั้งหมดที่น่าจะเปลี่ยนในอนาคต (หัวข้อการ์ด, เกณฑ์ค้นหา, ขนาดตัวอักษร)
   src/search.js               Search logic (ฟังก์ชันล้วน ทดสอบด้วย Node ได้)
-  src/db.js                   โหลด + ตรวจเวอร์ชัน + ซ่อมรูปแบบข้อมูลของฐานข้อมูล
-  src/payload.js              สร้างข้อมูลที่ส่งให้การ์ด
+  src/catalog.js              โหลด + ตรวจเวอร์ชัน + แคช index + สร้างข้อมูลที่ส่งให้การ์ด
+  src/user_state.js           จัดการค่าตั้ง บุ๊กมาร์ก ประวัติ และธีมผ่าน StorageAdapter เดียว
+  src/background_controller.js ตรรกะการค้นหาและส่งข้อความของ background worker (รับ adapter ได้)
   data/drugs_database.json    ฐานข้อมูลยา
   data/drugs_database.schema.json  JSON Schema ของฐานข้อมูล
   _locales/th, _locales/en    ข้อความทุกคำบน UI (แก้คำได้โดยไม่แตะโค้ด)
@@ -76,8 +77,8 @@ sequenceDiagram
 | เพิ่มหัวข้อใหม่บนการ์ด เช่น “ผลข้างเคียง” | เพิ่มฟิลด์ในฐานข้อมูล + 1 บรรทัดใน `SECTIONS` ของ `src/config.js` + ข้อความใน `_locales` |
 | เปลี่ยนคำบน UI / เมนูคลิกขวา | `extension/_locales/th/messages.json` |
 | ปรับเกณฑ์การค้นหา / ขนาดตัวอักษร / ความเร็วเสียงอ่าน | `extension/src/config.js` |
-| เปลี่ยนโครงสร้างฐานข้อมูลแบบไม่เข้ากับของเดิม | เพิ่ม `schema_version` เป็น 2.x.x และเพิ่ม 2 ใน `SUPPORTED_SCHEMA_MAJOR` พร้อมโค้ดแปลงใน `src/db.js` |
-| ดึงข้อมูลจาก API ภายนอก | แก้ `loadDatabase()` ใน `src/db.js` (มี `invalidateDatabase()` ไว้ล้างแคชแล้ว) และเพิ่ม `host_permissions` |
+| เปลี่ยนโครงสร้างฐานข้อมูลแบบไม่เข้ากับของเดิม | เพิ่ม `schema_version` เป็น 2.x.x และเพิ่ม 2 ใน `SUPPORTED_SCHEMA_MAJOR` พร้อมโค้ดแปลงใน `src/catalog.js` |
+| ดึงข้อมูลจาก API ภายนอก | แก้ `loadCatalog()` ใน `src/catalog.js` (มี `invalidateCatalog()` ไว้ล้างแคชแล้ว) และเพิ่ม `host_permissions` |
 | เชื่อมต่อปลายทางรับคำเสนอเพิ่มยาและสถิติ Opt-in | ตั้งค่า `TELEMETRY.ENDPOINT_URL` ใน `src/config.js` (รองรับ Cloudflare Worker / Supabase / Google Apps Script — ดูโครงสร้าง JSON payload ใน `src/telemetry.js`) หากเว้นว่างไว้ ระบบจะเก็บในเครื่องและกดส่งออก JSON จากหน้าตั้งค่าได้ทันที |
 
 กติกาคำค้นใน `keywords`, `exact_keywords` และ `symptoms`:

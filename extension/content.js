@@ -26,7 +26,13 @@
   // Register bundled offline Thai fonts on document.fonts so Chrome applies them
   // inside our closed Shadow DOM without injecting any <style> into the page.
   let fontsLoaded = false;
-  function ensureBundledFonts(baseUrl) {
+  const FALLBACK_FONTS = [
+    { name: 'IBM Plex Sans Thai', slug: 'ibm-plex-sans-thai', weights: ['400', '500', '600', '700'] },
+    { name: 'Sarabun', slug: 'sarabun', weights: ['400', '600', '700'] },
+    { name: 'Noto Sans Thai', slug: 'noto-sans-thai', weights: ['400', '600', '700'] },
+    { name: 'Prompt', slug: 'prompt', weights: ['400', '600', '700'] },
+  ];
+  function ensureBundledFonts(baseUrl, fontDescriptors) {
     if (fontsLoaded || typeof FontFace === 'undefined' || !document.fonts) return;
     const base = baseUrl || (ext?.runtime?.getURL ? ext.runtime.getURL('fonts/') : null);
     if (!base) return;
@@ -35,14 +41,11 @@
       thai: 'U+0E01-0E5B, U+200C-200D, U+25CC',
       latin: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
     };
-    const families = [
-      { name: 'IBM Plex Sans Thai', slug: 'ibm-plex-sans-thai', weights: ['400', '500', '600', '700'] },
-      { name: 'Sarabun', slug: 'sarabun', weights: ['400', '600', '700'] },
-      { name: 'Noto Sans Thai', slug: 'noto-sans-thai', weights: ['400', '600', '700'] },
-      { name: 'Prompt', slug: 'prompt', weights: ['400', '600', '700'] },
-    ];
+    const families = Array.isArray(fontDescriptors) && fontDescriptors.length && fontDescriptors[0]?.slug
+      ? fontDescriptors
+      : FALLBACK_FONTS;
     for (const fam of families) {
-      for (const weight of fam.weights) {
+      for (const weight of fam.weights || ['400', '600', '700']) {
         for (const [sub, unicodeRange] of Object.entries(ranges)) {
           const face = new FontFace(fam.name, `url("${base}${fam.slug}-${sub}-${weight}-normal.woff2") format("woff2")`, {
             weight,
@@ -110,56 +113,98 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Preferences (font size, contrast) — chrome.storage.sync, or localStorage
-  // when running outside the extension (prototype page)
+  // User state bridge — delegates to background UserState in extension mode,
+  // or falls back to localStorage when running standalone (prototype / selftest)
   // ---------------------------------------------------------------------------
-  const UI_THEME_KEY = 'yacoolUiTheme';
-  const DEFAULT_UI_THEME = 'liquid-glass';
-
+  const uiThemeKey = () => ui().uiThemeKey || 'yacoolUiTheme';
+  const defaultUiTheme = () => ui().defaultUiTheme || 'liquid-glass';
+  const prefKey = () => ui().prefKey || 'yacoolPrefs';
+  const bookmarksKey = () => ui().bookmarksKey || 'yacoolBookmarks';
+  const canUseExtensionState = () => Boolean(ext?.runtime?.sendMessage);
   const canCacheLocally = () => !ext?.storage?.local || window.location.protocol === 'chrome-extension:';
 
-  const localPrefStore = {
-    getCached(key) {
-      if (!canCacheLocally()) return null;
-      try { return window.localStorage.getItem(key); } catch { return null; }
-    },
-    setCached(key, value) {
-      if (!canCacheLocally()) return;
-      try { window.localStorage.setItem(key, String(value)); } catch { /* ignore */ }
-    },
-    async get(key) {
-      try {
-        if (ext?.storage?.local) return (await ext.storage.local.get(key))[key] ?? null;
-        return window.localStorage.getItem(key);
-      } catch {
-        return null;
-      }
-    },
-    async set(key, value) {
-      this.setCached(key, value);
-      try {
-        if (ext?.storage?.local) await ext.storage.local.set({ [key]: value });
-      } catch {
-        /* preferences are optional */
-      }
-    },
-  };
+  function readLocalJson(key, fallback = null) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
 
-  const prefStore = {
-    async get(key) {
-      try {
-        if (ext?.storage?.sync) return (await ext.storage.sync.get(key))[key] ?? null;
-        return JSON.parse(window.localStorage.getItem(key) || 'null');
-      } catch {
-        return null;
-      }
+  function writeLocalJson(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+  }
+
+  const userStateClient = {
+    /**
+     * In-flight write counters (extension mode). While our own write is pending,
+     * storage.onChanged echoes of *earlier* writes are ignored so rapid clicks
+     * (e.g. A+ A+ A+) never snap the card back to a stale value. The reply of
+     * the last write is applied instead: the service worker serializes writes,
+     * so that reply already includes any change another surface made before it.
+     */
+    pending: { prefs: 0, bookmarks: 0 },
+    getCachedUiTheme() {
+      if (!canCacheLocally()) return null;
+      try { return window.localStorage.getItem(uiThemeKey()); } catch { return null; }
     },
-    async set(key, value) {
-      try {
-        if (ext?.storage?.sync) await ext.storage.sync.set({ [key]: value });
-        else window.localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        /* preferences are optional */
+    setCachedUiTheme(value) {
+      if (!canCacheLocally()) return;
+      try { window.localStorage.setItem(uiThemeKey(), String(value)); } catch { /* ignore */ }
+    },
+    async load() {
+      if (canUseExtensionState()) {
+        try {
+          const res = await ext.runtime.sendMessage({ type: 'YACOOL_STATE_GET' });
+          if (res && typeof res === 'object' && !res.reason) return res;
+        } catch { /* fall through */ }
+      }
+      return {
+        prefs: readLocalJson(prefKey(), {}),
+        bookmarks: readLocalJson(bookmarksKey(), []),
+        uiTheme: this.getCachedUiTheme() || defaultUiTheme(),
+      };
+    },
+    async updatePrefs(patch) {
+      if (canUseExtensionState()) {
+        this.pending.prefs += 1;
+        try {
+          const res = await ext.runtime.sendMessage({ type: 'YACOOL_PREFS_UPDATE', patch });
+          return res?.prefs && typeof res.prefs === 'object' ? res.prefs : null;
+        } catch {
+          return null;
+        } finally {
+          this.pending.prefs -= 1;
+        }
+      }
+      // Standalone (prototype / self-test): mirror UserState.updatePrefs semantics.
+      const prev = readLocalJson(prefKey(), {});
+      const input = { ...patch };
+      if ('highContrast' in input && !('theme' in input)) {
+        input.theme = input.highContrast ? 'contrast' : (ui().defaultTheme || 'default');
+      }
+      const next = { ...(prev && typeof prev === 'object' ? prev : {}), ...input };
+      if ('theme' in next) next.highContrast = next.theme === 'contrast';
+      writeLocalJson(prefKey(), next);
+      return next;
+    },
+    async toggleBookmark(drugId) {
+      if (canUseExtensionState()) {
+        this.pending.bookmarks += 1;
+        try { return await ext.runtime.sendMessage({ type: 'YACOOL_BOOKMARK_TOGGLE', drugId }); } catch { return null; } finally { this.pending.bookmarks -= 1; }
+      }
+      const stored = readLocalJson(bookmarksKey(), []);
+      const list = Array.isArray(stored) ? stored : [];
+      const exists = list.includes(drugId);
+      const next = exists ? list.filter((id) => id !== drugId) : [...list, drugId];
+      writeLocalJson(bookmarksKey(), next);
+      return { bookmarks: next, added: !exists };
+    },
+    async setUiTheme(theme) {
+      this.setCachedUiTheme(theme);
+      if (canUseExtensionState()) {
+        try { await ext.runtime.sendMessage({ type: 'YACOOL_UI_THEME_SET', uiTheme: theme }); } catch { /* ignore */ }
       }
     },
   };
@@ -188,13 +233,12 @@
     fontStep: 1,
     fontFamily: 'plex',
     theme: 'default',
-    uiTheme: DEFAULT_UI_THEME,
+    uiTheme: 'liquid-glass',
     lastNonContrastTheme: 'default',
     windowSize: null, // { width, height } when user freely resizes
     ttsRate: null,
     closeOnOutsideClick: false,
     contrast: false,
-    rawPrefs: {},
     bookmarks: new Set(),
     anchor: null,
     restoreFocus: null,
@@ -408,7 +452,7 @@
     state.card.querySelector('[data-action="font-inc"]').disabled = state.fontStep === scales().length - 1;
     if (state.fontBadge) state.fontBadge.textContent = `${percent}%`;
     if (speak) announce(t('fontSizeStatus', { percent }));
-    if (save) savePrefs();
+    if (save) userStateClient.updatePrefs({ fontStep: state.fontStep });
     nextFrame().then(keepInViewport);
   }
 
@@ -439,7 +483,7 @@
       state.card.style.height = `${h}px`;
       state.card.style.maxHeight = 'none';
     }
-    if (save) savePrefs();
+    if (save) userStateClient.updatePrefs({ windowSize: state.windowSize });
     nextFrame().then(keepInViewport);
   }
 
@@ -455,7 +499,7 @@
       sw.setAttribute('aria-pressed', String(sw.dataset.theme === next));
     });
     if (speak) announce(t(state.contrast ? 'contrastOn' : 'contrastOff'));
-    if (save) savePrefs();
+    if (save) userStateClient.updatePrefs({ theme: state.theme });
   }
 
   function applyContrast(on, { save = true, speak = true } = {}) {
@@ -464,10 +508,10 @@
   }
 
   function applyUiTheme(uiTheme, { save = true } = {}) {
-    const next = uiTheme === 'classic' ? 'classic' : 'liquid-glass';
+    const next = uiTheme === 'classic' ? 'classic' : defaultUiTheme();
     state.uiTheme = next;
     if (state.rootWrap) state.rootWrap.dataset.theme = next;
-    localPrefStore.setCached(UI_THEME_KEY, next);
+    userStateClient.setCachedUiTheme(next);
     const isGlass = next === 'liquid-glass';
     const btn = state.card?.querySelector('[data-action="ui-theme"]');
     if (btn) {
@@ -475,47 +519,20 @@
       const label = btn.querySelector('.yc-ui-theme-label');
       if (label) label.textContent = isGlass ? '✦ Liquid Glass' : 'Classic';
     }
-    if (save) localPrefStore.set(UI_THEME_KEY, next);
+    if (save) userStateClient.setUiTheme(next);
   }
 
   function applyFontFamily(fontId, { save = true } = {}) {
     const allowed = Array.isArray(ui().fonts) && ui().fonts.length ? ui().fonts.map((f) => f.id) : ['plex', 'sarabun', 'noto', 'prompt'];
     state.fontFamily = allowed.includes(fontId) ? fontId : (ui().defaultFont || 'plex');
     state.card.dataset.font = state.fontFamily;
-    if (save) savePrefs();
-  }
-
-  function savePrefs() {
-    if (!ui().prefKey) return;
-    const data = {
-      ...state.rawPrefs,
-      fontStep: state.fontStep,
-      fontFamily: state.fontFamily,
-      theme: state.theme,
-      highContrast: state.contrast,
-      windowSize: state.windowSize,
-      closeOnOutsideClick: state.closeOnOutsideClick,
-    };
-    if (state.ttsRate != null) data.ttsRate = state.ttsRate;
-    state.rawPrefs = data;
-    prefStore.set(ui().prefKey, data);
-  }
-
-  function formatResultText(result) {
-    const lines = [result.title, result.subtitle].filter(Boolean);
-    for (const sec of result.sections || []) {
-      lines.push('', `[${sec.label}]`, ...(sec.items || []).map((item) => `• ${item}`));
-      for (const sub of sec.subSections || []) {
-        lines.push(`${sub.label}:`, ...(sub.items || []).map((item) => `• ${item}`));
-      }
-    }
-    return lines.join('\n');
+    if (save) userStateClient.updatePrefs({ fontFamily: state.fontFamily });
   }
 
   async function copyActiveResult() {
     const result = state.payload?.results?.[state.active];
     if (!result) return;
-    const text = formatResultText(result);
+    const text = result.copyText || [result.title, result.subtitle].filter(Boolean).join('\n');
     let copied = false;
     if (navigator.clipboard?.writeText) {
       try {
@@ -531,11 +548,13 @@
       ta.style.cssText = 'position:fixed;opacity:0';
       document.body.append(ta);
       ta.select();
-      try { document.execCommand('copy'); } catch { /* ignore */ }
+      try { copied = Boolean(document.execCommand('copy')); } catch { copied = false; }
       ta.remove();
     }
-    showToast(t('copiedNotice'));
-    announce(t('copiedNotice'));
+    if (copied) {
+      showToast(t('copiedNotice'));
+      announce(t('copiedNotice'));
+    }
   }
 
   function updateBookmarkButton() {
@@ -555,8 +574,11 @@
     if (added) state.bookmarks.add(drugId);
     else state.bookmarks.delete(drugId);
     updateBookmarkButton();
-    const key = ui().bookmarksKey || 'yacoolBookmarks';
-    await prefStore.set(key, [...state.bookmarks]);
+    const res = await userStateClient.toggleBookmark(drugId);
+    if (res && Array.isArray(res.bookmarks)) {
+      state.bookmarks = new Set(res.bookmarks);
+      updateBookmarkButton();
+    }
     showToast(t(added ? 'bookmarkAdded' : 'bookmarkRemoved'));
     announce(t(added ? 'bookmarkAdded' : 'bookmarkRemoved'));
   }
@@ -564,19 +586,21 @@
   // ---------------------------------------------------------------------------
   // Building the card
   // ---------------------------------------------------------------------------
-  const THEME_SWATCHES = [
-    { id: 'default', key: 'themeDefault' },
-    { id: 'sepia', key: 'themeSepia' },
-    { id: 'mint', key: 'themeMint' },
-    { id: 'dark', key: 'themeDark' },
-    { id: 'contrast', key: 'themeContrast' },
-  ];
+  const themeSwatches = () => (
+    Array.isArray(ui().themeMeta) && ui().themeMeta.length
+      ? ui().themeMeta
+      : [
+          { id: 'default', labelKey: 'themeDefault' },
+          { id: 'sepia', labelKey: 'themeSepia' },
+          { id: 'mint', labelKey: 'themeMint' },
+          { id: 'dark', labelKey: 'themeDark' },
+          { id: 'contrast', labelKey: 'themeContrast' },
+        ]
+  );
 
-  const SAFETY_TAG_KEYS = {
-    household: 'tagHousehold',
-    dangerous: 'tagDangerous',
-    controlled: 'tagControlled',
-    external: 'tagExternal',
+  const safetyTagKey = (tag) => {
+    if (!tag) return null;
+    return ui().tagKeys?.[tag] ?? ({ household: 'tagHousehold', dangerous: 'tagDangerous', controlled: 'tagControlled', external: 'tagExternal' }[tag] ?? null);
   };
 
   function buildToolsPopover() {
@@ -596,15 +620,15 @@
       h(
         'div',
         { class: 'yc-swatch-row', role: 'group', 'aria-label': t('lblTheme') },
-        ...THEME_SWATCHES.map((th) =>
+        ...themeSwatches().map((th) =>
           h('button', {
             type: 'button',
             class: 'yc-swatch',
             'data-action': 'theme',
             'data-theme': th.id,
             'aria-pressed': String(th.id === 'default'),
-            'aria-label': t(th.key),
-            title: t(th.key),
+            'aria-label': t(th.labelKey),
+            title: t(th.labelKey),
           }),
         ),
       ),
@@ -892,7 +916,7 @@
 
     const queryText = shorten(state.payload.query, 28);
     const saved = Boolean(result.id && state.bookmarks.has(result.id));
-    const tagKey = result.safetyTag ? SAFETY_TAG_KEYS[result.safetyTag] : null;
+    const tagKey = safetyTagKey(result.safetyTag);
     const metaRow = queryText || tagKey
       ? h(
           'div',
@@ -1005,7 +1029,17 @@
         try {
           const prev = JSON.parse(window.localStorage.getItem('yacoolTelemetry') || '{}');
           const list = Array.isArray(prev.suggestions) ? prev.suggestions : [];
-          list.unshift({ query: term, count: 1, date: new Date().toISOString().slice(0, 10), source: 'card', synced: false });
+          const date = new Date().toISOString().slice(0, 10);
+          const normKey = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          const existing = list.find((s) => s && normKey(s.query) === normKey(term));
+          if (existing) {
+            existing.count = (Number(existing.count) || 1) + 1;
+            existing.unsyncedCount = (Number(existing.unsyncedCount) || 0) + 1;
+            existing.date = date;
+            existing.synced = false;
+          } else {
+            list.unshift({ query: term, count: 1, unsyncedCount: 1, date, source: 'card', synced: false });
+          }
           window.localStorage.setItem('yacoolTelemetry', JSON.stringify({ ...prev, suggestions: list.slice(0, 100) }));
         } catch { /* ignore */ }
         res = { ok: true, term };
@@ -1153,7 +1187,7 @@
         return { x: event.clientX, y: event.clientY, width: rect.width, height: rect.height };
       },
       (event, s) => applyWindowSize({ width: s.width + (event.clientX - s.x), height: s.height + (event.clientY - s.y) }, { save: false }),
-      () => savePrefs(),
+      () => userStateClient.updatePrefs({ windowSize: state.windowSize }),
     );
     handle.addEventListener('dblclick', () => applyWindowSize(null, { save: true }));
   }
@@ -1209,7 +1243,7 @@
   // Public API
   // ---------------------------------------------------------------------------
   async function show(payload, options = {}) {
-    ensureBundledFonts(options.fontsBase);
+    ensureBundledFonts(options.fontsBase, payload?.ui?.fonts);
     const anchor = options.mode === 'page' ? null : (options.anchor ?? getSelectionRect());
     const previousFocus = state.card ? state.restoreFocus : document.activeElement;
     close({ restoreFocus: false, notify: false }); // replace any card already open
@@ -1244,30 +1278,38 @@
     }
     const card = buildCard();
     card.style.visibility = 'hidden';
-    const initialUiTheme = localPrefStore.getCached(UI_THEME_KEY) || (window.location.protocol === 'chrome-extension:' ? document.documentElement.dataset.theme : null) || DEFAULT_UI_THEME;
+    const initialUiTheme = userStateClient.getCachedUiTheme() || (window.location.protocol === 'chrome-extension:' ? document.documentElement.dataset.theme : null) || defaultUiTheme();
     const rootWrap = h('div', { class: 'yc-root', 'data-theme': initialUiTheme === 'classic' ? 'classic' : 'liquid-glass' }, card);
     state.rootWrap = rootWrap;
     root.append(rootWrap);
     (options.container || document.body || document.documentElement).append(host);
     state.host = host;
 
-    const [prefs, savedBookmarks, savedUiTheme] = await Promise.all([
-      ui().prefKey ? prefStore.get(ui().prefKey) : null,
-      prefStore.get(ui().bookmarksKey || 'yacoolBookmarks'),
-      localPrefStore.get(UI_THEME_KEY),
-    ]);
+    function applyPrefsState(rawPrefs, { initial = false } = {}) {
+      const prefs = rawPrefs && typeof rawPrefs === 'object' ? rawPrefs : {};
+      state.ttsRate = typeof prefs.ttsRate === 'number' ? prefs.ttsRate : null;
+      state.closeOnOutsideClick = Boolean(prefs.closeOnOutsideClick);
+      applyFontStep(prefs.fontStep ?? state.fontStep, { save: false, speak: false });
+      applyFontFamily(prefs.fontFamily ?? ui().defaultFont ?? 'plex', { save: false });
+      if (!initial || prefs.windowSize) applyWindowSize(prefs.windowSize ?? null, { save: false });
+      const nextTheme = prefs.theme || (prefs.highContrast ? 'contrast' : (ui().defaultTheme || 'default'));
+      applyTheme(nextTheme, { save: false, speak: false });
+    }
+
+    function applyBookmarksState(rawBookmarks) {
+      state.bookmarks = new Set(Array.isArray(rawBookmarks) ? rawBookmarks : []);
+      updateBookmarkButton();
+    }
+
+    function applyUserState(loaded, { initial = false } = {}) {
+      applyBookmarksState(loaded?.bookmarks);
+      applyPrefsState(loaded?.prefs, { initial });
+      if (loaded?.uiTheme) applyUiTheme(loaded.uiTheme, { save: false });
+    }
+
+    const loadedState = await userStateClient.load();
     if (state.card !== card) return; // closed or replaced while loading prefs
-    state.rawPrefs = prefs && typeof prefs === 'object' ? { ...prefs } : {};
-    state.bookmarks = new Set(Array.isArray(savedBookmarks) ? savedBookmarks : []);
-    state.ttsRate = typeof prefs?.ttsRate === 'number' ? prefs.ttsRate : null;
-    state.closeOnOutsideClick = Boolean(prefs?.closeOnOutsideClick);
-    updateBookmarkButton();
-    applyFontStep(prefs?.fontStep ?? state.fontStep, { save: false, speak: false });
-    applyFontFamily(prefs?.fontFamily ?? ui().defaultFont ?? 'plex', { save: false });
-    if (prefs?.windowSize) applyWindowSize(prefs.windowSize, { save: false });
-    const initialTheme = prefs?.theme || (prefs?.highContrast ? 'contrast' : (ui().defaultTheme || 'default'));
-    applyTheme(initialTheme, { save: false, speak: false });
-    applyUiTheme(savedUiTheme || DEFAULT_UI_THEME, { save: false });
+    applyUserState(loadedState, { initial: true });
 
     // Wait for layout (and for a <link> stylesheet if used) so we measure real sizes.
     await nextFrame();
@@ -1285,26 +1327,21 @@
 
     if (ext?.storage?.onChanged) {
       const onStorageChange = (changes, area) => {
-        if (area === 'local' && state.card && changes[UI_THEME_KEY]?.newValue) {
-          applyUiTheme(changes[UI_THEME_KEY].newValue, { save: false });
+        if (state.card !== card) return;
+        const utk = uiThemeKey();
+        const pk = prefKey();
+        const bk = bookmarksKey();
+        if (area === 'local' && Object.prototype.hasOwnProperty.call(changes, utk)) {
+          applyUiTheme(changes[utk].newValue ?? defaultUiTheme(), { save: false });
           return;
         }
-        if (area !== 'sync' || !state.card) return;
-        const pk = ui().prefKey;
-        if (pk && changes[pk]?.newValue) {
-          const p = changes[pk].newValue;
-          state.rawPrefs = { ...p };
-          if (typeof p.fontStep === 'number') applyFontStep(p.fontStep, { save: false, speak: false });
-          if (p.fontFamily) applyFontFamily(p.fontFamily, { save: false });
-          if (p.theme) applyTheme(p.theme, { save: false, speak: false });
-          if (typeof p.ttsRate === 'number') state.ttsRate = p.ttsRate;
-          state.closeOnOutsideClick = Boolean(p.closeOnOutsideClick);
-          if (p.windowSize === null) applyWindowSize(null, { save: false });
-        }
-        const bk = ui().bookmarksKey || 'yacoolBookmarks';
-        if (changes[bk]) {
-          state.bookmarks = new Set(Array.isArray(changes[bk].newValue) ? changes[bk].newValue : []);
-          updateBookmarkButton();
+        if (area === 'sync') {
+          if (Object.prototype.hasOwnProperty.call(changes, pk) && userStateClient.pending.prefs === 0) {
+            applyPrefsState(changes[pk].newValue);
+          }
+          if (Object.prototype.hasOwnProperty.call(changes, bk) && userStateClient.pending.bookmarks === 0) {
+            applyBookmarksState(changes[bk].newValue);
+          }
         }
       };
       ext.storage.onChanged.addListener(onStorageChange);
@@ -1321,7 +1358,7 @@
     const onClose = state.options.onClose;
     Object.assign(state, {
       host: null, rootWrap: null, card: null, body: null, panel: null, live: null, toast: null,
-      popover: null, fontBadge: null, toolsOpen: false, tabs: [], secTabs: [], secPanels: [], rawPrefs: {},
+      popover: null, fontBadge: null, toolsOpen: false, tabs: [], secTabs: [], secPanels: [],
     });
     if (restoreFocus && focusTarget && typeof focusTarget.focus === 'function' && focusTarget.isConnected) {
       try { focusTarget.focus({ preventScroll: true }); } catch { /* ignore */ }

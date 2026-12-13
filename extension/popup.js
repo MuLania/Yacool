@@ -1,23 +1,25 @@
 /**
- * Yacool — Extension Main Popup (Bookmarks, Recent History,
- * Category Search across 125 drugs, 5 Themes, 4 Fonts, Read-Aloud & Copy).
+ * Yacool — Extension Main Popup DOM shell.
+ *
+ * Delegates state, search, telemetry, speech, and clipboard logic to
+ * PopupController and ReadAloud so this file focuses purely on DOM rendering
+ * and user interaction wiring.
  */
 import { CONFIG } from './src/config.js';
-import { loadDatabase } from './src/db.js';
-import { buildSections, formatResultText } from './src/payload.js';
-import { buildIndex, search } from './src/search.js';
-import {
-  getTelemetryConsent,
-  setTelemetryConsent,
-  getTelemetryData,
-  clearTelemetryData,
-  recordFoundDrug,
-  recordMissedQuery,
-  submitDrugSuggestion,
-  buildExportPayload,
-} from './src/telemetry.js';
+import { loadCatalog, buildSections, formatResultText } from './src/catalog.js';
+import { getTranslatorForLanguage, normalizeLanguage } from './src/i18n.js';
+import { createRemoteUserState, createRuntimeMessenger, clampFontStep } from './src/user_state.js';
+import { createTelemetryClient } from './src/telemetry.js';
+import { createPopupController } from './src/popup_controller.js';
+import { createReadAloud, buildEntryChunks, copyText } from './src/read_aloud.js';
 
 const ext = typeof chrome !== 'undefined' && chrome.runtime?.id ? chrome : null;
+// In the extension every write goes through the service worker (one write
+// chain for the whole extension); standalone pages fall back to localStorage.
+const sendMessage = createRuntimeMessenger(ext);
+const userState = createRemoteUserState({ sendMessage });
+const telemetryClient = createTelemetryClient({ sendMessage });
+
 const THAI_FALLBACK = {
   themeDefault: 'บลูกลาส', themeSepia: 'ถนอมสายตา', themeMint: 'มินต์คลินิก', themeDark: 'โหมดมืด', themeContrast: 'คมชัดสูง',
   fontPlex: 'IBM Plex', fontSarabun: 'สารบัญ', fontNoto: 'Noto Sans', fontPrompt: 'Prompt',
@@ -27,107 +29,93 @@ const THAI_FALLBACK = {
   popupSectionTabsLabel: 'หัวข้อข้อมูลยา', popupToggleOn: 'เปิด', popupToggleOff: 'ปิด',
   btnFontDecrease: 'ลดขนาดตัวอักษร', btnFontIncrease: 'เพิ่มขนาดตัวอักษร',
   btnBookmark: 'บันทึกยานี้ไว้ดูภายหลัง', btnBookmarked: 'บันทึกแล้ว (กดเพื่อนำออก)',
+  ttsNoThaiVoice: 'ไม่พบเสียงภาษาไทยในเครื่อง โปรดติดตั้งเสียงภาษาไทยในระบบ',
+  ttsUnsupported: 'เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง',
 };
-const msg = (key, fallback = key) => ext?.i18n?.getMessage(key) || THAI_FALLBACK[key] || fallback;
+let activeLang = CONFIG.UI.DEFAULT_LANGUAGE;
+let translate = (key, fallback = key) => THAI_FALLBACK[key] || fallback;
+const msg = (key, fallback = key) => translate(key, THAI_FALLBACK[key] || fallback);
 
-const UI_THEME_KEY = 'yacoolUiTheme';
-const DEFAULT_UI_THEME = 'liquid-glass';
-
-const localStore = {
-  getCached(key) {
-    try { return localStorage.getItem(key); } catch { return null; }
-  },
-  setCached(key, value) {
-    try { localStorage.setItem(key, String(value)); } catch { /* ignore */ }
-  },
-  async get(key) {
-    try {
-      if (ext?.storage?.local) return (await ext.storage.local.get(key))[key] ?? null;
-      return localStorage.getItem(key);
-    } catch { return null; }
-  },
-  async set(key, value) {
-    this.setCached(key, value);
-    try {
-      if (ext?.storage?.local) await ext.storage.local.set({ [key]: value });
-    } catch { /* ignore */ }
-  },
-};
-
-const store = {
-  async get(key) {
-    try {
-      if (ext?.storage?.sync) return (await ext.storage.sync.get(key))[key] ?? null;
-      return JSON.parse(localStorage.getItem(key) || 'null');
-    } catch { return null; }
-  },
-  async set(key, value) {
-    try {
-      if (ext?.storage?.sync) await ext.storage.sync.set({ [key]: value });
-      else localStorage.setItem(key, JSON.stringify(value));
-    } catch { /* preferences are optional */ }
-  },
-};
-
-const THEME_META = [
-  { id: 'default', labelKey: 'themeDefault', swatch: 'linear-gradient(135deg, #f8fafc 50%, #0f3d6e 50%)' },
-  { id: 'sepia', labelKey: 'themeSepia', swatch: 'linear-gradient(135deg, #fbf7ee 50%, #5c341d 50%)' },
-  { id: 'mint', labelKey: 'themeMint', swatch: 'linear-gradient(135deg, #f2fbf7 50%, #064e3b 50%)' },
-  { id: 'dark', labelKey: 'themeDark', swatch: 'linear-gradient(135deg, #1e293b 50%, #7dd3fc 50%)' },
-  { id: 'contrast', labelKey: 'themeContrast', swatch: 'linear-gradient(135deg, #090b10 50%, #ffd166 50%)' },
-];
-
-const state = {
-  entries: [],
-  categories: [],
-  byId: new Map(),
-  index: [],
-  bookmarks: new Set(),
-  history: [],
-  activeCat: 'all',
-  prefs: {
-    fontStep: CONFIG.UI.DEFAULT_FONT_STEP,
-    fontFamily: CONFIG.UI.DEFAULT_FONT,
-    theme: CONFIG.UI.DEFAULT_THEME,
-    highContrast: false,
-    windowSize: null,
-    ttsRate: CONFIG.UI.TTS_RATE,
-    closeOnOutsideClick: false,
-  },
+const uiState = {
   activeTab: 'bookmarks',
-  detailId: null,
   lastFocusedTrigger: null,
-  speaking: false,
-  uiTheme: DEFAULT_UI_THEME,
-  telemetryConsent: { enabled: false, prompted: false },
-  telemetryData: null,
   telemetryPreviewOpen: false,
 };
 
-let missedLogTimer = null;
-let lastLoggedMissed = '';
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
 
-function applyUiTheme(theme, { save = false } = {}) {
-  const next = theme === 'classic' ? 'classic' : 'liquid-glass';
-  state.uiTheme = next;
+const controller = createPopupController({
+  loadCatalog,
+  userState,
+  telemetry: telemetryClient,
+  onStateChange(changed) {
+    if (changed.uiTheme) applyUiThemeDom(changed.uiTheme);
+    if (changed.prefs) {
+      if (normalizeLanguage(changed.prefs.language) !== activeLang) {
+        applyLanguage(changed.prefs.language);
+      } else {
+        renderSettings();
+      }
+    }
+    if (changed.bookmarks) {
+      renderHeaderCount();
+      if (controller.state.detailId) {
+        setStarState($('#detail-star'), controller.state.bookmarks.has(controller.state.detailId));
+      } else if (uiState.activeTab === 'bookmarks') {
+        renderBookmarks();
+      } else if (uiState.activeTab === 'search') {
+        renderSearch($('#search-input').value);
+      }
+    }
+    if (changed.history && uiState.activeTab === 'bookmarks' && !controller.state.detailId) {
+      renderBookmarks();
+    }
+    if (changed.telemetryData) renderTelemetrySettings();
+  },
+});
+
+const readAloud = createReadAloud({
+  onStateChange(speaking) {
+    const btn = $('#detail-speak');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(speaking));
+    btn.textContent = speaking
+      ? `⏹ ${msg('lblStopSpeak', 'หยุดเสียง')}`
+      : `🔊 ${msg('lblSpeak', 'ฟังเสียง')}`;
+  },
+  onNotice(key) {
+    showToast(msg(key));
+  },
+});
+
+function applyUiThemeDom(theme) {
+  const next = theme === 'classic' ? 'classic' : CONFIG.UI.DEFAULT_UI_THEME;
   document.documentElement.dataset.theme = next;
-  localStore.setCached(UI_THEME_KEY, next);
   const isGlass = next === 'liquid-glass';
   const toggle = $('#pp-ui-theme-toggle');
   const label = $('#pp-ui-theme-label');
   if (toggle) toggle.setAttribute('aria-pressed', String(isGlass));
   if (label) label.textContent = isGlass ? 'Liquid Glass' : 'Classic';
+  $$('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => savePrefs({ language: btn.dataset.lang }));
+  });
   $$('[data-ui-theme]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.uiTheme === next));
   });
-  if (save) localStore.set(UI_THEME_KEY, next);
+}
+
+async function applyUiTheme(theme, { save = false } = {}) {
+  const next = theme === 'classic' ? 'classic' : CONFIG.UI.DEFAULT_UI_THEME;
+  applyUiThemeDom(next);
+  if (save) await controller.setUiTheme(next);
 }
 
 function initSpecularTracking() {
   const selector = '.pp-item, .pp-setting-card, .pp-preview-card, .pp-detail-card, .pp-ui-toggle, .pp-btn';
   let activeEl = null;
   document.addEventListener('pointermove', (e) => {
-    if (state.uiTheme !== 'liquid-glass') return;
+    if (controller.state.uiTheme !== 'liquid-glass') return;
     const target = e.target.closest?.(selector);
     if (activeEl && activeEl !== target) {
       activeEl.style.removeProperty('--mx');
@@ -140,10 +128,6 @@ function initSpecularTracking() {
     target.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
   }, { passive: true });
 }
-
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => [...document.querySelectorAll(sel)];
-const clampFontStep = (step) => Math.min(Math.max(Number(step) || 0, 0), CONFIG.UI.FONT_SCALES.length - 1);
 
 function el(tag, props, ...children) {
   const node = document.createElement(tag);
@@ -189,38 +173,17 @@ function showToast(text) {
   toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
 }
 
-function stopSpeech() {
-  state.speaking = false;
-  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
-  const btn = $('#detail-speak');
-  if (btn) {
-    btn.setAttribute('aria-pressed', 'false');
-    btn.textContent = `🔊 ${msg('lblSpeak', 'ฟังเสียง')}`;
-  }
-}
-
 function speakEntry(entry) {
-  if (typeof speechSynthesis === 'undefined' || !entry) return;
-  if (state.speaking) { stopSpeech(); return; }
-  stopSpeech();
-
-  const parts = [entry.thai_name];
-  for (const sec of buildSections(entry, (k) => msg(k))) {
-    parts.push(sec.label, ...sec.items);
-    for (const sub of sec.subSections) parts.push(sub.label, ...sub.items);
+  if (!entry) return;
+  if (readAloud.isSpeaking()) {
+    readAloud.stop();
+    return;
   }
-  state.speaking = true;
-  const btn = $('#detail-speak');
-  btn.setAttribute('aria-pressed', 'true');
-  btn.textContent = `⏹ ${msg('lblStopSpeak', 'หยุดเสียง')}`;
-
-  parts.forEach((text, i) => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = CONFIG.UI.TTS_LANG;
-    u.rate = Number(state.prefs.ttsRate) || 0.9;
-    if (i === parts.length - 1) u.onend = () => stopSpeech();
-    u.onerror = () => stopSpeech();
-    speechSynthesis.speak(u);
+  const sections = buildSections(entry, (k) => msg(k));
+  const chunks = buildEntryChunks(entry, sections, CONFIG.UI.TTS_LANG);
+  readAloud.start(chunks, {
+    rate: controller.state.prefs.ttsRate,
+    defaultLang: CONFIG.UI.TTS_LANG,
   });
 }
 
@@ -237,6 +200,11 @@ function applyLabels() {
     '#consent-allow': msg('popupConsentAllow', 'อนุญาต'),
     '#consent-decline': msg('popupConsentDecline', 'ไม่เป็นไร'),
     '#lbl-theme-setting': msg('lblTheme', 'ธีมสี'),
+    '#lbl-lang-setting': msg('popupLangSetting', 'ภาษา (Language)'),
+    '#set-lang-th': msg('popupLangThai', 'ไทย'),
+    '#set-lang-en': msg('popupLangEnglish', 'English'),
+    '#lbl-ui-style-setting': msg('popupUiStyleSetting', 'สไตล์อินเทอร์เฟซ'),
+    '#lbl-font-setting': msg('popupFontSizeSetting', 'ขนาดตัวอักษรบนการ์ด'),
     '#lbl-font-family': msg('lblFontFamily', 'รูปแบบตัวอักษร'),
     '#lbl-size-setting': msg('lblWindowSize', 'ขนาดหน้าต่าง'),
     '#lbl-rate-setting': msg('popupRateLabel', 'ความเร็วเสียงอ่าน'),
@@ -273,7 +241,7 @@ function applyLabels() {
 
 function buildSettingPickers() {
   $('#theme-grid').replaceChildren(
-    ...THEME_META.map((th) => {
+    ...CONFIG.UI.THEME_META.map((th) => {
       const dot = el('span', { class: 'pp-theme-dot' });
       dot.style.background = th.swatch;
       return el(
@@ -282,17 +250,13 @@ function buildSettingPickers() {
           type: 'button',
           class: 'pp-theme-btn',
           'data-theme-id': th.id,
-          onclick: () => {
-            state.prefs.theme = th.id;
-            state.prefs.highContrast = th.id === 'contrast';
-            savePrefs();
-          },
+          onclick: () => savePrefs({ theme: th.id }),
         },
         dot,
         el('span', { text: msg(th.labelKey, th.id) }),
       );
     }),
-  );
+    );
 
   $('#font-grid').replaceChildren(
     ...CONFIG.UI.FONTS.map((f) => {
@@ -302,7 +266,7 @@ function buildSettingPickers() {
           type: 'button',
           class: 'pp-font-btn',
           'data-font-id': f.id,
-          onclick: () => { state.prefs.fontFamily = f.id; savePrefs(); },
+          onclick: () => savePrefs({ fontFamily: f.id }),
         },
         el('strong', { text: msg(f.labelKey, f.id).replace(/\s*\(.*\)$/, '') }),
         el('small', { text: f.sample }),
@@ -328,7 +292,7 @@ function renderQuickSymptoms(activeQuery = '') {
     btn.addEventListener('click', () => {
       const next = normalizedActive === sym.query ? '' : sym.query;
       $('#search-input').value = next;
-      state.activeCat = 'all';
+      controller.setCategory('all');
       renderCategories();
       renderSearch(next);
     });
@@ -338,28 +302,46 @@ function renderQuickSymptoms(activeQuery = '') {
 
 function renderCategories() {
   const select = $('#cat-select');
+  const entries = controller.state.catalog?.entries ?? [];
+  const categories = controller.state.catalog?.categories ?? [];
   const options = [
-    { id: 'all', label: `${msg('popupAllCategories', 'ทั้งหมด')} (${state.entries.length})` },
-    ...state.categories.map((cat) => ({ id: cat.id, label: cat.thai_name })),
+    { id: 'all', label: `${msg('popupAllCategories', 'ทั้งหมด')} (${entries.length})` },
+    ...categories.map((cat) => ({ id: cat.id, label: cat.thai_name })),
   ];
   select.replaceChildren(
     ...options.map((cat) => el('option', { value: cat.id, text: cat.label })),
   );
-  select.value = state.activeCat;
+  select.value = controller.state.activeCat;
 }
 
 function renderHeaderCount() {
-  const count = state.bookmarks.size;
+  const count = controller.state.bookmarks.size;
   const badge = $('#pp-bookmark-count');
   badge.textContent = `★ ${count}`;
   badge.setAttribute('aria-label', msg('popupBookmarkCount', 'ยาที่บันทึกไว้ {count} รายการ').replace('{count}', String(count)));
-  $('#pp-db-count').textContent = `${state.entries.length} รายการ`;
+  $('#pp-db-count').textContent = msg('popupDbCount', '{count} รายการ').replace('{count}', String(controller.state.catalog?.entries.length ?? 0));
+}
+
+async function applyLanguage(lang, { rerender = true } = {}) {
+  const next = normalizeLanguage(lang);
+  activeLang = next;
+  translate = await getTranslatorForLanguage(next);
+  document.documentElement.lang = next;
+  applyLabels();
+  buildSettingPickers();
+  if (!rerender || !controller.state.catalog) return;
+  renderHeaderCount();
+  renderCategories();
+  renderSettings();
+  if (controller.state.detailId) openDetail(controller.state.detailId);
+  else if (uiState.activeTab === 'bookmarks') renderBookmarks();
+  else if (uiState.activeTab === 'search') renderSearch($('#search-input').value);
 }
 
 function setTab(name, { focus = false, restoreFocus = false } = {}) {
-  stopSpeech();
-  state.activeTab = name;
-  state.detailId = null;
+  readAloud.stop();
+  uiState.activeTab = name;
+  controller.closeDetail();
   $('#view-detail').hidden = true;
   $$('.pp-nav-btn').forEach((btn) => {
     const selected = btn.dataset.tab === name;
@@ -372,11 +354,11 @@ function setTab(name, { focus = false, restoreFocus = false } = {}) {
   else if (name === 'search') renderSearch($('#search-input').value);
   else if (name === 'settings') {
     renderSettings();
-    refreshTelemetryUI();
+    controller.refreshTelemetry();
   }
-  if (restoreFocus && state.lastFocusedTrigger?.isConnected) {
-    state.lastFocusedTrigger.focus();
-    state.lastFocusedTrigger = null;
+  if (restoreFocus && uiState.lastFocusedTrigger?.isConnected) {
+    uiState.lastFocusedTrigger.focus();
+    uiState.lastFocusedTrigger = null;
   }
 }
 
@@ -386,7 +368,7 @@ function makeDrugRow(entry, { showSnippet = false } = {}) {
     class: 'pp-btn pp-star',
     onclick: () => toggleBookmark(entry.id),
   });
-  setStarState(star, state.bookmarks.has(entry.id));
+  setStarState(star, controller.state.bookmarks.has(entry.id));
 
   const snippet = showSnippet && Array.isArray(entry.indications) && entry.indications[0]
     ? el('div', { class: 'pp-item-snippet', text: entry.indications[0] })
@@ -407,48 +389,38 @@ function makeDrugRow(entry, { showSnippet = false } = {}) {
 }
 
 function renderBookmarks() {
-  const items = [...state.bookmarks].map((id) => state.byId.get(id)).filter(Boolean);
+  const items = [...controller.state.bookmarks]
+    .map((id) => controller.state.catalog?.getById(id))
+    .filter(Boolean);
   $('#bookmarks-list').replaceChildren(
     ...(items.length
-      ? items.map(makeDrugRow)
+      ? items.map((entry) => makeDrugRow(entry))
       : [
-          el(
-            'div',
-            { class: 'pp-empty' },
-            el('p', {
-              class: 'pp-empty-text',
-              text: msg('popupBookmarksEmpty', 'ยังไม่มีรายการยาที่บันทึกไว้ กดรูปดาว (☆) บนการ์ดยาเพื่อเก็บไว้ดูภายหลัง'),
-            }),
-            el('button', {
-              type: 'button',
-              class: 'pp-btn pp-empty-cta',
-              text: `${msg('popupTabSearch', 'ค้นหายา')} →`,
-              onclick: () => {
-                setTab('search');
-                $('#search-input').focus();
-              },
-            }),
-          ),
-        ]),
+        el(
+          'div',
+          { class: 'pp-empty' },
+          el('p', {
+            class: 'pp-empty-text',
+            text: msg('popupBookmarksEmpty', 'ยังไม่มีรายการยาที่บันทึกไว้ กดรูปดาว (☆) บนการ์ดยาเพื่อเก็บไว้ดูภายหลัง'),
+          }),
+          el('button', {
+            type: 'button',
+            class: 'pp-btn pp-empty-cta',
+            text: `${msg('popupTabSearch', 'ค้นหายา')} →`,
+            onclick: () => {
+              setTab('search');
+              $('#search-input').focus();
+            },
+          }),
+        ),
+      ]),
   );
 
-  const recentItems = state.history.map((id) => state.byId.get(id)).filter(Boolean);
+  const recentItems = controller.state.history
+    .map((id) => controller.state.catalog?.getById(id))
+    .filter(Boolean);
   $('#recent-block').hidden = recentItems.length === 0;
-  $('#recent-list').replaceChildren(...recentItems.map(makeDrugRow));
-}
-
-function scheduleMissedLog(q, immediate = false) {
-  clearTimeout(missedLogTimer);
-  if (!q || q === lastLoggedMissed) return;
-  const run = async () => {
-    const current = $('#search-input')?.value?.trim() || '';
-    if (current !== q || q === lastLoggedMissed) return;
-    lastLoggedMissed = q;
-    const res = await recordMissedQuery(q);
-    if (res?.recorded) refreshTelemetryUI();
-  };
-  if (immediate) run();
-  else missedLogTimer = setTimeout(run, 1500);
+  $('#recent-list').replaceChildren(...recentItems.map((entry) => makeDrugRow(entry)));
 }
 
 function buildPopupSuggestBox(initialQuery) {
@@ -483,7 +455,7 @@ function buildPopupSuggestBox(initialQuery) {
   status.hidden = true;
 
   const submit = async () => {
-    const res = await submitDrugSuggestion(input.value, { source: 'popup' });
+    const res = await controller.submitSuggestion(input.value);
     if (res.ok) {
       const text = msg('suggestSent', 'บันทึกคำเสนอเพิ่มยา “{query}” เรียบร้อยแล้ว ขอบคุณครับ').replace('{query}', res.term);
       status.textContent = text;
@@ -492,7 +464,6 @@ function buildPopupSuggestBox(initialQuery) {
       input.disabled = true;
       btn.disabled = true;
       showToast(text);
-      refreshTelemetryUI();
     } else {
       status.textContent = msg('suggestInvalid', 'กรุณากรอกเฉพาะชื่อยา (2–80 ตัวอักษร และไม่มีลิงก์ อีเมล หรือเบอร์โทร)');
       status.dataset.state = 'err';
@@ -517,19 +488,12 @@ function buildPopupSuggestBox(initialQuery) {
 function renderSearch(query, { commitMissed = false } = {}) {
   const box = $('#search-list');
   box.replaceChildren();
-  const q = String(query ?? '').trim();
+  const { query: q, items, isSymptomMode, showSuggestBox } = controller.search(query, {
+    category: controller.state.activeCat,
+    commitMissed,
+  });
   $('#search-clear').hidden = q.length === 0;
   renderQuickSymptoms(q);
-
-  const searchRes = q
-    ? search(q, state.index, {
-        maxResults: 30,
-        minSymptomContainLength: CONFIG.SEARCH.MIN_SYMPTOM_CONTAIN_LENGTH,
-      })
-    : { matchMode: 'none', results: [] };
-  const isSymptomMode = searchRes.matchMode === 'symptom';
-  let items = q ? searchRes.results.map((r) => r.entry) : state.entries;
-  if (state.activeCat !== 'all') items = items.filter((e) => e.category_id === state.activeCat);
 
   const noticeEl = $('#symptom-notice');
   if (noticeEl) {
@@ -544,35 +508,24 @@ function renderSearch(query, { commitMissed = false } = {}) {
     }
   }
 
-  $('#search-meta').textContent = `${items.length} รายการ`;
+  $('#search-meta').textContent = msg('popupResultCount', '{count} รายการ').replace('{count}', String(items.length));
   if (items.length === 0) {
-    box.append(el('div', { class: 'pp-empty', text: msg('notFoundTitle', 'ไม่พบข้อมูล').replace('{query}', q || state.activeCat) }));
-    if (q && searchRes.results.length === 0) {
-      box.append(buildPopupSuggestBox(q));
-      scheduleMissedLog(q, commitMissed);
-    }
+    box.append(el('div', { class: 'pp-empty', text: msg('notFoundTitle', 'ไม่พบข้อมูล').replace('{query}', q || controller.state.activeCat) }));
+    if (showSuggestBox) box.append(buildPopupSuggestBox(q));
     return;
   }
-  clearTimeout(missedLogTimer);
   items.forEach((entry) => box.append(makeDrugRow(entry, { showSnippet: isSymptomMode })));
 }
 
-async function recordHistory(id) {
-  state.history = [id, ...state.history.filter((x) => x !== id)].slice(0, CONFIG.UI.MAX_HISTORY);
-  await store.set(CONFIG.UI.HISTORY_KEY, state.history);
-}
-
 function openDetail(id, triggerEl = null) {
-  const entry = state.byId.get(id);
+  const entry = controller.state.catalog?.getById(id);
   if (!entry) return;
-  stopSpeech();
-  recordHistory(id);
-  recordFoundDrug(id).then((ok) => { if (ok) refreshTelemetryUI(); });
-  state.detailId = id;
-  if (triggerEl) state.lastFocusedTrigger = triggerEl;
+  readAloud.stop();
+  controller.openDetail(id).catch((error) => console.warn('[Yacool] openDetail failed:', error));
+  if (triggerEl) uiState.lastFocusedTrigger = triggerEl;
   for (const name of ['bookmarks', 'search', 'settings']) $(`#view-${name}`).hidden = true;
   $('#view-detail').hidden = false;
-  setStarState($('#detail-star'), state.bookmarks.has(id));
+  setStarState($('#detail-star'), controller.state.bookmarks.has(id));
 
   const sections = buildSections(entry, (k) => msg(k));
   const panels = [];
@@ -649,28 +602,23 @@ function openDetail(id, triggerEl = null) {
 }
 
 async function copyDetail() {
-  const entry = state.byId.get(state.detailId);
+  const entry = controller.state.catalog?.getById(controller.state.detailId);
   if (!entry) return;
   const text = formatResultText(entry.thai_name, entry.generic_name, buildSections(entry, (k) => msg(k)));
-  await navigator.clipboard?.writeText(text).catch(() => {});
-  showToast(msg('copiedNotice', 'คัดลอกข้อมูลยาแล้ว'));
+  const ok = await copyText(text);
+  if (ok) showToast(msg('copiedNotice', 'คัดลอกข้อมูลยาแล้ว'));
 }
 
 async function toggleBookmark(id) {
-  const added = !state.bookmarks.has(id);
-  if (added) state.bookmarks.add(id);
-  else state.bookmarks.delete(id);
-  await store.set(CONFIG.UI.BOOKMARKS_KEY, [...state.bookmarks]);
-  renderHeaderCount();
+  // Rendering of the star / lists happens once via onStateChange.
+  const { added } = await controller.toggleBookmark(id);
   showToast(msg(added ? 'bookmarkAdded' : 'bookmarkRemoved'));
-  if (state.detailId === id) setStarState($('#detail-star'), added);
-  else if (state.activeTab === 'bookmarks') renderBookmarks();
-  else if (state.activeTab === 'search') renderSearch($('#search-input').value);
 }
 
 function renderSettings() {
+  const prefs = controller.state.prefs;
   const scales = CONFIG.UI.FONT_SCALES;
-  const step = clampFontStep(state.prefs.fontStep);
+  const step = clampFontStep(prefs.fontStep);
   const pct = `${Math.round(scales[step] * 100)}%`;
   $('#set-font-val').textContent = pct;
   $('#preview-meta').textContent = pct;
@@ -678,20 +626,21 @@ function renderSettings() {
   $('#set-font-dec').disabled = step === 0;
   $('#set-font-inc').disabled = step === scales.length - 1;
 
-  const theme = state.prefs.theme || (state.prefs.highContrast ? 'contrast' : 'default');
-  document.body.dataset.theme = theme;
-  $$('.pp-theme-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeId === theme)));
+  document.body.dataset.theme = prefs.theme;
+  $$('.pp-theme-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeId === prefs.theme)));
+  const lang = normalizeLanguage(prefs.language);
+  $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
 
-  const fontId = state.prefs.fontFamily || CONFIG.UI.DEFAULT_FONT;
+  const fontId = prefs.fontFamily || CONFIG.UI.DEFAULT_FONT;
   document.body.dataset.font = fontId;
   $$('.pp-font-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fontId === fontId)));
 
-  const ws = state.prefs.windowSize;
+  const ws = prefs.windowSize;
   $('#set-size-val').textContent = ws?.width && ws?.height ? `${ws.width} × ${ws.height} px` : msg('windowSizeAuto', 'อัตโนมัติ');
   $('#set-size-reset').disabled = !ws;
-  $$('[data-rate]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === Number(state.prefs.ttsRate))));
+  $$('[data-rate]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === Number(prefs.ttsRate))));
 
-  const outsideOn = Boolean(state.prefs.closeOnOutsideClick);
+  const outsideOn = Boolean(prefs.closeOnOutsideClick);
   $('#set-outside-close').setAttribute('aria-pressed', String(outsideOn));
   $('#set-outside-close').textContent = outsideOn ? msg('popupToggleOn', 'เปิด') : msg('popupToggleOff', 'ปิด');
 
@@ -701,12 +650,7 @@ function renderSettings() {
 function renderConsentBanner() {
   const banner = $('#consent-banner');
   if (!banner) return;
-  banner.hidden = Boolean(state.telemetryConsent?.prompted);
-}
-
-async function refreshTelemetryUI() {
-  state.telemetryData = await getTelemetryData();
-  renderTelemetrySettings();
+  banner.hidden = Boolean(controller.state.telemetryConsent?.prompted);
 }
 
 function renderTelemetrySettings() {
@@ -716,14 +660,11 @@ function renderTelemetrySettings() {
   const preview = $('#telemetry-preview');
   if (!toggle || !summary) return;
 
-  const on = Boolean(state.telemetryConsent?.enabled);
+  const on = Boolean(controller.state.telemetryConsent?.enabled);
   toggle.setAttribute('aria-pressed', String(on));
   toggle.textContent = on ? msg('popupToggleOn', 'เปิด') : msg('popupToggleOff', 'ปิด');
 
-  const data = state.telemetryData || { missedQueries: {}, foundCounts: {}, suggestions: [] };
-  const missedCount = Object.keys(data.missedQueries || {}).length;
-  const suggestedCount = (data.suggestions || []).length;
-  const foundTotal = Object.values(data.foundCounts || {}).reduce((acc, n) => acc + (Number(n) || 0), 0);
+  const { missedCount, suggestedCount, foundTotal, hasAny } = controller.getTelemetrySummary();
   summary.textContent = msg(
     'popupTelemetrySummary',
     'ค้นไม่เจอ {missed} คำ · เสนอเพิ่มยา {suggested} รายการ · สถิติยาที่ดู {found} ครั้ง',
@@ -734,22 +675,23 @@ function renderTelemetrySettings() {
 
   if (viewBtn && preview) {
     viewBtn.textContent = msg(
-      state.telemetryPreviewOpen ? 'popupTelemetryHide' : 'popupTelemetryView',
-      state.telemetryPreviewOpen ? 'ซ่อนข้อมูล' : 'ดูข้อมูล',
+      uiState.telemetryPreviewOpen ? 'popupTelemetryHide' : 'popupTelemetryView',
+      uiState.telemetryPreviewOpen ? 'ซ่อนข้อมูล' : 'ดูข้อมูล',
     );
-    preview.hidden = !state.telemetryPreviewOpen;
-    if (state.telemetryPreviewOpen) {
-      const hasAny = missedCount > 0 || suggestedCount > 0 || foundTotal > 0;
+    preview.hidden = !uiState.telemetryPreviewOpen;
+    if (uiState.telemetryPreviewOpen) {
+      const version = ext?.runtime?.getManifest?.().version || CONFIG.VERSION;
       preview.textContent = hasAny
-        ? JSON.stringify(buildExportPayload(data, { extensionVersion: ext?.runtime?.getManifest?.().version || '0.4.0' }), null, 2)
+        ? JSON.stringify(controller.buildTelemetryExport(version), null, 2)
         : msg('popupTelemetryEmpty', 'ยังไม่มีข้อมูลที่เก็บไว้ในเครื่อง');
     }
   }
 }
 
 async function exportTelemetryJson() {
-  const data = await getTelemetryData();
-  const payload = buildExportPayload(data, { extensionVersion: ext?.runtime?.getManifest?.().version || '0.4.0' });
+  await controller.refreshTelemetry();
+  const version = ext?.runtime?.getManifest?.().version || CONFIG.VERSION;
+  const payload = controller.buildTelemetryExport(version);
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -760,28 +702,20 @@ async function exportTelemetryJson() {
   showToast(msg('popupTelemetryExported', 'ดาวน์โหลดไฟล์สถิติ JSON แล้ว'));
 }
 
-async function savePrefs() {
-  await store.set(CONFIG.UI.PREF_KEY, { ...state.prefs });
-  renderSettings();
+async function savePrefs(patch) {
+  // renderSettings() runs via onStateChange when prefs actually change.
+  await controller.updatePrefs(patch);
 }
 
 async function init() {
   applyLabels();
   buildSettingPickers();
-  applyUiTheme(localStore.getCached(UI_THEME_KEY) || DEFAULT_UI_THEME, { save: false });
+  applyUiThemeDom(userState.getCachedUiTheme() || CONFIG.UI.DEFAULT_UI_THEME);
   initSpecularTracking();
-  let db, savedBookmarks, savedHistory, savedPrefs, savedUiTheme, telemetryConsent, telemetryData;
+
   try {
-    [db, savedBookmarks, savedHistory, savedPrefs, savedUiTheme, telemetryConsent, telemetryData] = await Promise.all([
-      loadDatabase(),
-      store.get(CONFIG.UI.BOOKMARKS_KEY),
-      store.get(CONFIG.UI.HISTORY_KEY),
-      store.get(CONFIG.UI.PREF_KEY),
-      localStore.get(UI_THEME_KEY),
-      getTelemetryConsent(),
-      getTelemetryData(),
-    ]);
-  } catch (err) {
+    await controller.init();
+  } catch {
     const box = $('#bookmarks-list');
     if (box) {
       box.replaceChildren();
@@ -793,20 +727,9 @@ async function init() {
     }
     return;
   }
-  if (savedUiTheme) applyUiTheme(savedUiTheme, { save: false });
-  state.entries = db.entries;
-  state.categories = db.categories;
-  state.byId = new Map(db.entries.map((e) => [e.id, e]));
-  state.index = buildIndex(db.entries);
-  state.bookmarks = new Set(Array.isArray(savedBookmarks) ? savedBookmarks : []);
-  state.history = Array.isArray(savedHistory) ? savedHistory : [];
-  state.telemetryConsent = telemetryConsent;
-  state.telemetryData = telemetryData;
-  if (savedPrefs && typeof savedPrefs === 'object') {
-    state.prefs = { ...state.prefs, ...savedPrefs };
-    if (!savedPrefs.theme && savedPrefs.highContrast) state.prefs.theme = 'contrast';
-  }
 
+  await applyLanguage(controller.state.prefs.language, { rerender: false });
+  applyUiThemeDom(controller.state.uiTheme);
   renderHeaderCount();
   renderConsentBanner();
   renderQuickSymptoms();
@@ -816,23 +739,19 @@ async function init() {
   setTab(['bookmarks', 'search', 'settings'].includes(hashTab) ? hashTab : 'bookmarks');
 
   $('#pp-ui-theme-toggle')?.addEventListener('click', () => {
-    applyUiTheme(state.uiTheme === 'liquid-glass' ? 'classic' : 'liquid-glass', { save: true });
+    applyUiTheme(controller.state.uiTheme === 'liquid-glass' ? 'classic' : 'liquid-glass', { save: true });
+  });
+  $$('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => savePrefs({ language: btn.dataset.lang }));
   });
   $$('[data-ui-theme]').forEach((btn) => {
     btn.addEventListener('click', () => applyUiTheme(btn.dataset.uiTheme, { save: true }));
   });
-  if (ext?.storage?.onChanged) {
-    ext.storage.onChanged.addListener((changes, area) => {
-      if (area === 'local' && changes[UI_THEME_KEY]?.newValue) {
-        applyUiTheme(changes[UI_THEME_KEY].newValue, { save: false });
-      }
-    });
-  }
 
   const navBtns = $$('.pp-nav-btn');
   navBtns.forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
   $('#pp-nav').addEventListener('keydown', (e) => {
-    const activeIdx = Math.max(0, navBtns.findIndex((b) => b.dataset.tab === state.activeTab));
+    const activeIdx = Math.max(0, navBtns.findIndex((b) => b.dataset.tab === uiState.activeTab));
     handleTablistKey(e, navBtns, activeIdx, (idx, opts) => setTab(navBtns[idx].dataset.tab, opts));
   });
   $('#search-input').addEventListener('input', (e) => renderSearch(e.target.value));
@@ -840,52 +759,54 @@ async function init() {
     if (e.key === 'Enter') renderSearch(e.target.value, { commitMissed: true });
   });
   $('#search-clear').addEventListener('click', () => { $('#search-input').value = ''; renderSearch(''); $('#search-input').focus(); });
-  $('#cat-select').addEventListener('change', (e) => { state.activeCat = e.target.value; renderSearch($('#search-input').value); });
-  $('#btn-clear-history').addEventListener('click', async () => { state.history = []; await store.set(CONFIG.UI.HISTORY_KEY, []); renderBookmarks(); });
+  $('#cat-select').addEventListener('change', (e) => { controller.setCategory(e.target.value); renderSearch($('#search-input').value); });
+  $('#btn-clear-history').addEventListener('click', () => controller.clearHistory());
 
   $('#consent-allow')?.addEventListener('click', async () => {
-    state.telemetryConsent = await setTelemetryConsent({ enabled: true, prompted: true });
+    await controller.setConsent(true, true);
     renderConsentBanner();
     renderTelemetrySettings();
   });
   $('#consent-decline')?.addEventListener('click', async () => {
-    state.telemetryConsent = await setTelemetryConsent({ enabled: false, prompted: true });
+    await controller.setConsent(false, true);
     renderConsentBanner();
     renderTelemetrySettings();
   });
   $('#set-telemetry-optin')?.addEventListener('click', async () => {
-    state.telemetryConsent = await setTelemetryConsent({ enabled: !state.telemetryConsent.enabled, prompted: true });
+    await controller.setConsent(!controller.state.telemetryConsent.enabled, true);
     renderConsentBanner();
     renderTelemetrySettings();
   });
   $('#btn-telemetry-view')?.addEventListener('click', async () => {
-    state.telemetryPreviewOpen = !state.telemetryPreviewOpen;
-    await refreshTelemetryUI();
+    uiState.telemetryPreviewOpen = !uiState.telemetryPreviewOpen;
+    await controller.refreshTelemetry();
   });
   $('#btn-telemetry-export')?.addEventListener('click', exportTelemetryJson);
   $('#btn-telemetry-clear')?.addEventListener('click', async () => {
-    state.telemetryData = await clearTelemetryData();
-    lastLoggedMissed = '';
+    await controller.clearTelemetry();
     renderTelemetrySettings();
     showToast(msg('popupTelemetryCleared', 'ล้างข้อมูลสถิติและคำเสนอเพิ่มยาในเครื่องแล้ว'));
   });
 
-  $('#detail-back').addEventListener('click', () => setTab(state.activeTab, { restoreFocus: true }));
+  $('#detail-back').addEventListener('click', () => setTab(uiState.activeTab, { restoreFocus: true }));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.detailId) {
+    if (e.key === 'Escape' && controller.state.detailId) {
       e.preventDefault();
-      setTab(state.activeTab, { restoreFocus: true });
+      setTab(uiState.activeTab, { restoreFocus: true });
     }
   });
-  $('#detail-star').addEventListener('click', () => state.detailId && toggleBookmark(state.detailId));
+  $('#detail-star').addEventListener('click', () => controller.state.detailId && toggleBookmark(controller.state.detailId));
   $('#detail-copy').addEventListener('click', copyDetail);
-  $('#detail-speak').addEventListener('click', () => state.detailId && speakEntry(state.byId.get(state.detailId)));
+  $('#detail-speak').addEventListener('click', () => {
+    const entry = controller.state.catalog?.getById(controller.state.detailId);
+    if (entry) speakEntry(entry);
+  });
 
-  $('#set-font-dec').addEventListener('click', () => { state.prefs.fontStep = clampFontStep(state.prefs.fontStep - 1); savePrefs(); });
-  $('#set-font-inc').addEventListener('click', () => { state.prefs.fontStep = clampFontStep(state.prefs.fontStep + 1); savePrefs(); });
-  $('#set-size-reset').addEventListener('click', () => { state.prefs.windowSize = null; savePrefs(); });
-  $$('[data-rate]').forEach((b) => b.addEventListener('click', () => { state.prefs.ttsRate = Number(b.dataset.rate); savePrefs(); }));
-  $('#set-outside-close').addEventListener('click', () => { state.prefs.closeOnOutsideClick = !state.prefs.closeOnOutsideClick; savePrefs(); });
+  $('#set-font-dec').addEventListener('click', () => savePrefs({ fontStep: controller.state.prefs.fontStep - 1 }));
+  $('#set-font-inc').addEventListener('click', () => savePrefs({ fontStep: controller.state.prefs.fontStep + 1 }));
+  $('#set-size-reset').addEventListener('click', () => savePrefs({ windowSize: null }));
+  $$('[data-rate]').forEach((b) => b.addEventListener('click', () => savePrefs({ ttsRate: Number(b.dataset.rate) })));
+  $('#set-outside-close').addEventListener('click', () => savePrefs({ closeOnOutsideClick: !controller.state.prefs.closeOnOutsideClick }));
 }
 
 init();
