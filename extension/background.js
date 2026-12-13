@@ -81,7 +81,12 @@ const controller = createBackgroundController({
   browser: chromeBrowserAdapter,
 });
 
-chrome.runtime.onInstalled.addListener(() => controller.setupContextMenu());
+chrome.runtime.onInstalled.addListener((details) => {
+  controller.setupContextMenu();
+  if (details?.reason === 'install') {
+    chrome.tabs?.create?.({ url: chrome.runtime.getURL('welcome.html') });
+  }
+});
 chrome.runtime.onStartup.addListener(() => controller.setupContextMenu());
 
 chrome.runtime.onMessage?.addListener((message, _sender, sendResponse) => {

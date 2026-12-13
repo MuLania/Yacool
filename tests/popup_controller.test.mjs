@@ -135,8 +135,8 @@ test('PopupController debounces missed queries, records detail views, and manage
   assert.equal(res.ok, true);
   assert.equal(controller.getTelemetrySummary().suggestedCount, 1);
 
-  const exported = controller.buildTelemetryExport('0.6.1');
-  assert.equal(exported.extensionVersion, '0.6.1');
+  const exported = controller.buildTelemetryExport('1.0.0');
+  assert.equal(exported.extensionVersion, '1.0.0');
   assert.equal(exported.suggestions[0].query, 'วิตามินซี 500 มก.');
 
   await controller.clearTelemetry();

@@ -82,6 +82,9 @@ export function normalizeDatabase(raw) {
       lastUpdated: raw.last_updated ?? '',
       status: raw.status ?? 'published',
     },
+    sources: Array.isArray(raw.sources)
+      ? raw.sources.filter((s) => s && typeof s.id === 'string' && typeof s.name === 'string')
+      : [],
     categories: Array.isArray(raw.categories) ? raw.categories : [],
     entries,
   };
@@ -121,7 +124,7 @@ export function formatResultText(title, subtitle, sections) {
   return lines.join('\n');
 }
 
-function toCardResult({ entry, matchType }, getMessage) {
+function toCardResult({ entry, matchType }, getMessage, getSources) {
   const sections = buildSections(entry, getMessage);
   const subtitle = entry.generic_name ?? '';
   return {
@@ -131,6 +134,7 @@ function toCardResult({ entry, matchType }, getMessage) {
     safetyTag: entry.safety_tag ?? null,
     matchType,
     sections,
+    references: getSources(entry.references),
     copyText: formatResultText(entry.thai_name, subtitle, sections),
   };
 }
@@ -164,16 +168,21 @@ export function createCatalog(rawOrNormalized) {
     ? rawOrNormalized
     : normalizeDatabase(rawOrNormalized);
   const byId = new Map(db.entries.map((entry) => [entry.id, entry]));
+  const sourcesById = new Map((db.sources || []).map((source) => [source.id, source]));
   const index = buildIndex(db.entries);
+  const getSources = (refIds) => (Array.isArray(refIds) ? refIds.map((id) => sourcesById.get(id)).filter(Boolean) : []);
 
   return {
     meta: db.meta,
+    sources: db.sources || [],
     categories: db.categories,
     entries: db.entries,
 
     getById(id) {
       return byId.get(id) ?? null;
     },
+
+    getSources,
 
     search(query, options = {}) {
       return searchIndex(query, index, { ...DEFAULT_SEARCH_OPTIONS, ...options });
@@ -185,7 +194,7 @@ export function createCatalog(rawOrNormalized) {
         payloadVersion: PAYLOAD_VERSION,
         query: String(selectionText ?? '').trim().slice(0, CONFIG.SEARCH.MAX_QUERY_LENGTH),
         matchMode,
-        results: results.map((r) => toCardResult(r, getMessage)),
+        results: results.map((r) => toCardResult(r, getMessage, getSources)),
         meta: db.meta,
         strings: collectStrings(getMessage),
         ui: uiSettings(),

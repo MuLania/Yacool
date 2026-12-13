@@ -1,104 +1,68 @@
-# Yacool — ส่วนขยาย Chrome ค้นหาข้อมูลยาสามัญประจำบ้าน
+# Yacool v1.0.0 — ค้นหาข้อมูลยาและอาการเบื้องต้น (Chrome / Edge Extension & Mobile PWA)
 
-คลุมดำชื่อยาบนหน้าเว็บใดก็ได้ → คลิกขวา → **“ค้นหาข้อมูลยาด้วย Yacool”** แล้วจะมีหน้าต่างการ์ดขึ้นมาบนหน้าเว็บเดิม (ไม่เปิดแท็บใหม่)
-บอก **สรรพคุณ · วิธีรับประทาน/วิธีใช้ · ข้อควรระวัง** พร้อมปุ่มสำหรับผู้สูงอายุ: ขยาย/ลดตัวอักษร (A+ / A−), โหมดความคมชัดสูง และอ่านออกเสียงภาษาไทย
+คลุมดำชื่อยาบนหน้าเว็บใดก็ได้ → คลิกขวา → **“ค้นหาข้อมูลยาด้วย Yacool”** (หรือกด `Alt+Shift+Y`) เพื่อเปิดการ์ดข้อมูลยาบนหน้าเว็บเดิมทันที — หรือเปิดใช้งานผ่าน **Mobile/Web PWA** บนมือถือ Android & iOS แบบ **ออฟไลน์ 100%**
 
-> [!WARNING]
-> ฐานข้อมูลตอนนี้เป็น **ฉบับร่าง 9 รายการ** (จากไฟล์ “ข้อมูลยา”) และ **ยังไม่ผ่านการตรวจทานโดยเภสัชกร** ต้องให้เภสัชกรตรวจก่อนนำไปเผยแพร่หรือให้ผู้ใช้จริงทดลอง
+แสดง **สรรพคุณ · วิธีรับประทาน/วิธีใช้ · ข้อควรระวัง · เมื่อลืมยา · แหล่งอ้างอิง** พร้อมฟีเจอร์เพื่อการเข้าถึงสำหรับบุคคลทั่วไปและผู้สูงอายุ: ขยาย/ลดตัวอักษร (A+ / A−), 5 ธีมสี (รวมโหมดคมชัดสูง WCAG AAA), 4 ฟอนต์ภาษาไทย, อ่านออกเสียงสองภาษา (ไทย/อังกฤษ), ค้นหาด้วยเสียงพูด (Voice Search), และสลับภาษา UI ไทย (ค่าเริ่มต้น) / English
 
-## ติดตั้งเพื่อทดสอบ (Unpacked)
+> [!NOTE]
+> ฐานข้อมูลปัจจุบันมี **575 รายการ** (ยา 485 รายการ + คำศัพท์ทางการแพทย์ 90 รายการ) สังเคราะห์จาก Mahidol DIC, กองยา อย. และแนวทาง RDU กระทรวงสาธารณสุข — เป็นข้อมูลอ้างอิงเบื้องต้นเพื่อการศึกษา ไม่ใช่การวินิจฉัยหรือสั่งจ่ายยา โปรดอ่านฉลากหรือปรึกษาแพทย์และเภสัชกรก่อนใช้ยา
 
-1. เปิด `chrome://extensions` แล้วเปิด **Developer mode** (มุมขวาบน)
-2. กด **Load unpacked** แล้วเลือกโฟลเดอร์ `extension/` (ไม่ใช่โฟลเดอร์ราก)
-3. เปิดเว็บใดก็ได้ หรือไฟล์ [tests/manual_test_page.html](tests/manual_test_page.html)
-   (ถ้าเปิดเป็นไฟล์ ต้องเปิด “Allow access to file URLs” ในหน้า Details ของส่วนขยาย ไม่เช่นนั้นการ์ดจะเปิดเป็นหน้าต่างเล็กแทน)
-4. คลุมดำชื่อยา เช่น `พาราเซตามอล` → คลิกขวา → **ค้นหาข้อมูลยาด้วย Yacool** หรือกด **Alt+Shift+Y**
+## ช่องทางการใช้งานและติดตั้ง (ฟรี 3 ช่องทาง)
 
-หลังแก้โค้ด ให้กดปุ่ม ↻ (Reload) ของส่วนขยายในหน้า `chrome://extensions` แล้วรีเฟรชหน้าเว็บที่ทดสอบ
+1. **Mobile / Web PWA (Android & iOS — GitHub Pages):** เปิดโฟลเดอร์ `docs/` ผ่าน GitHub Pages → กด “เพิ่มลงหน้าจอหลัก” เพื่อใช้งานออฟไลน์, รองรับปุ่มวางคำค้น, ค้นหาด้วยเสียง, และ **Android Share Target** (`?q=ชื่อยา`)
+2. **Microsoft Edge Add-ons (ติดตั้งคลิกเดียวฟรี):** แพ็กไฟล์ด้วย `npm run pack` → อัปโหลด `dist/yacool-v1.0.0-chrome-edge.zip` (ดูคู่มือใน [STORE_LISTING.md](STORE_LISTING.md) และ [PRIVACY_POLICY.md](PRIVACY_POLICY.md))
+3. **Chrome (Load Unpacked / GitHub Releases `.zip`):**
+   1. เปิด `chrome://extensions` แล้วเปิด **Developer mode** (มุมขวาบน)
+   2. กด **Load unpacked** แล้วเลือกโฟลเดอร์ `extension/` (หรือโฟลเดอร์ที่แตกจากไฟล์ `.zip`)
+   3. หลังติดตั้งครั้งแรก หน้า [welcome.html](extension/welcome.html) จะเปิดขึ้นเพื่อแนะนำวิธีใช้และให้ลองคลุมดำคำว่า `พาราเซตามอล` ได้ทันที
 
-## โครงสร้างโปรเจกต์
+## โครงสร้างโปรเจกต์ (Zero-Build 100%)
 
 ```
-extension/                    ← โฟลเดอร์ที่โหลดเข้า Chrome
-  manifest.json               Manifest V3, สิทธิ์: contextMenus, activeTab, scripting, storage
-  background.js               Service worker: เมนูคลิกขวา, คีย์ลัด, ค้นหา, ส่งผลไปให้ content.js
-  content.js                  วาดการ์ดบนหน้าเว็บ (Shadow DOM), A+/A−, คมชัดสูง, อ่านออกเสียง
-  styles.css                  สไตล์ของการ์ด (โหลดเข้า Shadow DOM เท่านั้น)
-  viewer.html / viewer.js     หน้าต่างสำรอง เมื่อหน้าเว็บนั้นห้ามแทรกสคริปต์ (เช่น chrome://)
-  src/config.js               ค่าตั้งทั้งหมดที่น่าจะเปลี่ยนในอนาคต (หัวข้อการ์ด, เกณฑ์ค้นหา, ขนาดตัวอักษร)
-  src/search.js               Search logic (ฟังก์ชันล้วน ทดสอบด้วย Node ได้)
-  src/catalog.js              โหลด + ตรวจเวอร์ชัน + แคช index + สร้างข้อมูลที่ส่งให้การ์ด
-  src/user_state.js           จัดการค่าตั้ง บุ๊กมาร์ก ประวัติ และธีมผ่าน StorageAdapter เดียว
-  src/background_controller.js ตรรกะการค้นหาและส่งข้อความของ background worker (รับ adapter ได้)
-  data/drugs_database.json    ฐานข้อมูลยา
-  data/drugs_database.schema.json  JSON Schema ของฐานข้อมูล
-  _locales/th, _locales/en    ข้อความทุกคำบน UI (แก้คำได้โดยไม่แตะโค้ด)
-  icons/                      ไอคอน 16 / 48 / 128 px
-design/                       ต้นแบบ UI (prototype.html), ภาพ mockup, DESIGN.md
-scripts/                      สคริปต์ตรวจฐานข้อมูล, ตรวจคอนทราสต์, สร้างไอคอน, สร้างข้อมูล prototype
-tests/                        Unit test ของการค้นหา + หน้าทดสอบด้วยมือ
+extension/                         ← ซอร์สหลักของ Chrome/Edge Extension (Manifest V3)
+  manifest.json                    Manifest V3, สิทธิ์: contextMenus, activeTab, scripting, storage
+  background.js                    Service worker: เชื่อม Chrome events เข้า BackgroundController
+  content.js                       การ์ดบนหน้าเว็บ (closed Shadow DOM), A+/A−, 5 ธีม, อ่านออกเสียง
+  popup.html / popup.js / popup.css หน้าต่าง Popup หลัก (Bookmarks, Search, Voice, Settings)
+  welcome.html / welcome.js        หน้าต้อนรับเมื่อติดตั้งครั้งแรกพร้อมพื้นที่ทดลองใช้งานจริง
+  viewer.html / viewer.js          หน้าต่างสำรองเมื่อหน้าเว็บห้ามแทรกสคริปต์ (เช่น chrome://)
+  src/config.js                    ค่าตั้งส่วนกลาง (เวอร์ชัน, เกณฑ์ค้นหา, ธีม, ฟอนต์, messages)
+  src/catalog.js                   DrugCatalog: normalize, single cache, byId, sources, payloads
+  src/search.js                    Search & symptom-ranking engine (pure functions)
+  src/user_state.js                UserState + StorageAdapter (browser / memory / remote SW)
+  src/background_controller.js     BackgroundController (single-writer state & lookup orchestration)
+  src/popup_controller.js          PopupController (DOM-free popup state & telemetry summary)
+  src/read_aloud.js                ReadAloud (Web Speech API + clipboard fallback)
+  src/voice_search.js              VoiceSearch (Web SpeechRecognition wrapper)
+  src/i18n.js                      ตัวโหลดภาษา UI (เริ่มต้นภาษาไทยเสมอ + สลับไทย/อังกฤษ)
+  src/telemetry.js                 สถิติ Opt-in กรอง PII + คำเสนอเพิ่มยา (CORS-safe POST)
+  data/drugs_database.json         ฐานข้อมูลยาและคำศัพท์ 575 รายการ (schema 1.1.0)
+  _locales/th, _locales/en         ข้อความ UI สองภาษา
+docs/                              ← Mobile/Web PWA (สร้างอัตโนมัติจาก extension/ ด้วย npm run pwa)
+backend/google-apps-script/        ← โค้ด Code.gs + คู่มือรับคำเสนอเพิ่มยาและสถิติลง Google Sheets
+scripts/                           ← สคริปต์ตรวจฐานข้อมูล, ตรวจคอนทราสต์, build PWA, แพ็ก .zip
+tests/                             ← Node unit tests + Headless Chrome UI & Popup E2E self-tests
 ```
 
-ภาพรวมการทำงาน:
-
-```mermaid
-sequenceDiagram
-    participant U as ผู้ใช้
-    participant BG as background.js
-    participant DB as drugs_database.json
-    participant CS as content.js (การ์ด)
-    U->>BG: คลุมดำ + คลิกขวา "ค้นหาข้อมูลยาด้วย Yacool"
-    BG->>DB: โหลดครั้งแรก แล้วเก็บ index ไว้ในหน่วยความจำ
-    BG->>BG: search(ข้อความที่คลุมดำ)
-    BG->>CS: executeScript(content.js) + sendMessage(ผลลัพธ์, ข้อความ UI, CSS)
-    CS->>U: แสดงการ์ดใกล้ข้อความที่คลุมดำ
-    Note over BG,CS: ถ้าหน้านั้นแทรกสคริปต์ไม่ได้ → เปิด viewer.html เป็นหน้าต่างเล็กแทน
-```
-
-## คำสั่งสำหรับนักพัฒนา (ต้องมี Node 18+, Python + Pillow สำหรับไอคอน)
+## คำสั่งสำหรับนักพัฒนา (ต้องมี Node 18+, ไม่มี npm dependencies)
 
 | คำสั่ง | ทำอะไร |
 |---|---|
-| `npm run check` | ตรวจฐานข้อมูล + คอนทราสต์สี + unit test ทั้งหมด |
-| `npm run validate` | ตรวจ `drugs_database.json` (ไวยากรณ์, ฟิลด์ที่จำเป็น, id ซ้ำ, หมวดหมู่, ค้นหาด้วยชื่อตัวเองเจอไหม) |
-| `npm test` | Unit test ของ search logic |
-| `npm run contrast` | ตารางคอนทราสต์สีตาม WCAG |
-| `npm run prototype` | สร้าง `design/prototype-data.js` ใหม่จากฐานข้อมูลจริง (รันทุกครั้งที่แก้ข้อมูล/CSS/ข้อความ) |
-| `npm run icons` | สร้างไอคอนใหม่ |
+| `npm run check` | รันชุดตรวจครบทั้งหมด (`validate` + `contrast` + `prototype --check` + `pwa --check` + `test`) |
+| `npm run ui-test` | รัน UI self-test (`content.js`) และ Popup/PWA E2E self-test ใน Headless Chrome |
+| `npm run pwa` | ซิงค์ไฟล์จาก `extension/` ไปสร้าง Mobile/Web PWA ใน `docs/` |
+| `npm run pack` | แพ็ก `extension/` เป็น `dist/yacool-v1.0.0-chrome-edge.zip` พร้อม SHA-256 |
+| `npm run validate` | ตรวจความถูกต้องของ `drugs_database.json` ทั้ง 575 รายการ |
+| `npm run contrast` | ตรวจอัตราส่วนคอนทราสต์จาก CSS จริง (Classic + Liquid Glass + alpha compositing) |
+| `npm run prototype` | สร้าง `design/prototype-data.js` ใหม่จากฐานข้อมูลและ CSS ล่าสุด |
+| `npm test` | รัน Node unit tests ทั้งหมด |
 
-ไม่มี dependency ภายนอก ไม่ต้อง `npm install`
+## Backend รับคำเสนอเพิ่มยาและสถิติ Opt-in
 
-## การอัปเดตในอนาคต (ออกแบบเผื่อไว้แล้ว)
-
-| อยากทำ | แก้ที่ไหน |
-|---|---|
-| เพิ่ม/แก้ยา | `extension/data/drugs_database.json` แล้วรัน `npm run check` |
-| เพิ่มคำศัพท์ทางการแพทย์ | เพิ่ม entry `"type": "term"` พร้อมฟิลด์ `definition` (การ์ดแสดงหัวข้อ “ความหมาย” ให้อัตโนมัติ) |
-| เพิ่มหัวข้อใหม่บนการ์ด เช่น “ผลข้างเคียง” | เพิ่มฟิลด์ในฐานข้อมูล + 1 บรรทัดใน `SECTIONS` ของ `src/config.js` + ข้อความใน `_locales` |
-| เปลี่ยนคำบน UI / เมนูคลิกขวา | `extension/_locales/th/messages.json` |
-| ปรับเกณฑ์การค้นหา / ขนาดตัวอักษร / ความเร็วเสียงอ่าน | `extension/src/config.js` |
-| เปลี่ยนโครงสร้างฐานข้อมูลแบบไม่เข้ากับของเดิม | เพิ่ม `schema_version` เป็น 2.x.x และเพิ่ม 2 ใน `SUPPORTED_SCHEMA_MAJOR` พร้อมโค้ดแปลงใน `src/catalog.js` |
-| ดึงข้อมูลจาก API ภายนอก | แก้ `loadCatalog()` ใน `src/catalog.js` (มี `invalidateCatalog()` ไว้ล้างแคชแล้ว) และเพิ่ม `host_permissions` |
-| เชื่อมต่อปลายทางรับคำเสนอเพิ่มยาและสถิติ Opt-in | ตั้งค่า `TELEMETRY.ENDPOINT_URL` ใน `src/config.js` (รองรับ Cloudflare Worker / Supabase / Google Apps Script — ดูโครงสร้าง JSON payload ใน `src/telemetry.js`) หากเว้นว่างไว้ ระบบจะเก็บในเครื่องและกดส่งออก JSON จากหน้าตั้งค่าได้ทันที |
-
-กติกาคำค้นใน `keywords`, `exact_keywords` และ `symptoms`:
-- `keywords` — เจอได้ทั้งเมื่อคลุมดำตรงทั้งคำ หรือเมื่อคำนั้นอยู่ในข้อความที่คลุมดำ (เช่น “ควรรับประทาน**มะขามแขก**ก่อนนอน”)
-- `exact_keywords` — คำสั้นหรือกำกวม จะเจอเฉพาะเมื่อคลุมดำตรงทั้งคำ (เช่น `พารา` เพื่อไม่ให้ไปจับคำว่า “ยางพารา”)
-- `symptoms` — คำอาการที่คัดกรองแล้วสำหรับค้นหาตามอาการ (ใช้เฉพาะเมื่อไม่พบชื่อยา, เรียงยาสามัญประจำบ้านขึ้นก่อน, และห้ามใส่ในยาควบคุมพิเศษ `safety_tag: "controlled"`)
-- การเทียบคำไม่สนตัวพิมพ์เล็ก-ใหญ่ ช่องว่าง เครื่องหมายวรรคตอน ตัวเลขไทย และอักขระล่องหน
+ระบบทำงานแบบออฟไลน์ 100% เป็นค่าเริ่มต้น (ดู/ส่งออก JSON จากหน้าตั้งค่าได้ทันที) หากต้องการเชื่อมรับข้อมูลจริงลง Google Sheets ฟรี ดูขั้นตอน 5 นาทีได้ที่ [backend/google-apps-script/README.md](backend/google-apps-script/README.md)
 
 ## เสียงอ่านภาษาไทย
 
-การอ่านออกเสียงใช้ Web Speech API (`speechSynthesis`) ซึ่งใช้เสียงที่ติดตั้งในเครื่อง
-บน Windows ต้องมีเสียงภาษาไทย (เช่น *Microsoft Pattara*): **Settings → Time & language → Language & region → เพิ่มภาษาไทย → ติ๊ก Speech/Text-to-speech**
-ถ้าไม่มี การ์ดจะแจ้งเตือนให้ทราบ
+การอ่านออกเสียงใช้ Web Speech API (`speechSynthesis`) ของระบบปฏิบัติการ บน Windows สามารถติดตั้งเสียงภาษาไทย (*Microsoft Pattara*) ได้ที่ **Settings → Time & language → Language & region → เพิ่มภาษาไทย → ติ๊ก Speech/Text-to-speech**
 
-## สถานะตาม To-do list
-
-- [x] ลำดับที่ 1 — ฐานข้อมูล JSON + schema + ตัวตรวจ (ร่าง 9 รายการ จากไฟล์ข้อมูลยา)
-- [x] ลำดับที่ 2 — ต้นแบบ UI (`design/prototype.html`, ภาพใน `design/mockups/`, `design/DESIGN.md`) + ไอคอน 16/48/128
-- [x] ลำดับที่ 3 — Manifest V3, service worker, เมนูคลิกขวา, search logic, content script (Git repo ในเครื่องสร้างไว้แล้ว ยังไม่ได้ push ขึ้น GitHub)
-- [x] ลำดับที่ 4 — CSS ใน Shadow DOM, A+/A−, โหมดคมชัดสูง, อ่านออกเสียง/หยุด
-- [ ] ลำดับที่ 5–6 — ข้ามตามที่ระบุใน To-do list
-
-แหล่งอ้างอิงเนื้อหา: สำนักงานคณะกรรมการอาหารและยา (อย.) และคลังความรู้ด้านยา คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล
+แหล่งอ้างอิงเนื้อหา: คลังข้อมูลยา คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล (Mahidol DIC), กองยา สำนักงานคณะกรรมการอาหารและยา (อย.) และแนวทางการใช้ยาอย่างสมเหตุผล (RDU) กระทรวงสาธารณสุข

@@ -134,7 +134,7 @@ test('negation statements and short unrelated substrings do not trigger false sy
   assert.ok(!ids('เกาต์เฉียบพลัน').includes('allopurinol'), 'allopurinol must not match acute gout pain');
   assert.ok(!ids('ไอแห้ง').includes('losartan'), 'losartan must not match dry cough');
   assert.deepEqual(ids('ไอแห้ง'), ['dextromethorphan'], 'dry cough must not pull in mucolytics');
-  assert.deepEqual(ids('ท้องเสีย'), ['ors', 'loperamide'], 'acute diarrhea must not pull in routine antibiotics');
+  assert.deepEqual(ids('ท้องเสีย'), ['ors', 'activated-charcoal', 'loperamide'], 'acute diarrhea must not pull in routine antibiotics');
   assert.deepEqual(ids('ปวดหลัง'), ['tolperisone', 'orphenadrine-paracetamol'], 'backache must not match post-op pain (ปวดหลังผ่าตัด)');
   assert.ok(!ids('ลมพิษ').includes('hydrocortisone-1-cream'), 'urticaria (ลมพิษ) should match oral antihistamines, not topical hydrocortisone');
   assert.deepEqual(ids('ไอโฟน'), [], 'short symptom "ไอ" must not match inside "ไอโฟน"');

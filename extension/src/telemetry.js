@@ -369,9 +369,12 @@ export async function flushTelemetry({
     };
 
     try {
+      // Use text/plain so browsers treat POST as a CORS simple request
+      // (works with Google Apps Script Web Apps from both Extension & PWA
+      // without triggering an OPTIONS preflight or extra host_permissions).
       const response = await fetchImpl(endpointUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
       });
       if (!response?.ok) return { synced: false, reason: `http_${response?.status ?? 'err'}` };

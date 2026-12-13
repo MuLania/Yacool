@@ -1009,6 +1009,19 @@
   margin-top: 0.15em;
 }
 
+.yc-meta-sources {
+  margin-top: 0.7em;
+  font-size: 0.76em;
+  line-height: 1.45;
+  color: var(--yc-muted);
+}
+
+.yc-meta-updated {
+  margin-top: 0.35em;
+  font-size: 0.9em;
+  opacity: 0.88;
+}
+
 /* ------------------------------------------- bottom-left floating dock */
 .yc-dock {
   position: absolute;

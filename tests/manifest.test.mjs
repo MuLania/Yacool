@@ -67,7 +67,11 @@ test('all files referenced by manifest.json and runtime exist', async () => {
     'popup.js',
     'viewer.html',
     'viewer.js',
+    'welcome.html',
+    'welcome.js',
     'theme-init.js',
+    'src/i18n.js',
+    'src/voice_search.js',
     ...CONFIG.UI.FONTS.flatMap((f) =>
       f.weights.flatMap((w) => [
         `fonts/${f.slug}-thai-${w}-normal.woff2`,

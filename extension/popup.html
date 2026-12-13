@@ -72,11 +72,15 @@
 
       <!-- Tab 2: Search & Category Browser -->
       <section class="pp-view" id="view-search" role="tabpanel" aria-labelledby="tab-search" hidden>
-        <div class="pp-search-wrap">
-          <label class="pp-sr-only" for="search-input" id="lbl-search-input">ค้นหายา</label>
-          <span class="pp-search-icon" aria-hidden="true">🔍</span>
-          <input type="search" id="search-input" class="pp-input" autocomplete="off" />
-          <button type="button" class="pp-clear-btn" id="search-clear" hidden aria-label="ล้างคำค้นหา">✕</button>
+        <div class="pp-search-row">
+          <div class="pp-search-wrap">
+            <label class="pp-sr-only" for="search-input" id="lbl-search-input">ค้นหายา</label>
+            <span class="pp-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="search-input" class="pp-input" autocomplete="off" />
+            <button type="button" class="pp-clear-btn" id="search-clear" hidden aria-label="ล้างคำค้นหา">✕</button>
+          </div>
+          <button type="button" class="pp-btn pp-icon-btn" id="search-voice" hidden aria-pressed="false" aria-label="ค้นหาด้วยเสียงพูด" title="ค้นหาด้วยเสียงพูด">🎤</button>
+          <button type="button" class="pp-btn pp-paste-btn" id="search-paste" hidden aria-label="วางคำค้น" title="วางคำค้น">📋 วาง</button>
         </div>
         <div class="pp-symptom-wrap">
           <div class="pp-symptom-head" id="lbl-quick-symptoms">อาการยอดฮิต</div>
@@ -178,6 +182,7 @@
         </div>
 
         <p class="pp-hint" id="settings-hint"></p>
+        <p class="pp-app-meta" id="settings-app-meta"></p>
       </section>
 
       <!-- Drug Detail View -->
@@ -187,6 +192,7 @@
           <div class="pp-detail-actions">
             <button type="button" class="pp-btn" id="detail-speak" aria-pressed="false">🔊 ฟังเสียง</button>
             <button type="button" class="pp-btn" id="detail-copy">คัดลอก</button>
+            <button type="button" class="pp-btn" id="detail-share">แชร์</button>
             <button type="button" class="pp-btn pp-star" id="detail-star" aria-pressed="false" aria-label="บันทึกยานี้ไว้ดูภายหลัง">☆</button>
           </div>
         </div>

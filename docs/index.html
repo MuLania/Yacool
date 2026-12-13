@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="th" data-theme="liquid-glass">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Yacool</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <meta name="theme-color" content="#0f4c81" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Yacool" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon128.png" />
+    <link rel="stylesheet" href="pwa.css" />
+  </head>
+  <body class="pwa-mode" data-theme="default" data-font="plex">
+    <!-- Ambient background mesh orbs (visible only in Liquid Glass mode) -->
+    <div class="pp-ambient" aria-hidden="true">
+      <span class="pp-orb pp-orb-1"></span>
+      <span class="pp-orb pp-orb-2"></span>
+      <span class="pp-orb pp-orb-3"></span>
+    </div>
+
+    <header class="pp-header">
+      <div class="pp-brand">
+        <img class="pp-logo" src="icons/icon48.png" alt="" width="28" height="28" />
+        <div class="pp-brand-text">
+          <span>Yacool</span>
+          <small class="pp-brand-sub" id="pp-db-count">125 รายการ</small>
+        </div>
+      </div>
+      <div class="pp-header-actions">
+        <button type="button" class="pp-ui-toggle" id="pp-ui-theme-toggle" aria-pressed="true" aria-label="Switch UI Style: Liquid Glass / Classic" data-lg-tip="สลับ Liquid Glass / Classic">
+          <span class="pp-ui-toggle-dot" aria-hidden="true"></span>
+          <span class="pp-ui-toggle-label" id="pp-ui-theme-label">Liquid Glass</span>
+        </button>
+        <span class="pp-count" id="pp-bookmark-count" aria-label="ยาที่บันทึกไว้ 0 รายการ">★ 0</span>
+      </div>
+    </header>
+    <div class="pwa-banner" id="pwa-install-banner" hidden>
+      <span>ติดตั้ง Yacool ไว้บนหน้าจอหลักเพื่อใช้งานออฟไลน์</span>
+      <div class="pwa-banner-actions">
+        <button type="button" class="pp-btn pp-btn-primary" id="pwa-install-btn">ติดตั้ง</button>
+        <button type="button" class="pp-btn" id="pwa-install-dismiss" aria-label="ปิด">✕</button>
+      </div>
+    </div>
+
+    <nav class="pp-nav" id="pp-nav" role="tablist" aria-label="เมนูหลัก Yacool">
+      <button type="button" class="pp-nav-btn" role="tab" data-tab="bookmarks" aria-selected="true" aria-controls="view-bookmarks" tabindex="0" id="tab-bookmarks">ที่บันทึกไว้</button>
+      <button type="button" class="pp-nav-btn" role="tab" data-tab="search" aria-selected="false" aria-controls="view-search" tabindex="-1" id="tab-search">ค้นหายา</button>
+      <button type="button" class="pp-nav-btn" role="tab" data-tab="settings" aria-selected="false" aria-controls="view-settings" tabindex="-1" id="tab-settings">ตั้งค่า</button>
+    </nav>
+
+    <div class="pp-consent-banner" id="consent-banner" role="region" aria-labelledby="consent-title" hidden>
+      <div class="pp-consent-title" id="consent-title">ช่วยพัฒนาฐานข้อมูลยา Yacool</div>
+      <p class="pp-consent-body" id="consent-body"></p>
+      <div class="pp-consent-actions">
+        <button type="button" class="pp-btn pp-btn-primary" id="consent-allow">อนุญาต</button>
+        <button type="button" class="pp-btn" id="consent-decline">ไม่เป็นไร</button>
+      </div>
+    </div>
+
+    <main class="pp-main" id="pp-main">
+      <!-- Tab 1: Bookmarks & Recent History -->
+      <section class="pp-view" id="view-bookmarks" role="tabpanel" aria-labelledby="tab-bookmarks">
+        <div id="bookmarks-list" class="pp-list">
+          <div class="pp-skeleton-card" aria-hidden="true">
+            <div class="pp-skeleton-line pp-skeleton-title"></div>
+            <div class="pp-skeleton-line pp-skeleton-sub"></div>
+          </div>
+          <div class="pp-skeleton-card" aria-hidden="true">
+            <div class="pp-skeleton-line pp-skeleton-title"></div>
+            <div class="pp-skeleton-line pp-skeleton-sub"></div>
+          </div>
+        </div>
+        <div id="recent-block" class="pp-recent-block" hidden>
+          <div class="pp-section-head">
+            <h2 class="pp-section-title" id="lbl-recent-title">ดูล่าสุด</h2>
+            <button type="button" class="pp-link-btn" id="btn-clear-history">ล้างประวัติ</button>
+          </div>
+          <div id="recent-list" class="pp-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Search & Category Browser -->
+      <section class="pp-view" id="view-search" role="tabpanel" aria-labelledby="tab-search" hidden>
+        <div class="pp-search-row">
+          <div class="pp-search-wrap">
+            <label class="pp-sr-only" for="search-input" id="lbl-search-input">ค้นหายา</label>
+            <span class="pp-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="search-input" class="pp-input" autocomplete="off" />
+            <button type="button" class="pp-clear-btn" id="search-clear" hidden aria-label="ล้างคำค้นหา">✕</button>
+          </div>
+          <button type="button" class="pp-btn pp-icon-btn" id="search-voice" hidden aria-pressed="false" aria-label="ค้นหาด้วยเสียงพูด" title="ค้นหาด้วยเสียงพูด">🎤</button>
+          <button type="button" class="pp-btn pp-paste-btn" id="search-paste" hidden aria-label="วางคำค้น" title="วางคำค้น">📋 วาง</button>
+        </div>
+        <div class="pp-symptom-wrap">
+          <div class="pp-symptom-head" id="lbl-quick-symptoms">อาการยอดฮิต</div>
+          <div class="pp-symptom-bar" id="symptom-bar" role="group" aria-labelledby="lbl-quick-symptoms"></div>
+        </div>
+        <div class="pp-cat-wrap">
+          <label class="pp-sr-only" for="cat-select" id="lbl-cat-select">หมวดหมู่ยา</label>
+          <select id="cat-select" class="pp-select"></select>
+        </div>
+        <div class="pp-symptom-notice" id="symptom-notice" role="note" hidden></div>
+        <div class="pp-result-meta" id="search-meta" aria-live="polite"></div>
+        <div id="search-list" class="pp-list"></div>
+      </section>
+
+      <!-- Tab 3: Settings Hub -->
+      <section class="pp-view" id="view-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <!-- Live typography & theme preview -->
+        <div class="pp-preview-card" id="settings-preview">
+          <div class="pp-preview-head">
+            <span class="pp-preview-pill">💊 ยาสามัญประจำบ้าน</span>
+            <span class="pp-preview-scale" id="preview-meta">100%</span>
+          </div>
+          <p class="pp-preview-text" id="settings-preview-text">ตัวอย่าง: ยาพาราเซตามอล 500 มก. รับประทานครั้งละ 1 เม็ด ทุก 4–6 ชั่วโมง</p>
+        </div>
+
+        <div class="pp-setting-card">
+          <div class="pp-setting-label" id="lbl-lang-setting">ภาษา (Language)</div>
+          <div class="pp-seg-2" role="group" aria-labelledby="lbl-lang-setting">
+            <button type="button" class="pp-btn" id="set-lang-th" data-lang="th" aria-pressed="true">ไทย</button>
+            <button type="button" class="pp-btn" id="set-lang-en" data-lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+
+        <div class="pp-setting-card">
+          <div class="pp-setting-label" id="lbl-ui-style-setting">สไตล์อินเทอร์เฟซ</div>
+          <div class="pp-seg-2" role="group" aria-label="UI Style">
+            <button type="button" class="pp-btn" id="set-ui-liquid" data-ui-theme="liquid-glass" aria-pressed="true">✦ Liquid Glass</button>
+            <button type="button" class="pp-btn" id="set-ui-classic" data-ui-theme="classic" aria-pressed="false">Classic</button>
+          </div>
+        </div>
+
+        <div class="pp-setting-card">
+          <div class="pp-setting-label" id="lbl-theme-setting">ธีมสี</div>
+          <div class="pp-theme-grid" id="theme-grid" role="group" aria-labelledby="lbl-theme-setting"></div>
+        </div>
+
+        <div class="pp-setting-card">
+          <div class="pp-setting-label" id="lbl-font-family">รูปแบบตัวอักษร</div>
+          <div class="pp-font-grid" id="font-grid" role="group" aria-labelledby="lbl-font-family"></div>
+        </div>
+
+        <div class="pp-setting-card">
+          <div class="pp-setting-label" id="lbl-font-setting">ขนาดตัวอักษรบนการ์ด</div>
+          <div class="pp-control-row" role="group" aria-labelledby="lbl-font-setting">
+            <button type="button" class="pp-btn" id="set-font-dec" aria-label="ลดขนาดตัวอักษร">A−</button>
+            <strong class="pp-val" id="set-font-val" aria-live="polite">100%</strong>
+            <button type="button" class="pp-btn" id="set-font-inc" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+          </div>
+        </div>
+
+        <div class="pp-setting-card">
+          <div class="pp-setting-label" id="lbl-rate-setting">ความเร็วเสียงอ่าน</div>
+          <div class="pp-seg-4" role="group" aria-labelledby="lbl-rate-setting">
+            <button type="button" class="pp-btn" data-rate="0.75">0.75x</button>
+            <button type="button" class="pp-btn" data-rate="0.9">0.9x</button>
+            <button type="button" class="pp-btn" data-rate="1">1.0x</button>
+            <button type="button" class="pp-btn" data-rate="1.15">1.15x</button>
+          </div>
+        </div>
+
+        <div class="pp-setting-card pp-setting-row">
+          <span class="pp-setting-label" id="lbl-outside-close">คลิกนอกหน้าต่างเพื่อปิดการ์ด</span>
+          <button type="button" class="pp-btn pp-toggle" id="set-outside-close" aria-labelledby="lbl-outside-close" aria-pressed="false">ปิด</button>
+        </div>
+
+        <div class="pp-setting-card pp-setting-row">
+          <div>
+            <div class="pp-setting-label" id="lbl-size-setting">ขนาดหน้าต่าง</div>
+            <div class="pp-item-sub" id="set-size-val">อัตโนมัติ</div>
+          </div>
+          <button type="button" class="pp-btn" id="set-size-reset">รีเซ็ตขนาดเริ่มต้น</button>
+        </div>
+
+        <div class="pp-setting-card" id="telemetry-card">
+          <div class="pp-setting-row">
+            <div>
+              <div class="pp-setting-label" id="lbl-telemetry-title">ช่วยพัฒนาฐานข้อมูลยา (Opt-in)</div>
+              <div class="pp-telemetry-desc" id="lbl-telemetry-desc"></div>
+            </div>
+            <button type="button" class="pp-btn pp-toggle" id="set-telemetry-optin" aria-pressed="false">OFF</button>
+          </div>
+          <div class="pp-telemetry-summary" id="telemetry-summary"></div>
+          <div class="pp-telemetry-actions">
+            <button type="button" class="pp-btn pp-btn-sm" id="btn-telemetry-view">ดูข้อมูล</button>
+            <button type="button" class="pp-btn pp-btn-sm" id="btn-telemetry-export">ส่งออก JSON</button>
+            <button type="button" class="pp-btn pp-btn-sm" id="btn-telemetry-clear">ล้างข้อมูล</button>
+          </div>
+          <pre class="pp-telemetry-pre" id="telemetry-preview" hidden></pre>
+        </div>
+
+        <p class="pp-hint" id="settings-hint"></p>
+                <details class="pwa-guide-card">
+          <summary>วิธีค้นหาชื่อยาอย่างรวดเร็วบนมือถือ (Android &amp; iOS)</summary>
+          <ol>
+            <li><strong>Android:</strong> กดเพิ่ม Yacool ลงหน้าจอหลัก จากนั้นคลุมดำชื่อยาในแอปใดก็ได้ → กด <em>แชร์</em> → เลือก <em>Yacool</em></li>
+            <li><strong>iPhone / iPad:</strong> ใน Safari กดปุ่มแชร์ → <em>เพิ่มไปยังหน้าจอโฮม</em> หรือสร้าง Apple Shortcut ที่เปิดลิงก์หน้านี้ต่อท้ายด้วย <code>?q=คำที่เลือก</code></li>
+            <li>หรือคัดลอกชื่อยาแล้วกดปุ่ม <strong>วางคำค้น</strong> / ปุ่มไมโครโฟน 🎤 ในแท็บค้นหายา</li>
+          </ol>
+        </details>
+        <p class="pp-app-meta" id="settings-app-meta"></p>
+      </section>
+
+      <!-- Drug Detail View -->
+      <section class="pp-view" id="view-detail" aria-labelledby="detail-title" hidden>
+        <div class="pp-detail-top">
+          <button type="button" class="pp-btn pp-back" id="detail-back">← กลับ</button>
+          <div class="pp-detail-actions">
+            <button type="button" class="pp-btn" id="detail-speak" aria-pressed="false">🔊 ฟังเสียง</button>
+            <button type="button" class="pp-btn" id="detail-copy">คัดลอก</button>
+            <button type="button" class="pp-btn" id="detail-share">แชร์</button>
+            <button type="button" class="pp-btn pp-star" id="detail-star" aria-pressed="false" aria-label="บันทึกยานี้ไว้ดูภายหลัง">☆</button>
+          </div>
+        </div>
+        <div id="detail-content"></div>
+      </section>
+    </main>
+
+    <div class="pp-toast" id="pp-toast" role="status" hidden></div>
+    <script type="module" src="popup.js"></script>
+    <script type="module" src="pwa.js"></script>
+  </body>
+</html>

@@ -13,5 +13,6 @@ Desktop.ini
 
 # Temporary browser profiles or build artifacts
 tmp/
+dist/
 *.crx
 *.pem

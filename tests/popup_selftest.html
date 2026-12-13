@@ -60,10 +60,11 @@
           check('household paracetamol ranked first for headache', firstTitle === 'พาราเซตามอล', firstTitle);
           check('1-line indication snippet rendered on symptom result rows', !!$('#search-list .pp-item-snippet')?.textContent.includes('บรรเทาอาการปวด'));
 
-          // Open drug detail -> records found drug count when opted in
+          // Open drug detail -> records found drug count when opted in & shows references + share button
           $('#search-list .pp-item-body').click();
           await wait(100);
           check('clicking symptom result opens drug detail', !$('#view-detail').hidden);
+          check('detail view shows references block and share button', !!$('.pp-detail-refs') && !!$('#detail-share'));
           $('#detail-back').click();
           await wait(80);
 

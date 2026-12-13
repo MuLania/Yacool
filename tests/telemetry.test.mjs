@@ -102,12 +102,13 @@ test('manual drug suggestion works even when opted out, deduplicates, and syncs 
   // Sync to mock endpoint
   const posted = [];
   const mockFetch = async (url, init) => {
-    posted.push({ url, body: JSON.parse(init.body) });
+    posted.push({ url, headers: init.headers, body: JSON.parse(init.body) });
     return { ok: true, status: 200 };
   };
   const syncRes = await flushTelemetry({ store, endpointUrl: 'https://example.invalid/telemetry', fetchImpl: mockFetch });
   assert.equal(syncRes.synced, true);
   assert.equal(posted.length, 1);
+  assert.equal(posted[0].headers['Content-Type'], 'text/plain;charset=utf-8', 'uses CORS-safe simple Content-Type');
   assert.equal(posted[0].body.suggestions.length, 1);
   assert.deepEqual(posted[0].body.missedQueries, {}, 'opted-out user does not transmit automatic stats');
 

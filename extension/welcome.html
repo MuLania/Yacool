@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="th" data-theme="liquid-glass">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ยินดีต้อนรับสู่ Yacool — ค้นหาข้อมูลยาง่าย ๆ</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      :root {
+        --bg: #eef4fa;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --brand: #0f3d6e;
+        --brand-grad: linear-gradient(135deg, #0f4c81 0%, #0e7490 100%);
+        --border: rgba(15, 61, 110, 0.16);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 36px 20px 72px;
+      }
+      .hero {
+        background: var(--brand-grad);
+        color: #ffffff;
+        border-radius: 22px;
+        padding: 28px 28px 26px;
+        box-shadow: 0 18px 40px rgba(15, 61, 110, 0.18);
+      }
+      .hero-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .hero-top img {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.94);
+        padding: 4px;
+      }
+      .hero h1 { margin: 0; font-size: 26px; line-height: 1.25; }
+      .hero p { margin: 8px 0 0; font-size: 16px; opacity: 0.96; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 22px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      }
+      .step-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: #e0f2fe;
+        color: #0f3d6e;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .card h2 { margin: 0 0 6px; font-size: 17px; }
+      .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+      .playground {
+        margin-top: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .playground h2 { margin: 0 0 6px; font-size: 19px; color: var(--brand); }
+      .playground p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .demo-btn {
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #f8fafc;
+        color: #0f3d6e;
+        cursor: pointer;
+        transition: transform 140ms ease, background 140ms ease;
+      }
+      .demo-btn:hover { background: #e0f2fe; transform: translateY(-1px); }
+      .sample-box {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px dashed rgba(15, 61, 110, 0.25);
+        font-size: 16px;
+      }
+      .sample-box strong { color: #0f3d6e; }
+      kbd {
+        display: inline-block;
+        padding: 2px 7px;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .foot {
+        margin-top: 22px;
+        font-size: 13.5px;
+        color: var(--muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="hero-top">
+          <img src="icons/icon128.png" alt="Yacool" />
+          <div>
+            <h1>ยินดีต้อนรับสู่ Yacool</h1>
+            <p>ตัวช่วยค้นหาข้อมูลยาและอาการเบื้องต้นสำหรับทุกคน ใช้งานได้ออฟไลน์ 100%</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid" aria-label="วิธีใช้งานเบื้องต้น">
+        <article class="card">
+          <div class="step-badge">1</div>
+          <h2>คลุมดำชื่อยาบนหน้าเว็บ</h2>
+          <p>ลากคลุมดำชื่อยาหรืออาการที่สงสัยบนเว็บข่าว บทความสุขภาพ หรือเอกสารออนไลน์</p>
+        </article>
+        <article class="card">
+          <div class="step-badge">2</div>
+          <h2>คลิกขวา หรือกดคีย์ลัด</h2>
+          <p>เลือกเมนู <strong>“ค้นหาข้อมูลยาด้วย Yacool”</strong> หรือกด <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Y</kbd></p>
+        </article>
+        <article class="card">
+          <div class="step-badge">3</div>
+          <h2>อ่านง่าย ฟังเสียงได้</h2>
+          <p>ปรับขยายตัวอักษร เปลี่ยนธีมถนอมสายตา กดฟังเสียงอ่าน หรือคลิกไอคอน Yacool เพื่อค้นหาตามอาการ</p>
+        </article>
+      </section>
+
+      <section class="playground">
+        <h2>ลองทดสอบเปิดการ์ดข้อมูลยาได้ทันที</h2>
+        <p>คลิกปุ่มตัวอย่างด้านล่าง หรือลองคลุมดำคำในกรอบแล้วคลิกขวาเลือก “ค้นหาข้อมูลยาด้วย Yacool”</p>
+        <div class="chips">
+          <button type="button" class="demo-btn" data-demo-query="พาราเซตามอล">💊 ทดลองดู: พาราเซตามอล</button>
+          <button type="button" class="demo-btn" data-demo-query="มะขามแขก">🌿 ทดลองดู: มะขามแขก</button>
+          <button type="button" class="demo-btn" data-demo-query="ปวดหัว">🩺 ทดลองค้นตามอาการ: ปวดหัว</button>
+        </div>
+        <div class="sample-box">
+          ตัวอย่างข้อความ: เมื่อมีอาการ<strong>ปวดหัว</strong>หรือเป็นไข้ ยาสามัญประจำบ้านที่ใช้บ่อยคือ <strong>พาราเซตามอล</strong> และหากท้องผูกอาจพบข้อมูลเกี่ยวกับ <strong>มะขามแขก</strong>
+        </div>
+      </section>
+
+      <p class="foot" id="welcome-meta">ข้อมูลเบื้องต้นเพื่อการศึกษา โปรดอ่านฉลากหรือปรึกษาแพทย์และเภสัชกรก่อนใช้ยา</p>
+    </main>
+
+    <script src="content.js"></script>
+    <script type="module" src="welcome.js"></script>
+  </body>
+</html>

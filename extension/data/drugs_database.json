@@ -1,8 +1,8 @@
 {
   "$schema": "./drugs_database.schema.json",
   "schema_version": "1.1.0",
-  "database_version": "2026.12.10",
-  "last_updated": "2026-12-10",
+  "database_version": "2026.12.13",
+  "last_updated": "2026-12-13",
   "language": "th",
   "status": "reviewed",
   "notice": "คลังฐานข้อมูลยาและคำศัพท์ทางการแพทย์ 575 รายการ สังเคราะห์จาก Mahidol DIC, กองยา อย. และแนวทาง RDU กระทรวงสาธารณสุข",
@@ -6341,7 +6341,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ไอมีเสมหะ",
+        "เสมหะเหนียว",
+        "ขับเสมหะ",
+        "ไอ"
+      ]
     },
     {
       "id": "rabeprazole",
@@ -6470,7 +6476,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องเสีย",
+        "อาหารเป็นพิษ",
+        "ถ่ายเหลว",
+        "ท้องอืด"
+      ]
     },
     {
       "id": "milk-of-magnesia-mom",
@@ -6514,7 +6526,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องผูก",
+        "กรดเกิน",
+        "แสบท้อง",
+        "จุกเสียด"
+      ]
     },
     {
       "id": "telmisartan",
@@ -6978,7 +6996,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "พยาธิ",
+        "ถ่ายพยาธิ"
+      ]
     },
     {
       "id": "pregabalin",
@@ -7367,7 +7389,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ผื่นคัน",
+        "ลมพิษ",
+        "แมลงกัดต่อย",
+        "คันผิวหนัง"
+      ]
     },
     {
       "id": "chloramphenicol-eye-drops",
@@ -8217,7 +8245,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ปวดเมื่อย",
+        "ปวดกล้ามเนื้อ",
+        "เคล็ดขัดยอก",
+        "ฟกช้ำ"
+      ]
     },
     {
       "id": "glucosamine-sulfate",
@@ -8350,7 +8384,14 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "เมารถ",
+        "เมาเรือ",
+        "คลื่นไส้",
+        "อาเจียน",
+        "เวียนศีรษะ"
+      ]
     },
     {
       "id": "carbocisteine",
@@ -9389,7 +9430,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "แผลสด",
+        "แผลถลอก",
+        "ล้างแผล",
+        "ทำแผล"
+      ]
     },
     {
       "id": "ketoconazole-shampoo-cream",
@@ -10543,7 +10590,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดไหลย้อน",
+        "แสบร้อนกลางอก",
+        "เรอเปรี้ยว",
+        "จุกเสียด"
+      ]
     },
     {
       "id": "mosapride",
@@ -12782,7 +12835,11 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "ท้องผูก",
+        "ถ่ายไม่ออก"
+      ]
     },
     {
       "id": "perindopril",
@@ -18987,7 +19044,13 @@
         "reviewed": false,
         "reviewed_by": null,
         "reviewed_at": null
-      }
+      },
+      "symptoms": [
+        "กรดเกิน",
+        "แสบท้อง",
+        "กรดไหลย้อน",
+        "ท้องอืด"
+      ]
     },
     {
       "id": "dicyclomine-dicycloverine",

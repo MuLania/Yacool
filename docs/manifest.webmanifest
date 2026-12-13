@@ -1,0 +1,34 @@
+{
+  "name": "Yacool — ค้นหาข้อมูลยาง่าย ๆ",
+  "short_name": "Yacool",
+  "description": "ค้นหาสรรพคุณ วิธีใช้ และข้อควรระวังของยาสามัญและยาที่ใช้บ่อยในไทย พร้อมค้นหาตามอาการและอ่านออกเสียง ใช้งานออฟไลน์ได้",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "th",
+  "orientation": "portrait-primary",
+  "background_color": "#eaf1f8",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "icons/icon48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

@@ -12,6 +12,7 @@ import { createRemoteUserState, createRuntimeMessenger, clampFontStep } from './
 import { createTelemetryClient } from './src/telemetry.js';
 import { createPopupController } from './src/popup_controller.js';
 import { createReadAloud, buildEntryChunks, copyText } from './src/read_aloud.js';
+import { createVoiceSearch } from './src/voice_search.js';
 
 const ext = typeof chrome !== 'undefined' && chrome.runtime?.id ? chrome : null;
 // In the extension every write goes through the service worker (one write
@@ -85,6 +86,33 @@ const readAloud = createReadAloud({
       : `🔊 ${msg('lblSpeak', 'ฟังเสียง')}`;
   },
   onNotice(key) {
+    showToast(msg(key));
+  },
+});
+
+const voiceSearch = createVoiceSearch({
+  onStateChange(listening) {
+    const btn = $('#search-voice');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(listening));
+    const label = msg(listening ? 'popupBtnVoiceStop' : 'popupBtnVoice');
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    btn.textContent = listening ? '⏹' : '🎤';
+  },
+  onResult(transcript) {
+    const input = $('#search-input');
+    if (!input) return;
+    input.value = transcript;
+    controller.setCategory('all');
+    renderCategories();
+    renderSearch(transcript, { commitMissed: true });
+    input.focus();
+  },
+  onError(code) {
+    const key = code === 'not-allowed' || code === 'service-not-allowed'
+      ? 'popupVoiceDenied'
+      : 'popupVoiceError';
     showToast(msg(key));
   },
 });
@@ -217,7 +245,9 @@ function applyLabels() {
     '#settings-preview-text': msg('popupPreviewText', 'ตัวอย่าง: ยาพาราเซตามอล 500 มก.'),
     '#detail-back': `← ${msg('popupBack', 'กลับ')}`,
     '#detail-copy': msg('btnCopy', 'คัดลอก').replace('ข้อมูลยา', ''),
+    '#detail-share': msg('popupBtnShare', 'แชร์'),
     '#detail-speak': `🔊 ${msg('lblSpeak', 'ฟังเสียง')}`,
+    '#search-paste': `📋 ${msg('popupBtnPaste', 'วางคำค้น')}`,
     '#set-size-reset': msg('resetWindowSize', 'รีเซ็ตขนาดเริ่มต้น'),
     '#lbl-search-input': msg('popupSearchLabel', 'ค้นหายา'),
     '#lbl-cat-select': msg('popupCategoriesLabel', 'หมวดหมู่ยา'),
@@ -229,12 +259,17 @@ function applyLabels() {
   const ariaMap = {
     '#pp-nav': msg('popupNavLabel', 'เมนูหลัก Yacool'),
     '#search-clear': msg('popupClearSearch', 'ล้างคำค้นหา'),
+    '#search-voice': msg(voiceSearch.isListening() ? 'popupBtnVoiceStop' : 'popupBtnVoice', 'ค้นหาด้วยเสียงพูด'),
+    '#search-paste': msg('popupBtnPaste', 'วางคำค้น'),
     '#set-font-dec': msg('btnFontDecrease', 'ลดขนาดตัวอักษร'),
     '#set-font-inc': msg('btnFontIncrease', 'เพิ่มขนาดตัวอักษร'),
   };
   for (const [sel, label] of Object.entries(ariaMap)) {
     const node = $(sel);
-    if (node) node.setAttribute('aria-label', label);
+    if (node) {
+      node.setAttribute('aria-label', label);
+      if (sel === '#search-voice' || sel === '#search-paste') node.title = label;
+    }
   }
   $('#search-input').placeholder = msg('popupSearchPlaceholder', 'พิมพ์ชื่อยา หรือ อาการ เช่น พาราเซตามอล, ปวดหัว, ท้องเสีย...');
 }
@@ -340,6 +375,7 @@ async function applyLanguage(lang, { rerender = true } = {}) {
 
 function setTab(name, { focus = false, restoreFocus = false } = {}) {
   readAloud.stop();
+  voiceSearch.stop();
   uiState.activeTab = name;
   controller.closeDetail();
   $('#view-detail').hidden = true;
@@ -586,6 +622,34 @@ function openDetail(id, triggerEl = null) {
 
   tabBar.addEventListener('keydown', (e) => handleTablistKey(e, tabs, activeSec, selectSection));
 
+  const sources = controller.state.catalog?.getSources?.(entry.references) ?? [];
+  const lastUpdated = controller.state.catalog?.meta?.lastUpdated;
+  const refsBlock = sources.length > 0 || lastUpdated
+    ? el(
+        'div',
+        { class: 'pp-detail-refs' },
+        sources.length > 0 ? el('p', { class: 'pp-detail-refs-title', text: msg('referencesLabel', 'แหล่งอ้างอิง') }) : null,
+        sources.length > 0
+          ? el(
+              'ul',
+              null,
+              sources.map((src) =>
+                el(
+                  'li',
+                  null,
+                  src.url
+                    ? el('a', { href: src.url, target: '_blank', rel: 'noopener noreferrer', text: src.name })
+                    : src.name,
+                ),
+              ),
+            )
+          : null,
+        lastUpdated
+          ? el('p', { class: 'pp-detail-updated', text: msg('dbUpdatedLabel', 'อัปเดตฐานข้อมูล {date}').replace('{date}', lastUpdated) })
+          : null,
+      )
+    : null;
+
   const titleEl = el('h2', { class: 'pp-detail-title', id: 'detail-title', tabindex: '-1', text: entry.thai_name });
   $('#detail-content').replaceChildren(
     el(
@@ -596,6 +660,7 @@ function openDetail(id, triggerEl = null) {
       el('p', { class: 'pp-detail-sub', text: entry.generic_name || '' }),
       tabBar,
       ...panels,
+      refsBlock,
     ),
   );
   titleEl.focus();
@@ -607,6 +672,45 @@ async function copyDetail() {
   const text = formatResultText(entry.thai_name, entry.generic_name, buildSections(entry, (k) => msg(k)));
   const ok = await copyText(text);
   if (ok) showToast(msg('copiedNotice', 'คัดลอกข้อมูลยาแล้ว'));
+}
+
+async function shareDetail() {
+  const entry = controller.state.catalog?.getById(controller.state.detailId);
+  if (!entry) return;
+  const text = formatResultText(entry.thai_name, entry.generic_name, buildSections(entry, (k) => msg(k)));
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: `Yacool — ${entry.thai_name}`, text });
+      showToast(msg('popupSharedNotice', 'แชร์ข้อมูลยาแล้ว'));
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+  const ok = await copyText(text);
+  if (ok) showToast(msg('copiedNotice', 'คัดลอกข้อมูลยาแล้ว'));
+}
+
+async function pasteAndSearch() {
+  if (!navigator.clipboard?.readText) {
+    showToast(msg('popupPasteDenied', 'ไม่สามารถอ่านคลิปบอร์ดได้ กดวางในช่องค้นหาโดยตรง'));
+    $('#search-input')?.focus();
+    return;
+  }
+  try {
+    const pasted = String((await navigator.clipboard.readText()) || '').replace(/\s+/g, ' ').trim();
+    if (!pasted) {
+      showToast(msg('popupPasteEmpty', 'ไม่พบข้อความในคลิปบอร์ด'));
+      return;
+    }
+    $('#search-input').value = pasted;
+    controller.setCategory('all');
+    renderCategories();
+    renderSearch(pasted, { commitMissed: true });
+  } catch {
+    showToast(msg('popupPasteDenied', 'ไม่สามารถอ่านคลิปบอร์ดได้ กดวางในช่องค้นหาโดยตรง'));
+    $('#search-input')?.focus();
+  }
 }
 
 async function toggleBookmark(id) {
@@ -643,6 +747,15 @@ function renderSettings() {
   const outsideOn = Boolean(prefs.closeOnOutsideClick);
   $('#set-outside-close').setAttribute('aria-pressed', String(outsideOn));
   $('#set-outside-close').textContent = outsideOn ? msg('popupToggleOn', 'เปิด') : msg('popupToggleOff', 'ปิด');
+
+  const metaNode = $('#settings-app-meta');
+  if (metaNode) {
+    const version = ext?.runtime?.getManifest?.().version || CONFIG.VERSION;
+    const date = controller.state.catalog?.meta?.lastUpdated || '';
+    metaNode.textContent = msg('popupAppMeta', 'Yacool v{version} · อัปเดตฐานข้อมูล {date}')
+      .replace('{version}', version)
+      .replace('{date}', date);
+  }
 
   renderTelemetrySettings();
 }
@@ -736,7 +849,43 @@ async function init() {
   renderCategories();
   renderSettings();
   const hashTab = new URLSearchParams(location.hash.slice(1)).get('tab');
-  setTab(['bookmarks', 'search', 'settings'].includes(hashTab) ? hashTab : 'bookmarks');
+  const urlParams = new URLSearchParams(location.search);
+  const sharedQuery = (urlParams.get('q') || urlParams.get('text') || urlParams.get('title') || '').trim();
+  if (sharedQuery) {
+    $('#search-input').value = sharedQuery;
+    setTab('search');
+    const quick = controller.search(sharedQuery);
+    if (!quick.isSymptomMode && quick.items.length === 1) {
+      openDetail(quick.items[0].id);
+    }
+  } else {
+    setTab(['bookmarks', 'search', 'settings'].includes(hashTab) ? hashTab : 'bookmarks');
+  }
+
+  if (voiceSearch.supported) {
+    const voiceBtn = $('#search-voice');
+    if (voiceBtn) {
+      voiceBtn.hidden = false;
+      voiceBtn.addEventListener('click', () => {
+        if (voiceSearch.isListening()) {
+          voiceSearch.stop();
+          return;
+        }
+        const speechLang = normalizeLanguage(controller.state.prefs.language) === 'en' ? 'en-US' : 'th-TH';
+        if (voiceSearch.start({ lang: speechLang })) {
+          showToast(msg('popupVoiceListening', 'กำลังฟัง... พูดชื่อยาหรืออาการ'));
+        }
+      });
+    }
+  }
+
+  if (document.body.classList.contains('pwa-mode')) {
+    const pasteBtn = $('#search-paste');
+    if (pasteBtn) {
+      pasteBtn.hidden = false;
+      pasteBtn.addEventListener('click', pasteAndSearch);
+    }
+  }
 
   $('#pp-ui-theme-toggle')?.addEventListener('click', () => {
     applyUiTheme(controller.state.uiTheme === 'liquid-glass' ? 'classic' : 'liquid-glass', { save: true });
@@ -765,17 +914,44 @@ async function init() {
   $('#consent-allow')?.addEventListener('click', async () => {
     await controller.setConsent(true, true);
     renderConsentBanner();
-    renderTelemetrySettings();
+    const metaNode = $('#settings-app-meta');
+  if (metaNode) {
+    const version = ext?.runtime?.getManifest?.().version || CONFIG.VERSION;
+    const date = controller.state.catalog?.meta?.lastUpdated || '';
+    metaNode.textContent = msg('popupAppMeta', 'Yacool v{version} · อัปเดตฐานข้อมูล {date}')
+      .replace('{version}', version)
+      .replace('{date}', date);
+  }
+
+  renderTelemetrySettings();
   });
   $('#consent-decline')?.addEventListener('click', async () => {
     await controller.setConsent(false, true);
     renderConsentBanner();
-    renderTelemetrySettings();
+    const metaNode = $('#settings-app-meta');
+  if (metaNode) {
+    const version = ext?.runtime?.getManifest?.().version || CONFIG.VERSION;
+    const date = controller.state.catalog?.meta?.lastUpdated || '';
+    metaNode.textContent = msg('popupAppMeta', 'Yacool v{version} · อัปเดตฐานข้อมูล {date}')
+      .replace('{version}', version)
+      .replace('{date}', date);
+  }
+
+  renderTelemetrySettings();
   });
   $('#set-telemetry-optin')?.addEventListener('click', async () => {
     await controller.setConsent(!controller.state.telemetryConsent.enabled, true);
     renderConsentBanner();
-    renderTelemetrySettings();
+    const metaNode = $('#settings-app-meta');
+  if (metaNode) {
+    const version = ext?.runtime?.getManifest?.().version || CONFIG.VERSION;
+    const date = controller.state.catalog?.meta?.lastUpdated || '';
+    metaNode.textContent = msg('popupAppMeta', 'Yacool v{version} · อัปเดตฐานข้อมูล {date}')
+      .replace('{version}', version)
+      .replace('{date}', date);
+  }
+
+  renderTelemetrySettings();
   });
   $('#btn-telemetry-view')?.addEventListener('click', async () => {
     uiState.telemetryPreviewOpen = !uiState.telemetryPreviewOpen;
@@ -784,7 +960,16 @@ async function init() {
   $('#btn-telemetry-export')?.addEventListener('click', exportTelemetryJson);
   $('#btn-telemetry-clear')?.addEventListener('click', async () => {
     await controller.clearTelemetry();
-    renderTelemetrySettings();
+    const metaNode = $('#settings-app-meta');
+  if (metaNode) {
+    const version = ext?.runtime?.getManifest?.().version || CONFIG.VERSION;
+    const date = controller.state.catalog?.meta?.lastUpdated || '';
+    metaNode.textContent = msg('popupAppMeta', 'Yacool v{version} · อัปเดตฐานข้อมูล {date}')
+      .replace('{version}', version)
+      .replace('{date}', date);
+  }
+
+  renderTelemetrySettings();
     showToast(msg('popupTelemetryCleared', 'ล้างข้อมูลสถิติและคำเสนอเพิ่มยาในเครื่องแล้ว'));
   });
 
@@ -797,6 +982,7 @@ async function init() {
   });
   $('#detail-star').addEventListener('click', () => controller.state.detailId && toggleBookmark(controller.state.detailId));
   $('#detail-copy').addEventListener('click', copyDetail);
+  $('#detail-share')?.addEventListener('click', shareDetail);
   $('#detail-speak').addEventListener('click', () => {
     const entry = controller.state.catalog?.getById(controller.state.detailId);
     if (entry) speakEntry(entry);

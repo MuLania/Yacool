@@ -6,7 +6,7 @@
  * here so future updates touch one file instead of hunting through the code.
  */
 export const CONFIG = Object.freeze({
-  VERSION: '0.6.1',
+  VERSION: '1.0.0',
   MENU_ID: 'yacool-lookup',
 
   MESSAGES: Object.freeze({
@@ -254,5 +254,7 @@ export const CONFIG = Object.freeze({
     'contrastOn',
     'contrastOff',
     'errorTitle',
+    'referencesLabel',
+    'dbUpdatedLabel',
   ]),
 });

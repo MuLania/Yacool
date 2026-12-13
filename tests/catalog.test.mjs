@@ -25,6 +25,11 @@ test('createCatalog indexes entries, supports getById, and applies CONFIG.SEARCH
   const para = catalog.getById('paracetamol');
   assert.ok(para);
   assert.equal(catalog.getById('does-not-exist'), null);
+  assert.ok(catalog.sources.length >= 3);
+  const paraSources = catalog.getSources(para.references);
+  assert.ok(paraSources.length >= 1 && paraSources[0].name);
+  const payload = catalog.lookupPayload({ selectionText: 'พาราเซตามอล', getMessage });
+  assert.ok(Array.isArray(payload.results[0].references) && payload.results[0].references.length >= 1);
 
   const defaultRes = catalog.search('ปวดหัว');
   assert.equal(defaultRes.matchMode, 'symptom');

@@ -781,10 +781,12 @@
   }
 
   function buildFooter() {
+    const updated = state.payload?.meta?.lastUpdated;
     return h(
       'div',
       { class: 'yc-footer', 'data-tts-group': '' },
       h('p', { class: 'yc-disclaimer', icon: 'info' }, h('span', { 'data-tts': '', text: t('disclaimer') })),
+      updated ? h('p', { class: 'yc-meta-updated', text: t('dbUpdatedLabel', { date: updated }) }) : null,
     );
   }
 
@@ -991,6 +993,16 @@
       state.secPanels.push(panel);
       nodes.push(panel);
     });
+    if (Array.isArray(result.references) && result.references.length > 0) {
+      nodes.push(
+        h(
+          'p',
+          { class: 'yc-meta-sources' },
+          h('strong', { text: `${t('referencesLabel')}: ` }),
+          result.references.map((r) => r.name).join(' · '),
+        ),
+      );
+    }
     return nodes;
   }
 
