@@ -9,7 +9,7 @@ import { CONFIG } from './src/config.js';
 import { loadCatalog, buildSections, formatResultText } from './src/catalog.js';
 import { getTranslatorForLanguage, normalizeLanguage } from './src/i18n.js';
 import { createRemoteUserState, createRuntimeMessenger, clampFontStep } from './src/user_state.js';
-import { createTelemetryClient } from './src/telemetry.js';
+import { createTelemetryClient, sanitizeManualSuggestion } from './src/telemetry.js';
 import { createPopupController } from './src/popup_controller.js';
 import { createReadAloud, buildEntryChunks, copyText } from './src/read_aloud.js';
 import { createVoiceSearch } from './src/voice_search.js';
@@ -32,6 +32,10 @@ const THAI_FALLBACK = {
   btnBookmark: 'บันทึกยานี้ไว้ดูภายหลัง', btnBookmarked: 'บันทึกแล้ว (กดเพื่อนำออก)',
   ttsNoThaiVoice: 'ไม่พบเสียงภาษาไทยในเครื่อง โปรดติดตั้งเสียงภาษาไทยในระบบ',
   ttsUnsupported: 'เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง',
+  suggestSending: 'กำลังส่ง...',
+  suggestSendingStatus: 'กำลังส่งคำเสนอเพิ่มยา “{query}”...',
+  suggestSentButton: '✓ ส่งแล้ว',
+  suggestAlreadySent: 'คุณเคยเสนอเพิ่มยา “{query}” แล้ว ขอบคุณครับ',
 };
 let activeLang = CONFIG.UI.DEFAULT_LANGUAGE;
 let translate = (key, fallback = key) => THAI_FALLBACK[key] || fallback;
@@ -490,17 +494,68 @@ function buildPopupSuggestBox(initialQuery) {
   status.setAttribute('role', 'status');
   status.hidden = true;
 
+  const markSent = (term, { already = false } = {}) => {
+    const key = already ? 'suggestAlreadySent' : 'suggestSent';
+    const fallback = already
+      ? 'คุณเคยเสนอเพิ่มยา “{query}” แล้ว ขอบคุณครับ'
+      : 'บันทึกคำเสนอเพิ่มยา “{query}” เรียบร้อยแล้ว ขอบคุณครับ';
+    const text = msg(key, fallback).replace('{query}', term);
+    wrap.dataset.state = 'sent';
+    input.value = term;
+    input.disabled = true;
+    btn.disabled = true;
+    btn.removeAttribute('aria-busy');
+    btn.dataset.submitted = 'true';
+    btn.textContent = msg('suggestSentButton', '✓ ส่งแล้ว');
+    status.textContent = text;
+    status.dataset.state = 'ok';
+    status.hidden = false;
+    return text;
+  };
+
+  if (input.value && controller.hasSuggested(input.value)) {
+    markSent(input.value, { already: true });
+  }
+
   const submit = async () => {
-    const res = await controller.submitSuggestion(input.value);
-    if (res.ok) {
-      const text = msg('suggestSent', 'บันทึกคำเสนอเพิ่มยา “{query}” เรียบร้อยแล้ว ขอบคุณครับ').replace('{query}', res.term);
-      status.textContent = text;
-      status.dataset.state = 'ok';
+    if (btn.disabled || btn.dataset.submitting === 'true') return;
+    const check = sanitizeManualSuggestion(input.value);
+    if (!check.ok) {
+      status.textContent = msg('suggestInvalid', 'กรุณากรอกเฉพาะชื่อยา (2–80 ตัวอักษร และไม่มีลิงก์ อีเมล หรือเบอร์โทร)');
+      status.dataset.state = 'err';
       status.hidden = false;
-      input.disabled = true;
-      btn.disabled = true;
+      input.focus();
+      return;
+    }
+
+    btn.dataset.submitting = 'true';
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = msg('suggestSending', 'กำลังส่ง...');
+    input.disabled = true;
+    wrap.dataset.state = 'sending';
+    status.textContent = msg('suggestSendingStatus', 'กำลังส่งคำเสนอเพิ่มยา “{query}”...').replace('{query}', check.term);
+    status.dataset.state = 'sending';
+    status.hidden = false;
+
+    let res = { ok: false };
+    try {
+      res = await controller.submitSuggestion(check.term);
+    } catch {
+      res = { ok: false };
+    } finally {
+      delete btn.dataset.submitting;
+    }
+
+    if (res?.ok) {
+      const text = markSent(res.term);
       showToast(text);
     } else {
+      delete wrap.dataset.state;
+      input.disabled = false;
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = msg('suggestButton', 'เสนอเพิ่มยานี้');
       status.textContent = msg('suggestInvalid', 'กรุณากรอกเฉพาะชื่อยา (2–80 ตัวอักษร และไม่มีลิงก์ อีเมล หรือเบอร์โทร)');
       status.dataset.state = 'err';
       status.hidden = false;

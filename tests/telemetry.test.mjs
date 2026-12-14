@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {
   sanitizeQueryForTelemetry,
   sanitizeManualSuggestion,
+  hasSuggestedTerm,
   getTelemetryConsent,
   setTelemetryConsent,
   getTelemetryData,
@@ -154,4 +155,6 @@ test('concurrent writes do not lose counts and flushTelemetry sends deltas witho
   const cumulative = buildExportPayload(await getTelemetryData(store));
   assert.deepEqual(cumulative.foundCounts, { paracetamol: 3, senna: 1 });
   assert.equal(cumulative.suggestions[0].count, 2);
+  assert.equal(hasSuggestedTerm(await getTelemetryData(store), '  ซิงค์ 15 มก. '), true);
+  assert.equal(hasSuggestedTerm(await getTelemetryData(store), 'ยาอื่น'), false);
 });

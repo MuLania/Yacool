@@ -77,7 +77,7 @@ export const CONFIG = Object.freeze({
    * Cloudflare Worker / Supabase / Google Apps Script URL when ready to sync.
    */
   TELEMETRY: Object.freeze({
-    ENDPOINT_URL: '',
+    ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycby6eeKWfd3cuLUtfa8UhJyukV3Myo9rfqZvFIhFTJ432BwvIcH5YMB-4l60pwoyS4uDsw/exec',
     STORAGE_KEY: 'yacoolTelemetry',
     CONSENT_KEY: 'yacoolTelemetryConsent',
     MAX_QUERY_LENGTH: 60,
@@ -245,7 +245,11 @@ export const CONFIG = Object.freeze({
     'suggestPrompt',
     'suggestPlaceholder',
     'suggestButton',
+    'suggestSending',
+    'suggestSendingStatus',
+    'suggestSentButton',
     'suggestSent',
+    'suggestAlreadySent',
     'suggestInvalid',
     'disclaimer',
     'ttsNoThaiVoice',

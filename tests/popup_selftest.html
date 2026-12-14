@@ -24,7 +24,25 @@
           frame.src = '../extension/popup.html';
           await new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
 
+          // Stub external telemetry POSTs inside the test iframe so live ENDPOINT_URL
+          // never receives test data and we can verify the immediate "sending" state.
+          const realFetch = frame.contentWindow.fetch.bind(frame.contentWindow);
+          frame.contentWindow.fetch = async (input, init) => {
+            const url = typeof input === 'string' ? input : input?.url || '';
+            if (/^https?:\/\//i.test(url) && !url.startsWith(location.origin)) {
+              await wait(60);
+              return new Response(JSON.stringify({ ok: true }), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' },
+              });
+            }
+            return realFetch(input, init);
+          };
+
           const doc = frame.contentDocument;
+          const pageErrors = [];
+          frame.contentWindow.addEventListener('error', (ev) => pageErrors.push(String(ev.error || ev.message)));
+          frame.contentWindow.addEventListener('unhandledrejection', (ev) => pageErrors.push(String(ev.reason)));
           const $ = (s) => doc.querySelector(s);
           const $$ = (s) => [...doc.querySelectorAll(s)];
 
@@ -86,10 +104,31 @@
           await wait(80);
           check('popup suggestion rejects Thai-digit phone PII', $('.pp-suggest-status')?.dataset.state === 'err');
 
-          $('#popup-suggest-input').value = 'วิตามินซี 500 มก.';
+          $('#popup-suggest-input').value = 'ยาสมมติ 500 มก.';
           $('#popup-suggest-btn').click();
-          await wait(100);
-          check('popup suggestion saves valid drug name', $('.pp-suggest-status')?.dataset.state === 'ok');
+          const immediateSending = $('#popup-suggest-btn').disabled === true
+            && $('#popup-suggest-btn').getAttribute('aria-busy') === 'true'
+            && $('.pp-suggest-status')?.dataset.state === 'sending';
+          check('popup suggestion immediately enters sending state on click', immediateSending);
+          await wait(140);
+          check(
+            'popup suggestion saves valid drug name and marks submitted',
+            $('.pp-suggest-status')?.dataset.state === 'ok'
+              && $('#popup-suggest-btn')?.dataset.submitted === 'true'
+              && $('#popup-suggest-btn')?.disabled === true
+              && $('.pp-suggest-box')?.dataset.state === 'sent',
+          );
+
+          // Re-searching the already-suggested term shows the sent state right away
+          $('#search-input').value = 'ยาสมมติ 500 มก.';
+          $('#search-input').dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+          await wait(60);
+          check(
+            're-searching already suggested drug shows sent state',
+            $('#popup-suggest-btn')?.dataset.submitted === 'true'
+              && $('#popup-suggest-btn')?.disabled === true
+              && $('.pp-suggest-box')?.dataset.state === 'sent',
+          );
 
           // Switch to Settings tab -> verify telemetry summary, preview JSON, and clear
           $('#tab-settings').click();
@@ -99,7 +138,7 @@
 
           $('#btn-telemetry-view').click();
           await wait(100);
-          check('view data opens JSON preview', !$('#telemetry-preview').hidden && $('#telemetry-preview').textContent.includes('yacool-telemetry-v1') && $('#telemetry-preview').textContent.includes('วิตามินซี 500 มก.'));
+          check('view data opens JSON preview', !$('#telemetry-preview').hidden && $('#telemetry-preview').textContent.includes('yacool-telemetry-v1') && $('#telemetry-preview').textContent.includes('ยาสมมติ 500 มก.'));
 
           $('#btn-telemetry-clear').click();
           await wait(100);
@@ -113,6 +152,7 @@
           $('#set-lang-th').click();
           await wait(150);
           check('switching back to Thai restores Thai labels', $('#tab-settings').textContent === 'ตั้งค่า' && $('#set-lang-th').getAttribute('aria-pressed') === 'true', $('#tab-settings').textContent);
+          check('no uncaught page errors', pageErrors.length === 0, pageErrors);
         } catch (err) {
           check('no runtime exceptions', false, String(err && err.stack || err));
         }

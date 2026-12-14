@@ -131,8 +131,10 @@ test('PopupController debounces missed queries, records detail views, and manage
   assert.equal(controller.getTelemetrySummary().foundTotal, 1);
 
   // Submit suggestion + export + clear.
+  assert.equal(controller.hasSuggested('วิตามินซี 500 มก.'), false);
   const res = await controller.submitSuggestion('วิตามินซี 500 มก.');
   assert.equal(res.ok, true);
+  assert.equal(controller.hasSuggested('  วิตามินซี 500 มก. '), true);
   assert.equal(controller.getTelemetrySummary().suggestedCount, 1);
 
   const exported = controller.buildTelemetryExport('1.0.0');

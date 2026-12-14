@@ -250,6 +250,12 @@
     for (const [name, value] of Object.entries(vars || {})) text = text.split(`{${name}}`).join(String(value));
     return text;
   };
+  const tOr = (key, fallback, vars) => {
+    const has = state.payload?.strings?.[key] != null;
+    let text = has ? state.payload.strings[key] : fallback;
+    for (const [name, value] of Object.entries(vars || {})) text = text.split(`{${name}}`).join(String(value));
+    return text;
+  };
   const ui = () => state.payload?.ui ?? {};
   const scales = () => (Array.isArray(ui().fontScales) && ui().fontScales.length ? ui().fontScales : [1]);
   const clampStep = (step) => Math.min(Math.max(Number(step) || 0, 0), scales().length - 1);
@@ -892,26 +898,39 @@
         onkeypress: (ev) => ev.stopPropagation(),
       });
       suggestInput.value = prefill;
+      const alreadySent = Boolean(prefill && (state.payload?.alreadySuggested || (!ext?.runtime?.sendMessage && hasLocalSuggestedTerm(prefill))));
+      const suggestBtn = h('button', {
+        type: 'button',
+        class: 'yc-suggest-btn',
+        'data-action': 'suggest-drug',
+        text: alreadySent ? tOr('suggestSentButton', '✓ ส่งแล้ว') : t('suggestButton'),
+        disabled: alreadySent,
+        'data-submitted': alreadySent ? 'true' : null,
+      });
+      const suggestStatus = h('p', {
+        class: 'yc-suggest-status',
+        id: 'yc-suggest-status',
+        role: 'status',
+        'data-state': alreadySent ? 'ok' : null,
+        text: alreadySent ? tOr('suggestAlreadySent', 'คุณเคยเสนอเพิ่มยา “{query}” แล้ว ขอบคุณครับ', { query: prefill }) : null,
+        hidden: !alreadySent,
+      });
+      if (alreadySent) suggestInput.disabled = true;
       return [
         h('div', { class: 'yc-empty', icon: 'search' }),
         h('h2', { class: 'yc-title', id: 'yc-title', tabindex: '-1', 'data-tts': '', text: t('notFoundTitle', { query: shorten(state.payload.query, 60) }) }),
         h('p', { class: 'yc-hint', 'data-tts': '', text: t('notFoundHint') }),
         h(
           'div',
-          { class: 'yc-suggest-box' },
+          { class: 'yc-suggest-box', 'data-state': alreadySent ? 'sent' : null },
           h('label', { class: 'yc-suggest-label', for: 'yc-suggest-input', text: t('suggestPrompt') }),
           h(
             'div',
             { class: 'yc-suggest-row' },
             suggestInput,
-            h('button', {
-              type: 'button',
-              class: 'yc-suggest-btn',
-              'data-action': 'suggest-drug',
-              text: t('suggestButton'),
-            }),
+            suggestBtn,
           ),
-          h('p', { class: 'yc-suggest-status', id: 'yc-suggest-status', role: 'status', hidden: true }),
+          suggestStatus,
         ),
       ];
     }
@@ -1021,23 +1040,55 @@
     return trimmed;
   }
 
+  function hasLocalSuggestedTerm(rawText) {
+    const key = String(rawText || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    if (!key) return false;
+    try {
+      const prev = JSON.parse(window.localStorage.getItem('yacoolTelemetry') || '{}');
+      return Array.isArray(prev.suggestions)
+        && prev.suggestions.some((s) => s && String(s.query || '').toLowerCase().replace(/\s+/g, ' ').trim() === key);
+    } catch {
+      return false;
+    }
+  }
+
   async function submitSuggestionFromCard() {
+    const box = state.card?.querySelector('.yc-suggest-box');
     const input = state.card?.querySelector('#yc-suggest-input');
     const btn = state.card?.querySelector('[data-action="suggest-drug"]');
     const status = state.card?.querySelector('#yc-suggest-status');
-    if (!input || !btn || !status) return;
+    if (!box || !input || !btn || !status) return;
+    if (btn.disabled || btn.dataset.submitting === 'true') return;
 
     const raw = input.value;
+    const term = validateLocalSuggestion(raw);
+    if (!term) {
+      status.textContent = t('suggestInvalid');
+      status.dataset.state = 'err';
+      status.hidden = false;
+      input.focus();
+      return;
+    }
+
+    btn.dataset.submitting = 'true';
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = tOr('suggestSending', 'กำลังส่ง...');
+    input.disabled = true;
+    box.dataset.state = 'sending';
+    status.textContent = tOr('suggestSendingStatus', 'กำลังส่งคำเสนอเพิ่มยา “{query}”...', { query: term });
+    status.dataset.state = 'sending';
+    status.hidden = false;
+
     let res = { ok: false, reason: 'invalid' };
-    if (ext?.runtime?.sendMessage) {
-      try {
-        res = await ext.runtime.sendMessage({ type: 'YACOOL_SUGGEST_DRUG', query: raw, source: 'card' });
-      } catch {
-        res = { ok: false, reason: 'error' };
-      }
-    } else {
-      const term = validateLocalSuggestion(raw);
-      if (term) {
+    try {
+      if (ext?.runtime?.sendMessage) {
+        try {
+          res = await ext.runtime.sendMessage({ type: 'YACOOL_SUGGEST_DRUG', query: term, source: 'card' });
+        } catch {
+          res = { ok: false, reason: 'error' };
+        }
+      } else {
         try {
           const prev = JSON.parse(window.localStorage.getItem('yacoolTelemetry') || '{}');
           const list = Array.isArray(prev.suggestions) ? prev.suggestions : [];
@@ -1056,18 +1107,30 @@
         } catch { /* ignore */ }
         res = { ok: true, term };
       }
+    } finally {
+      delete btn.dataset.submitting;
     }
 
     if (res?.ok) {
       const msgText = t('suggestSent', { query: res.term });
+      box.dataset.state = 'sent';
+      input.value = res.term;
+      input.disabled = true;
+      btn.disabled = true;
+      btn.removeAttribute('aria-busy');
+      btn.dataset.submitted = 'true';
+      btn.textContent = tOr('suggestSentButton', '✓ ส่งแล้ว');
       status.textContent = msgText;
       status.dataset.state = 'ok';
       status.hidden = false;
-      btn.disabled = true;
-      input.disabled = true;
       showToast(msgText);
       announce(msgText);
     } else {
+      delete box.dataset.state;
+      input.disabled = false;
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = t('suggestButton');
       status.textContent = t('suggestInvalid');
       status.dataset.state = 'err';
       status.hidden = false;

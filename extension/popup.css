@@ -320,6 +320,10 @@ body[data-theme='contrast'] .pp-symptom-notice {
   background: var(--surface);
   text-align: left;
 }
+.pp-suggest-box[data-state='sent'] {
+  border-color: var(--green-title);
+  background: var(--green-bg);
+}
 .pp-suggest-label {
   display: block;
   margin-bottom: 6px;
@@ -342,11 +346,18 @@ body[data-theme='contrast'] .pp-symptom-notice {
   background: var(--bg);
   color: var(--text);
 }
+.pp-suggest-input:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
 .pp-suggest-status {
   margin: 6px 0 0;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--green-title);
+}
+.pp-suggest-status[data-state='sending'] {
+  color: var(--muted);
 }
 .pp-suggest-status[data-state='err'] {
   color: var(--red-title);
@@ -1339,6 +1350,16 @@ html[data-theme="liquid-glass"] body[data-theme="contrast"] .pp-btn[aria-pressed
   background: #ffd166;
   color: #090b10;
   box-shadow: none;
+}
+.pp-btn.pp-btn-primary[data-submitted='true'],
+html[data-theme="liquid-glass"] .pp-btn.pp-btn-primary[data-submitted='true'],
+html[data-theme="liquid-glass"] body[data-theme="contrast"] .pp-btn.pp-btn-primary[data-submitted='true'] {
+  background: var(--green-bg);
+  color: var(--green-title);
+  border: 1.5px solid var(--green-title);
+  box-shadow: none;
+  opacity: 1;
+  cursor: default;
 }
 
 html[data-theme="liquid-glass"] .pp-star {

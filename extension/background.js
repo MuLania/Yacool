@@ -11,6 +11,7 @@ import {
   recordFoundDrug,
   recordMissedQuery,
   submitDrugSuggestion,
+  getTelemetryData,
   setTelemetryConsent,
   clearTelemetryData,
 } from './src/telemetry.js';
@@ -77,7 +78,7 @@ const controller = createBackgroundController({
   getMessage: (key) => chrome.i18n.getMessage(key),
   getTranslator: getTranslatorForLanguage,
   userState: createUserState(),
-  telemetry: { recordFoundDrug, recordMissedQuery, submitDrugSuggestion, setTelemetryConsent, clearTelemetryData },
+  telemetry: { recordFoundDrug, recordMissedQuery, submitDrugSuggestion, getTelemetryData, setTelemetryConsent, clearTelemetryData },
   browser: chromeBrowserAdapter,
 });
 

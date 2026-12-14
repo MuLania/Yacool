@@ -7,6 +7,7 @@
  */
 import { CONFIG } from './config.js';
 import { buildErrorPayload } from './catalog.js';
+import { hasSuggestedTerm } from './telemetry.js';
 
 const {
   SUGGEST_DRUG: MESSAGE_SUGGEST,
@@ -65,7 +66,14 @@ export function createBackgroundController({
     const t = await resolveTranslator();
     try {
       const [catalog, cssText] = await Promise.all([loadCatalog(), resolveCssText()]);
-      return catalog.lookupPayload({ selectionText, cssText, getMessage: t });
+      const payload = catalog.lookupPayload({ selectionText, cssText, getMessage: t });
+      if (!payload.results?.length && typeof telemetry?.getTelemetryData === 'function') {
+        const data = await telemetry.getTelemetryData().catch(() => null);
+        if (data && hasSuggestedTerm(data, payload.query)) {
+          payload.alreadySuggested = true;
+        }
+      }
+      return payload;
     } catch (error) {
       logger.error?.('[Yacool]', error);
       return buildErrorPayload({ selectionText, error, cssText: lastCssText, getMessage: t });

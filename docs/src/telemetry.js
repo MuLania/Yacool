@@ -117,6 +117,12 @@ export function sanitizeQueryForTelemetry(rawText, opts = {}) {
  * Slightly more permissive sanitizer for explicit user-typed drug suggestions:
  * preserves display casing/hyphens while still blocking emails, URLs, and IDs.
  */
+export function hasSuggestedTerm(data, rawQuery) {
+  const key = normalize(rawQuery);
+  if (!key || !Array.isArray(data?.suggestions)) return false;
+  return data.suggestions.some((s) => s && normalize(s.query) === key);
+}
+
 export function sanitizeManualSuggestion(rawText) {
   const trimmed = String(rawText ?? '').replace(/\s+/g, ' ').trim();
   if (!trimmed || trimmed.length < 2) return { ok: false, reason: 'too_short' };

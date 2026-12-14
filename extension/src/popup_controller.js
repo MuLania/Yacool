@@ -6,12 +6,16 @@
  * summary/export formatting so extension/popup.js stays a thin DOM shell.
  */
 import { CONFIG } from './config.js';
+import { hasSuggestedTerm } from './telemetry.js';
 
 export function createPopupController({
   loadCatalog,
   userState,
   telemetry,
-  timers = { setTimeout, clearTimeout },
+  timers = {
+    setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
+    clearTimeout: (id) => globalThis.clearTimeout(id),
+  },
   onStateChange = () => {},
 }) {
   const state = {
@@ -220,6 +224,10 @@ export function createPopupController({
     };
   }
 
+  function hasSuggested(query) {
+    return hasSuggestedTerm(state.telemetryData, query);
+  }
+
   function buildTelemetryExport(extensionVersion = CONFIG.VERSION) {
     const data = state.telemetryData || { missedQueries: {}, foundCounts: {}, suggestions: [] };
     return telemetry.buildExportPayload(data, { extensionVersion });
@@ -239,6 +247,7 @@ export function createPopupController({
     setUiTheme,
     setConsent,
     submitSuggestion,
+    hasSuggested,
     refreshTelemetry,
     clearTelemetry,
     getTelemetrySummary,

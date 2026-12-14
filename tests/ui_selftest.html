@@ -192,7 +192,14 @@
           sugInput.value = 'วิตามินซี 500 มก.';
           sugBtn.click();
           await frame();
-          check('suggestion box saves valid drug suggestion', root2.querySelector('#yc-suggest-status')?.dataset.state === 'ok' && JSON.parse(localStorage.getItem('yacoolTelemetry') || '{}').suggestions?.[0]?.query === 'วิตามินซี 500 มก.');
+          check(
+            'suggestion box saves valid drug suggestion and marks submitted',
+            root2.querySelector('#yc-suggest-status')?.dataset.state === 'ok'
+              && sugBtn.dataset.submitted === 'true'
+              && sugBtn.disabled === true
+              && root2.querySelector('.yc-suggest-box')?.dataset.state === 'sent'
+              && JSON.parse(localStorage.getItem('yacoolTelemetry') || '{}').suggestions?.[0]?.query === 'วิตามินซี 500 มก.',
+          );
 
           // Symptom match notice + household drug first
           await window.__yacoolCard.show(payloads.symptom, { shadowMode: 'open' });
